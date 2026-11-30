@@ -23,7 +23,7 @@
     {id:"today",   t:"首頁", pages:[["today","首頁"],["phrase","句型"],["alpha","字母"],["read","短文"]]},
     {id:"words",   t:"單字", pages:[["ref","單字表"],["flash","字卡"]]},
     {id:"prac",    t:"練習", pages:[["quiz","測驗"]]},
-    // 探索（路線圖、景點、地區・行政區、文化・歷史）：韓文版準備中，先不放進導覽
+    {id:"explore", t:"探索", pages:[["map","地鐵"],["travel","景點"],["region","地區"]]},   // 文化・歷史：等內容有資料再加
     {id:"me",      t:"我的", pages:[["fav","收藏"],["set","設定"]]}
   ];
   const SEC_OF = {}, PAGE_T = {};
@@ -46,6 +46,7 @@
   nav.id = "appNav"; nav.setAttribute("aria-label", "主要分區");
   nav.innerHTML = SECS.map(s => `<div class="an-sec"><button type="button" class="an-main${s.pages.length === 1 ? " solo" : ""}" data-sec="${s.id}">${ICON[s.id]}<span>${s.t}</span></button>` +
     (s.pages.length > 1 ? `<div class="an-subs">` + s.pages.map(p => `<button type="button" class="an-sub" data-pg="${p[0]}">${p[1]}</button>`).join("") + `</div>` : "") + `</div>`).join("");
+  nav.style.gridTemplateColumns = "repeat(" + SECS.length + ",minmax(0,1fr))";   // 手機底部導覽的欄數跟著分區數（寬螢幕是側欄，不受影響）
   document.body.appendChild(nav);
   const sub = document.createElement("div");
   sub.id = "subNav"; sub.setAttribute("aria-label", "分區裡的頁面"); sub.hidden = true;
