@@ -93,7 +93,7 @@ const GS = (function(){
   const GROUPS = {vocab:["book","單字"], phrase:["chat","句型"], place:["@temple","旅遊地點"], station:["map","地鐵站名"], prov:["pin","行政區"], read:["note","短文（標題與句子）"], word:["cards","短文裡的單字"], alpha:["alpha","字母"]};
   const gIcon = k => k.charAt(0) === "@" ? ART.place(k.slice(1)) : ART.ui(k, "ico");
   const ORDER = ["vocab","phrase","place","station","prov","word","read","alpha"];
-  const CITY = {};
+  const CITY = {seoul:"首爾"};
   const click = id => document.getElementById(id).click();
   const later = (f, ms) => setTimeout(f, ms || 100);
   const strip = t => String(t).replace(/\{(X|p|q|I)\}/g, "…");
@@ -108,7 +108,7 @@ const GS = (function(){
     }));
     Object.keys(TRAVEL.MAPS).forEach(mk => TRAVEL.MAPS[mk].places.forEach(p =>
       add("place", p.zh + "　" + p.th, (CITY[mk] || "") + "　·　" + p.ro, [p.zh, p.th, p.ro, p.note], q => { click("travelBtn"); later(() => TRAVEL.goto(mk, p.id), 150); })));
-    MAP.nodes().forEach(n => add("station", n.en + (n.th ? "　" + n.th : ""), "地鐵站名", [n.en, n.th], q => { click("mapBtn"); later(() => { const el = document.querySelector('#mapSvg .stn[data-key="' + n.key + '"]'); if(el) el.dispatchEvent(new MouseEvent("click", {bubbles:true})); }, 250); }));
+    MAP.nodes().forEach(n => add("station", n.key + "　" + n.ro, (n.th ? n.th + "站　·　" : "") + "地鐵站名", [n.key, n.ro, n.th], q => { click("mapBtn"); later(() => MAP.goto(n.key, true), 50); }));
     PROVINCES.forEach(p => add("prov", p.zh + "　" + p.th + "　" + p.en, p.ro, [p.th, p.ro, p.zh, p.en, p.note], q => { REG.setQuery(q); click("regionBtn"); }));
     READINGS.forEach((r, ri) => {
       const toks = t => t.split(" ").map(x => { const p = x.split("|"); const f = p[2].charAt(0) === "·"; return {th:p[0], ro:p[1], zh: f ? p[2].slice(1) : p[2], fn:f}; });
