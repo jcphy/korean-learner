@@ -17,3 +17,9 @@
 - 使用者選：女 ko-KR-Chirp3-HD-Autonoe、男 ko-KR-Chirp3-HD-Enceladus；語速 0.9（使用者沒另外指定）。
 - audio_list.json 改用 content 分支資料產生（`list --data`）：1094 句、7,036 字；句型含 hap／ban。
 - 待辦：使用者執行 `gen` → 我 check、抽聽。注意：音檔要等 content 分支合併後，app 播放的文字才會對上。
+
+## 2026-11-30 10:45 — 第一批音檔（commit ac8bb04）
+- 使用者在 Korean/audio_agent/ 跑完 gen，我收回分支：女聲 1068、男聲 1082 句，共約 14.5 MB、約 60 分鐘。
+- ffmpeg 量音量：38 個極短詞（多為單音節，如 아 어 이 국 그，還有 빨리）Chirp3-HD 產生的是幾乎無聲的檔（-37 dB 以下），其餘都在 -15 dB 以上。這 38 個先不放進 manifest，app 會改用裝置語音。
+- 待辦：使用者跑 fix_silent.py（每詞 4 種候選：加句點、刪節號、驚嘆號、Neural2），我量完挑有聲音的放回。
+- perf：音檔總量約 14.5 MB（兩套）。
