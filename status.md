@@ -43,3 +43,11 @@
 
 ## 審核（review）
 - 待辦：第一批內容出來後驗收拼寫、拼音、實際發音、翻譯；確認附錄 C.3 的字母筆畫數。
+
+## 整合紀錄（main）
+
+### 2026-11-30 第一次整合（快速發布）
+- 合併順序：content/a-level-vocab → audio/make-audio → feature/first-batch → design/korean-look → perf/load-budget。唯一衝突是 `boot-loader.js`（FILES 行取 perf、set() 行取 design）。
+- 已處理 main 的 4 封信：載入畫面嘟嘟車標記刪除、字母頁加「測驗」分頁、字型改子集內嵌（`python3 build.py --font`）、`sw.js` 升到 shell-v2。
+- 使用者決定：快速發布，不等 review 驗收；音檔第二次發布再加（目前用裝置內建韓語語音）。
+- 沒做：review 的整合驗收、content 的 `rules.js`／`seoul.js` 的 script 引入（等 content 交出檔案）、agent.md 附錄 H 的品牌色更新（改成太極紅藍）。
