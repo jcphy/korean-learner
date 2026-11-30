@@ -36,17 +36,38 @@ async function audioFetch(req){
   return rangeResponse(hit, req.headers.get("range"));
 }
 
-async function networkFirst(req){
+// 弱網逾時：網路超過 SLOW 毫秒還沒回應、而快取裡有舊版時，先用快取；網路那邊繼續下載並更新快取，下次開就是新版。
+// 沒有快取（第一次開）就一直等網路，不會因為逾時失敗。網頁本體等 3 秒，其他小檔（音檔清單、字型 CSS）等 1.5 秒。
+const SLOW_PAGE = 3000, SLOW_FILE = 1500;
+async function cachedCopy(cache, req){
+  return await cache.match(req, {ignoreSearch: req.mode === "navigate"}) || (req.mode === "navigate" ? await cache.match("index.html") || await cache.match("./") : null);
+}
+async function networkFirst(req, e){
   const cache = await caches.open(SHELL);
+  const net = fetch(req).then(r => {
+    if(r.ok || r.type === "opaque") cache.put(req, r.clone()).catch(() => {});
+    return r;
+  });
+  if(e) e.waitUntil(net.catch(() => {}));   // 逾時先回快取後，讓下載與寫入快取做完
+  let timer;
+  const slow = new Promise(res => { timer = setTimeout(res, req.mode === "navigate" ? SLOW_PAGE : SLOW_FILE); }).then(() => cachedCopy(cache, req)).then(hit => hit || net);
   try{
-    const net = await fetch(req);
-    if(net.ok || net.type === "opaque") cache.put(req, net.clone()).catch(() => {});
-    return net;
+    return await Promise.race([net, slow]);
   }catch(err){
-    const hit = await cache.match(req, {ignoreSearch: req.mode !== "navigate" ? false : true}) || (req.mode === "navigate" ? await cache.match("index.html") || await cache.match("./") : null);
+    const hit = await cachedCopy(cache, req);
     if(hit) return hit;
     throw err;
-  }
+  }finally{ clearTimeout(timer); }
+}
+
+// 字型檔（fonts.gstatic.com）網址含版本、內容不會變：快取優先，省掉每次開啟的網路往返。
+async function cacheFirst(req){
+  const cache = await caches.open(SHELL);
+  const hit = await cache.match(req);
+  if(hit) return hit;
+  const net = await fetch(req);
+  if(net.ok || net.type === "opaque") cache.put(req, net.clone()).catch(() => {});
+  return net;
 }
 
 self.addEventListener("fetch", e => {
@@ -54,5 +75,6 @@ self.addEventListener("fetch", e => {
   if(req.method !== "GET") return;
   const u = new URL(req.url);
   if(u.origin === location.origin && /\.mp3$/i.test(u.pathname)){ e.respondWith(audioFetch(req)); return; }
-  if(u.origin === location.origin || /(^|\.)(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(networkFirst(req));
+  if(u.hostname === "fonts.gstatic.com"){ e.respondWith(cacheFirst(req)); return; }
+  if(u.origin === location.origin || /(^|\.)googleapis\.com$/.test(u.hostname)) e.respondWith(networkFirst(req, e));
 });
