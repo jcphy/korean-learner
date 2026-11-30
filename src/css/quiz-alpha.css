@@ -54,7 +54,7 @@ body.qz-full #alBody > #aqFb:has(#aqBtns){ flex:1 0 auto; display:flex; flex-dir
 #alBody #aqBtns{ padding-top:12px; }
 #alBody > #aqFb .qz-hint{ font-size:13px; }
 /* 字母測驗的泰文字沿用字母表的字體 */
-#alBody .qz-q .qz-th, #alBody .qz-opt .thai, #alBody .aq-glyph .thai, #alBody .qz-fb b .thai, #alBody .qz-res .qz-chip .thai{ font-family:"Noto Sans KR","Thonburi","Tahoma","Loma","Garuda","Leelawadee UI",sans-serif !important; font-weight:500 !important; }
+#alBody .qz-q .qz-th, #alBody .qz-opt .thai, #alBody .aq-glyph .thai, #alBody .qz-fb b .thai, #alBody .qz-res .qz-chip .thai{ font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif !important; font-weight:500 !important; }
 /* 範圍與題型 */
 #alBody .aq-modes{ display:grid; grid-template-columns:1fr 1fr; }
 /* 看字選音、聲調推導的題目字放大 */
