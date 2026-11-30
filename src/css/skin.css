@@ -225,7 +225,7 @@ body.has-dock .auto-bar{ top:62px; }
 :root:root:root #viewTabs{ display:none !important; }
 
 /* ---- 分區導覽：手機在底部，電腦在左側 ---- */
-#appNav{ position:fixed; z-index:60; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+#appNav{ position:fixed; z-index:60; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
   background:var(--glass); border-top:1px solid var(--glass-line); -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:0 -8px 24px -16px rgba(74,48,28,.28); }
 #appNav .an-sec{ min-width:0; }
 #appNav .an-subs{ display:none; }

@@ -2,8 +2,8 @@
 const PHR = (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const TH = {m:{p:"ครับ", q:"ครับ", I:"ผม"}, f:{p:"ค่ะ", q:"คะ", I:"ฉัน"}};
-  const RO = {m:{p:"khráp", q:"khráp", I:"phǒm"}, f:{p:"khâ", q:"khá", I:"chǎn"}};
+  const TH = {m:{p:"", q:"", I:"저"}, f:{p:"", q:"", I:"저"}};   // 泰文版的男女語尾；韓文版不分男女
+  const RO = {m:{p:"", q:"", I:"jeo"}, f:{p:"", q:"", I:"jeo"}};
   let g = "f", cur = PHRASES[0].id, query = "", scope = null, collapsed = false, showRo = true;   // scope：搜尋時只看某一個情境（再點一次取消）
   const pick = {};
   try { const s = JSON.parse(localStorage.getItem("phr.prefs") || "{}"); if(s.g) g = s.g; if(s.cur && PHRASES.some(x => x.id === s.cur)) cur = s.cur; if(s.ro === false) showRo = false; } catch(e) {}
@@ -144,7 +144,7 @@ document.getElementById("phraseBtn").onclick = () => {
   if(!phraseReady){ PHR.init(); phraseReady = true; }
 };
 
-document.getElementById("voiceToggle").addEventListener("click", e => { const b = e.target.closest("button"); if(b && b.dataset.mute){ setMuted(!MUTED); return; } if(b){ setVoice(b.dataset.v); speak("สวัสดี" + (VOICE === "m" ? "ครับ" : "ค่ะ")); } });
+document.getElementById("voiceToggle").addEventListener("click", e => { const b = e.target.closest("button"); if(b && b.dataset.mute){ setMuted(!MUTED); return; } if(b){ setVoice(b.dataset.v); speak("안녕하세요"); } });
 setVoice(VOICE);
 setMuted(MUTED);
 

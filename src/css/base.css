@@ -17,7 +17,7 @@
   button{ color:var(--ink); }   /* 沒指定顏色的按鈕不要變成瀏覽器預設的藍字 */
   body{
     margin:0;
-    font-family: "Noto Sans Thai Looped", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
     background:var(--bg);
     color:var(--ink);
   }
@@ -636,7 +636,7 @@
   .al-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:10px; }
   .al-tile{ position:relative; display:flex; flex-direction:column; align-items:center; gap:1px; padding:12px 4px 9px; border-radius:14px; border:1px solid var(--border); background:var(--card); cursor:pointer; color:var(--ink); box-shadow:var(--shadow); border-top:4px solid var(--cc, var(--border)); transition:transform .12s, box-shadow .12s; font:inherit; }
   .al-tile:hover{ transform:translateY(-2px); box-shadow:0 6px 16px rgba(43,36,32,.12); }
-  .al-ch{ font-family:"Sarabun","Noto Sans Thai Looped","Thonburi","Tahoma","Loma","Garuda","Leelawadee UI",sans-serif; font-weight:500; font-size:40px; line-height:1.3; }
+  .al-ch{ font-family:"Noto Sans KR","Thonburi","Tahoma","Loma","Garuda","Leelawadee UI",sans-serif; font-weight:500; font-size:40px; line-height:1.3; }
   .al-nm{ font-size:13px; color:var(--ink); }
   .al-ro{ font-size:12px; color:var(--accent); font-style:italic; }
   .al-tag{ position:absolute; top:5px; right:6px; font-size:10px; color:var(--muted); background:#f3ede4; border-radius:6px; padding:0 5px; }
@@ -657,7 +657,7 @@
   .al-demo{ display:flex; gap:8px; flex-wrap:wrap; }
   .al-demo .al-say{ display:flex; flex-direction:column; align-items:center; padding:8px 12px; min-width:64px; }
   .al-demo .al-say:hover{ background:#f8f2e9; }
-  .al-demo b{ font-size:22px; font-family:"Noto Sans Thai Looped","Thonburi","Tahoma","Loma",sans-serif; }
+  .al-demo b{ font-size:22px; font-family:"Noto Sans KR","Thonburi","Tahoma","Loma",sans-serif; }
   .al-demo small{ font-size:12px; color:var(--accent); font-style:italic; }
   .al-demo em{ font-size:11px; font-style:normal; color:#fff; background:#8a7f74; border-radius:6px; padding:0 6px; margin-top:2px; }
   .al-rule{ background:var(--card); border:1px solid var(--border); border-radius:12px; margin:10px 0; box-shadow:var(--shadow); }
@@ -694,7 +694,7 @@
   #alSheetBody{ flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; padding:0 18px 20px; }
   .al-close{ position:absolute; top:10px; right:12px; z-index:3; width:34px; height:34px; border-radius:50%; border:1px solid var(--border); background:var(--card); font-size:15px; cursor:pointer; color:var(--ink); }
   .al-d-head{ display:flex; gap:16px; align-items:center; justify-content:center; flex:1; min-width:0; background:var(--cb); border-radius:14px; padding:12px 10px; border-left:5px solid var(--cc); }
-  .al-d-ch{ font-family:"Sarabun","Noto Sans Thai Looped","Thonburi","Tahoma","Loma","Garuda",sans-serif; font-weight:500; font-size:68px; line-height:1.2; color:var(--cc); min-width:64px; text-align:center; }
+  .al-d-ch{ font-family:"Noto Sans KR","Thonburi","Tahoma","Loma","Garuda",sans-serif; font-weight:500; font-size:68px; line-height:1.2; color:var(--cc); min-width:64px; text-align:center; }
   .al-d-name{ font-size:20px; font-weight:700; }
   .al-d-ro{ font-style:italic; color:var(--accent); font-size:14px; }
   .al-d-mean{ font-size:13px; color:var(--muted); margin-bottom:6px; }
@@ -740,7 +740,7 @@
     #viewTabs button:nth-child(n+4){ grid-column:span 2; }
   }
 
-  .al-tab-ic{ font-family:"Noto Sans Thai Looped","Thonburi","Tahoma","Loma",sans-serif; font-weight:700; color:var(--accent); margin-right:2px; }
+  .al-tab-ic{ font-family:"Noto Sans KR","Thonburi","Tahoma","Loma",sans-serif; font-weight:700; color:var(--accent); margin-right:2px; }
   #alphaBtn.active .al-tab-ic{ color:#fff; }
   .al-th-mark{ font-size:20px; line-height:1.2; }
   .al-th-mark small{ font-size:11px; }
@@ -755,14 +755,14 @@
   .al-fgrid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(78px, 1fr)); gap:8px; }
   .al-ftile{ position:relative; display:flex; flex-direction:column; align-items:center; padding:10px 4px 8px; border-radius:12px; border:1px solid var(--border); background:var(--card); cursor:pointer; color:var(--ink); box-shadow:var(--shadow); font:inherit; }
   .al-fbig{ font-size:40px; line-height:1.25; }
-  .al-fstd{ font-family:"Noto Sans Thai Looped","Thonburi","Tahoma","Loma",sans-serif; font-size:17px; color:var(--accent); border-top:1px dashed var(--border); width:70%; text-align:center; margin-top:2px; padding-top:2px; }
+  .al-fstd{ font-family:"Noto Sans KR","Thonburi","Tahoma","Loma",sans-serif; font-size:17px; color:var(--accent); border-top:1px dashed var(--border); width:70%; text-align:center; margin-top:2px; padding-top:2px; }
   .al-ftile.quiz .al-fstd{ visibility:hidden; }
   .al-ftile.quiz.open .al-fstd{ visibility:visible; }
   .al-signs{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; }
   .al-sign{ position:relative; min-height:86px; border-radius:12px; border:2px solid transparent; cursor:pointer; padding:10px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(43,36,32,.14); font:inherit; overflow:hidden; }
   .al-sign-t{ font-size:30px; line-height:1.3; text-align:center; }
   .al-sign-a{ position:absolute; inset:0; background:rgba(255,253,249,.97); color:var(--ink); display:none; flex-direction:column; align-items:center; justify-content:center; font-size:13px; gap:1px; }
-  .al-sign-a b{ font-family:"Noto Sans Thai Looped","Thonburi","Tahoma","Loma",sans-serif; font-size:22px; }
+  .al-sign-a b{ font-family:"Noto Sans KR","Thonburi","Tahoma","Loma",sans-serif; font-size:22px; }
   .al-sign-a i{ color:var(--accent); font-size:13px; }
   .al-sign.open .al-sign-a{ display:flex; }
   @media (max-width:640px){

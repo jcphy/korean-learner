@@ -12,7 +12,7 @@ let currentMode = "reference";
 let flashDeck = [];
 let flashIndex = 0;
 
-const numDig = v => { const m = /^泰文數字：(.+)$/.exec(v.note || ""); return m ? m[1] : ""; };   // 數字詞：泰文數字改成直接顯示成「๐ (ศูนย์)」
+const numDig = v => "";   // 泰文版用來顯示泰文數字；韓文版不需要
 const thaiShow = v => numDig(v) ? numDig(v) + " (" + v.thai + ")" : v.thai;
 function getFiltered(){
   const _dueSet = currentCat === "__due" ? new Set(QUIZ.dueWords().map(x => x.thai)) : null;
@@ -54,9 +54,9 @@ function setVoice(v){
   document.querySelectorAll("#voiceToggle button, #setVoice button").forEach(b => b.classList.toggle("active", b.dataset.v === VOICE));
   refreshForVoice();
 }
-/* 男聲時：句尾的女性語氣詞（คะ／ค่ะ）改成 ครับ，第一人稱（ฉัน／ดิฉัน）改成 ผม；羅馬拼音同步改 */
-function toMaleTh(s){ return String(s).replace(/(?<!โย)(คะ|ค่ะ)(?=$|[\s.,?!。？！])/g, "ครับ").replace(/ดิฉัน|ฉัน/g, "ผม"); }
-function toMaleRo(s){ return String(s).replace(/(^|\s)kh[âá](?=$|[\s.,?!])/g, "$1khráp").replace(/(^|[\s-])(dì-)?chǎn(?=$|[\s.,?!-])/g, "$1phǒm"); }
+/* 韓語句尾不因說話者性別改變：男女聲用同一份文字（泰文版在這裡把 ค่ะ 換成 ครับ） */
+function toMaleTh(s){ return String(s); }
+function toMaleRo(s){ return String(s); }
 function exTh(ex){ return VOICE === "m" ? toMaleTh(ex.th) : ex.th; }
 function exRo(ex){ return VOICE === "m" ? toMaleRo(ex.roman) : ex.roman; }
 /* 切換聲音時，把已經顯示在畫面上的例句、單字卡、句型頁一起換成對應的語尾 */
@@ -78,24 +78,16 @@ function refreshForVoice(){
     if(typeof READ !== "undefined" && READ.refresh) READ.refresh();
   }catch(e){}
 }
-/* 有些字語音引擎念不準，改用念法相同的寫法去產生／播放音檔 */
-const SAY = {
-  "ฃอ ขวด": "ขอ ขวด",   // ฃ 已停用，念法同 ข
-  "ฅอ คน": "คอ คน",     // ฅ 已停用，念法同 ค
-  "ซอ โซ่": "ซอ, โซ่",
-  "ข้างหน้า": "ข้าง หน้า",
-  // 單音節動物名（ส้ม หมา แมว วัว เป็ด ม้า หนู งู）的音檔是用「念三次」的版本剪出中間那一次，所以不需要在這裡改字
-};
-// 站名裡的 ฯ、縮寫和阿拉伯數字，語音引擎常常念錯，換成實際的念法再送去合成／查音檔
-const STN_SAY = {"แยก คปอ.":"แยก คอ ปอ ออ", "เคหะฯ":"เคหะ", "จรัญฯ 13":"จรัญสนิทวงศ์ สิบสาม", "พหลโยธิน 59":"พหลโยธิน ห้าสิบเก้า", "พหลโยธิน 24":"พหลโยธิน ยี่สิบสี่", "เพชรเกษม 48":"เพชรเกษม สี่สิบแปด", "กรมทหารราบที่ 11":"กรมทหารราบที่ สิบเอ็ด", "พระราม 9":"พระราม เก้า", "เทอร์มินอล 21":"เทอร์มินอล ยี่สิบเอ็ด"};
+/* 有些字語音引擎念不準時，在這裡登記「改用哪個寫法」去產生／播放音檔（由「音訊」角色維護） */
+const SAY = {};
+const STN_SAY = {};
 const sayText = t => { if(SAY[t]) return SAY[t]; for(const k in STN_SAY) if(t.includes(k)) return t.split(k).join(STN_SAY[k]); return t; };
 
 function audioFor(text){
   text = sayText(text);
   const alt = text.replace(/\s+/g, "");   // 音檔清單有些是去掉空格登記的：找不到原句時，改用去掉空格的版本再找
   const sets = {f:[window.AUDIO_MAP, "audio/"], m:[window.AUDIO_MAP_M, "audio/m/"]};
-  // 女聲模式下，對方（店員、海關…）的句子本來就是男性語尾 ครับ：女聲會唸成 krab，所以這類句子改用男聲音檔
-  const krap = /ครับ(?=\s|[.?!]|$)/.test(text);
+  const krap = false;   // 泰文版：ครับ 句改用男聲音檔；韓文版不需要
   for(const k of VOICE === "m" || krap ? ["m","f"] : ["f","m"]){
     const [map, dir] = sets[k];
     if(map && (map[text] || map[alt])) return dir + (map[text] || map[alt]);
@@ -169,15 +161,15 @@ function toast(msg){
   t.textContent = msg; t.classList.add("show");
   clearTimeout(_toastT); _toastT = setTimeout(() => t.classList.remove("show"), 3200);
 }
-// 沒有音檔時：用瀏覽器內建的泰語語音（機械音）補上；裝置沒有泰語聲音時才只提示。
-// 為避免卡住語音佇列：每次先 cancel()，且只在找得到泰語聲音時才呼叫 speak()。
+// 沒有音檔時：用瀏覽器內建的韓語語音補上；裝置沒有韓語聲音時才只提示。
+// 為避免卡住語音佇列：每次先 cancel()，且只在找得到韓語聲音時才呼叫 speak()。
 function ttsSpeak(text){
   if(_audioEl){ try{ _audioEl.pause(); }catch(e){} }
   const ss = window.speechSynthesis;
   if(!ss || !window.SpeechSynthesisUtterance){ toast("⚠ 這句還沒有音檔，且此裝置不支援內建語音"); return; }
   const voices = ss.getVoices ? ss.getVoices() : [];
-  const v = voices.find(x => /^th([-_]|$)/i.test(x.lang));
-  if(!v){ toast("⚠ 這句還沒有音檔，且此裝置沒有泰語內建語音"); return; }
+  const v = voices.find(x => /^ko([-_]|$)/i.test(x.lang));
+  if(!v){ toast("⚠ 這句還沒有音檔，且此裝置沒有韓語內建語音"); return; }
   try{
     ss.cancel();
     const u = new SpeechSynthesisUtterance(sayText(text));
@@ -207,29 +199,6 @@ function addFreqSelect(bar){
 let catCollapsed = false;   // 選好分類後，把其他分類收起來，只留目前選的那個（點它再展開）
 function renderCategoryBar(){ if(window.SCOPE) SCOPE.bar(); }   // 範圍選擇在 uxJs
 
-/* ---- 「時間」分類最上面的 24 小時對照表：12 AM – 11 PM，每個鐘點的口語說法與正式說法 ---- */
-const TIME_ROWS = (() => {
-  const N = ["ศูนย์","หนึ่ง","สอง","สาม","สี่","ห้า","หก","เจ็ด","แปด","เก้า","สิบ","สิบเอ็ด","สิบสอง","สิบสาม","สิบสี่","สิบห้า","สิบหก","สิบเจ็ด","สิบแปด","สิบเก้า","ยี่สิบ","ยี่สิบเอ็ด","ยี่สิบสอง","ยี่สิบสาม"];
-  const R = ["sǔun","nʉ̀ng","sɔ̌ɔng","sǎam","sìi","hâa","hòk","jèt","bpɛ̀ɛt","gâao","sìp","sìp-èt","sìp-sɔ̌ɔng","sìp-sǎam","sìp-sìi","sìp-hâa","sìp-hòk","sìp-jèt","sìp-bpɛ̀ɛt","sìp-gâao","yîi-sìp","yîi-sìp-èt","yîi-sìp-sɔ̌ɔng","yîi-sìp-sǎam"];
-  const SPOKEN = [   // [泰文, 拼音, 時段]
-    ["เที่ยงคืน","thîang-khʉʉn","午夜"],["ตีหนึ่ง","dtii-nʉ̀ng","凌晨"],["ตีสอง","dtii-sɔ̌ɔng","凌晨"],["ตีสาม","dtii-sǎam","凌晨"],["ตีสี่","dtii-sìi","凌晨"],["ตีห้า","dtii-hâa","凌晨"],
-    ["หกโมงเช้า","hòk-moong-cháao","早上"],["เจ็ดโมงเช้า","jèt-moong-cháao","早上"],["แปดโมงเช้า","bpɛ̀ɛt-moong-cháao","早上"],["เก้าโมงเช้า","gâao-moong-cháao","早上"],["สิบโมงเช้า","sìp-moong-cháao","早上"],["สิบเอ็ดโมงเช้า","sìp-èt-moong-cháao","早上"],
-    ["เที่ยง","thîang","中午"],["บ่ายโมง","bàai-moong","下午"],["บ่ายสองโมง","bàai-sɔ̌ɔng-moong","下午"],["บ่ายสามโมง","bàai-sǎam-moong","下午"],
-    ["สี่โมงเย็น","sìi-moong-yen","傍晚"],["ห้าโมงเย็น","hâa-moong-yen","傍晚"],["หกโมงเย็น","hòk-moong-yen","傍晚"],
-    ["หนึ่งทุ่ม","nʉ̀ng-thûm","晚上"],["สองทุ่ม","sɔ̌ɔng-thûm","晚上"],["สามทุ่ม","sǎam-thûm","晚上"],["สี่ทุ่ม","sìi-thûm","晚上"],["ห้าทุ่ม","hâa-thûm","晚上"]];
-  return SPOKEN.map((x, h) => ({h, en: (h % 12 === 0 ? 12 : h % 12) + (h < 12 ? " AM" : " PM"), clock: String(h).padStart(2, "0") + ":00",
-    sp: x[0], spRo: x[1], per: x[2], fm: N[h] + "นาฬิกา", fmRo: R[h] + "-naa-lí-gaa"}));
-})();
-function timeTableHTML(){
-  const esc2 = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const cell = (th, ro) => `<div class="tt-c"><div class="tt-th">${esc2(th)}</div><div class="tt-ro">${esc2(ro)}</div></div><button class="tt-say" data-say="${esc2(th)}" aria-label="唸出來">🔊</button>`;
-  return `<div class="tt-wrap" data-v="${window._ttV || "sp"}"><div class="tt-title">一天 24 小時怎麼說（12 AM – 11 PM）</div>
-    <div class="tt-sub">口語：凌晨用 <b>ตี</b>、白天用 <b>โมง</b>、晚上用 <b>ทุ่ม</b>；正式（公文、時刻表）：數字＋<b>นาฬิกา</b>。後面加 <b>ครึ่ง</b> 是「半」，例如 <b>แปดโมงครึ่ง</b>（八點半）。</div>
-    <div class="tt-seg" role="tablist"><span class="tt-thumb"></span><button type="button" data-v="sp" role="tab">口語說法</button><button type="button" data-v="fm" role="tab">正式說法（24 小時制）</button></div>
-    <div class="tt-scroll"><table class="tt"><thead><tr><th>時間</th><th class="c-sp">口語</th><th class="c-fm">正式</th></tr></thead><tbody>` +
-    TIME_ROWS.map(r => `<tr class="tt-p-${["午夜","凌晨"].includes(r.per) ? "n" : r.per === "早上" ? "m" : r.per === "中午" ? "d" : r.per === "下午" ? "a" : r.per === "傍晚" ? "e" : "o"}"><td class="tt-t"><b>${r.en}</b><span>${r.clock}・${r.per}</span></td><td class="c-sp"><div class="tt-cell">${cell(r.sp, r.spRo)}</div></td><td class="c-fm"><div class="tt-cell">${cell(r.fm, r.fmRo)}</div></td></tr>`).join("") +
-    `</tbody></table></div></div>`;
-}
 function renderReference(){
   AUTO.stop();
   const view = document.getElementById("referenceView");
@@ -240,15 +209,6 @@ function renderReference(){
   }
   view.innerHTML = "";
   view.insertAdjacentHTML("afterbegin", '<div class="auto-bar"><button class="auto-btn" type="button">▶ 自動播放</button><span class="auto-n">依序唸出這個分類的 ' + items.length + ' 個單字</span></div>');
-  if(currentCat === "Time" && !currentSearch.trim()){
-    const tw = document.createElement("div"); tw.innerHTML = timeTableHTML(); view.appendChild(tw.firstElementChild);
-    view.querySelectorAll(".tt-say").forEach(b => b.onclick = () => speak(b.dataset.say));
-    const ttw = view.querySelector(".tt-wrap"), ttSet = v => { window._ttV = v; ttw.dataset.v = v; };
-    ttw.querySelectorAll(".tt-seg button").forEach(b => b.onclick = () => ttSet(b.dataset.v));
-    let tx0 = 0, ty0 = 0;   // 表格上左右滑動也能切換
-    ttw.addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, {passive:true});
-    ttw.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0; if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) ttSet(dx < 0 ? "fm" : "sp"); }, {passive:true});
-  }
   const grid = document.createElement("div");
   grid.className = "grid";
   const mk1 = (v, i) => {

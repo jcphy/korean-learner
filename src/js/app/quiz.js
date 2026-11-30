@@ -1,6 +1,6 @@
 /* ===== 測驗 ===== */
-/* 對錯標記：打勾／叉叉＋泰文（ถูกต้อง 正確、ผิด 錯） */
-const aqMarkHTML = ok => `<span class="aq-v ${ok ? "ok" : "bad"}" role="img" aria-label="${ok ? "答對" : "答錯"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ok ? "M5.5 12.6l4.2 4.2 8.8-9.4" : "M7 7l10 10M17 7L7 17"}"/></svg><span class="thai" lang="th">${ok ? "ถูกต้อง" : "ผิด"}</span></span>`;
+/* 對錯標記：打勾／叉叉＋韓文（정답 正確、오답 錯） */
+const aqMarkHTML = ok => `<span class="aq-v ${ok ? "ok" : "bad"}" role="img" aria-label="${ok ? "答對" : "答錯"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ok ? "M5.5 12.6l4.2 4.2 8.8-9.4" : "M7 7l10 10M17 7L7 17"}"/></svg><span class="thai" lang="ko">${ok ? "정답" : "오답"}</span></span>`;
 
 const QUIZ = (function(){
   const $ = id => document.getElementById(id);
@@ -9,11 +9,11 @@ const QUIZ = (function(){
   const BYENG = {}; ALL.forEach(v => { (BYENG[v.eng] = BYENG[v.eng] || []).push(v); });
   const BYTHAI = {}; ALL.forEach(v => { BYTHAI[v.thai] = v; });
   const MODES = [
-    {id:"th2zh",  t:"泰→中",       d:"看泰文選意思", pts:10},
-    {id:"zh2th",  t:"中→泰",       d:"看中文選泰文", pts:10},
+    {id:"th2zh",  t:"韓→中",       d:"看韓文選意思", pts:10},
+    {id:"zh2th",  t:"中→韓",       d:"看中文選韓文", pts:10},
     {id:"listen", t:"聽音選義", d:"聽發音選意思", pts:12},
-    {id:"spell",  t:"拼寫",        d:"看中文，用泰文鍵盤打出來（高難度）", pts:20, hard:true},
-    {id:"dict",   t:"聽寫",        d:"聽發音，用泰文鍵盤打出來（最高難度）", pts:25, hard:true}
+    {id:"spell",  t:"拼寫",        d:"看中文，用韓文鍵盤打出來（高難度）", pts:20, hard:true},
+    {id:"dict",   t:"聽寫",        d:"聽發音，用韓文鍵盤打出來（最高難度）", pts:25, hard:true}
   ];
   const MODE = {}; MODES.forEach(m => { MODE[m.id] = m; });
   const GAMES = [
@@ -39,7 +39,7 @@ const QUIZ = (function(){
   let G = null;          // 目前這一局
   let tickT = 0, nextT = 0;
 
-  const norm = s => String(s).normalize("NFC").replace(/ํา/g, "ำ").replace(/[\s​‌‍]/g, "");
+  const norm = s => String(s).normalize("NFC").replace(/[\s​‌‍]/g, "");
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const hasArt = v => ART.hasFood(v.thai, v.cat);
   const hasMp3 = v => !!audioFor(v.thai);
@@ -77,9 +77,9 @@ const QUIZ = (function(){
       <div class="qz-card"><p class="qz-h">範圍</p><div class="qz-chips">${gChips}</div>
         <div class="qz-note">${S.due ? (dc ? "今天有 " + dc + " 個字該複習（收藏與答錯的字）：答對會隔更久再出現，答錯就繼續留在今天。" : "今天沒有要複習的字，明天再來！") : S.fav && !fc ? "還沒有收藏的單字，到單字表或字卡按愛心「收藏」加入；答錯的字也會自動收進來。" : S.rand ? "每一局會隨機抽一個單元來考。" : S.fav ? "收藏範圍含手動收藏與答錯的字，共 " + n + " 個單字。" : "目前範圍共 " + n + " 個單字。"}</div></div>
       <div class="qz-card"><p class="qz-h">題型（可複選，會隨機混出）</p><div class="qz-chips">${mChips}</div>
-        <div class="qz-note">拼寫、聽寫要用泰文鍵盤輸入，答對分數較高；用了「提示」分數減半。</div></div>
+        <div class="qz-note">拼寫、聽寫要用韓文鍵盤輸入，答對分數較高；用了「提示」分數減半。</div></div>
       <div class="qz-card"><p class="qz-h">玩法</p><div class="qz-chips">${gmChips}</div>
-        <div class="qz-note">限時：時間內看你能答幾題。答對 +10～25 分，連對有加成。<br><label style="cursor:pointer"><input type="checkbox" id="qzRo" ${S.ro ? "checked" : ""}> 顯示羅馬拼音（泰→中、中→泰）</label></div></div>
+        <div class="qz-note">限時：時間內看你能答幾題。答對 +10～25 分，連對有加成。<br><label style="cursor:pointer"><input type="checkbox" id="qzRo" ${S.ro ? "checked" : ""}> 顯示羅馬拼音（韓→中、中→韓）</label></div></div>
       <button class="qz-go" id="qzStart" ${n ? "" : "disabled"}>開始</button>
       <div class="qz-best">${b ? "這個玩法的最高分：" + b + " 分" : ""}</div>`;
   }
@@ -217,10 +217,10 @@ const QUIZ = (function(){
     }else{
       const dict = q.m === "dict";
       h = `<div class="qz-card qz-q">${tag}` + (dict
-        ? `<div><button class="qz-big-say" data-say="${escH(v.thai)}" aria-label="播放">${ART.ui("speaker") || "🔊"}</button></div><div class="qz-hint">聽音，用泰文鍵盤打出這個字</div>`
-        : `<div class="qz-zh">${escH(v.eng)}</div><div class="qz-hint">用泰文鍵盤打出這個字</div>`) +
+        ? `<div><button class="qz-big-say" data-say="${escH(v.thai)}" aria-label="播放">${ART.ui("speaker") || "🔊"}</button></div><div class="qz-hint">聽音，用韓文鍵盤打出這個字</div>`
+        : `<div class="qz-zh">${escH(v.eng)}</div><div class="qz-hint">用韓文鍵盤打出這個字</div>`) +
         `<div id="qzHintLine" class="qz-hint"></div></div>
-        <input id="qzIn" class="qz-in" lang="th" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <input id="qzIn" class="qz-in" lang="ko" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <div class="qz-row"><button id="qzHint">提示</button><button id="qzSkip">不會</button><button class="pri" id="qzSubmit">送出</button></div>`;
     }
     h += `<div id="qzFb"></div>`;
@@ -260,7 +260,7 @@ const QUIZ = (function(){
       fb.innerHTML = `<div class="qz-fb ${ok ? "ok" : "bad"}">${verdict}<div class="qz-key"><div class="qz-key-tx"><b class="thai">${escH(v.thai)}</b><div class="qz-ro">${escH(v.roman)}　<span class="qz-mean">${escH(v.eng)}</span></div>${!ok && typed ? `<div class="qz-ro">你打的：<span class="thai">${escH(typed)}</span></div>` : ""}</div><button class="qz-say" data-say="${escH(v.thai)}" aria-label="播放">🔊</button></div></div>` +
         (!ok && typing
           ? `<div class="qz-prac"><div class="qz-hint">照著上面的答案打一次，才能繼續</div>
-              <input id="qzPr" class="qz-in" lang="th" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+              <input id="qzPr" class="qz-in" lang="ko" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
              <div class="qz-row"><button id="qzPrSkip">跳過</button><button class="pri" id="qzNext" disabled>${last}</button></div>`
           : `<div class="qz-row qz-next"><button class="pri" id="qzNext">${last}</button></div>`);
     }
@@ -287,7 +287,7 @@ const QUIZ = (function(){
     if(op && !q.locked){
       const o = q.opts[+op.dataset.i];
       const ok = o.thai === q.v.thai;
-      // 對答案：四個選項都顯示泰文＋拼音＋意思，點下去可以聽發音
+      // 對答案：四個選項都顯示韓文＋拼音＋意思，點下去可以聽發音
       [...document.querySelectorAll("#qzOpts .qz-opt")].forEach((b, i) => {
         const w = q.opts[i];
         if(w.thai === q.v.thai) b.classList.add("ok"); else if(b === op) b.classList.add("bad");

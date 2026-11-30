@@ -7,16 +7,15 @@
 <script>@@include:js/boot-theme.js@@</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="學一點泰語">
+<meta name="apple-mobile-web-app-title" content="學一點韓語">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@500&display=swap" rel="stylesheet">
-<style id="fontThai">@@include:css/font-thai.css@@</style>
-<title>學一點泰語・ทีละน้อย</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>學一點韓語・조금씩</title>
 <style>@@include:css/base.css@@</style>
 <style id="skin">@@include:css/skin.css@@</style>
 <style id="noDoubleTapZoom">@@include:css/no-double-tap.css@@</style>
@@ -53,7 +52,7 @@
 <script>@@include:js/boot-loader.js@@</script>
 
 <header>
-  <h1>學一點泰語 <span class="brand-sub"><span class="th" lang="th">ทีละน้อย</span><span class="ro">tii-lá-nɔ́ɔi</span></span></h1>
+  <h1>學一點韓語 <span class="brand-sub"><span class="th" lang="ko">조금씩</span><span class="ro">jo-geum-ssik</span></span></h1>
   <p>每天學一點：單字、句型、字母到短文</p>
   <div class="voice-toggle" id="voiceToggle" role="group" aria-label="發音聲音">
     <button id="muteBtn" class="vt-label" data-mute="1" aria-pressed="false" title="點一下靜音／取消靜音"><svg class="vt-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="vt-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="vt-slash" d="M3 3l18 18" stroke-width="2.4"/></svg><span class="vt-txt">發音</span></button>
@@ -71,7 +70,7 @@
       <button id="refBtn" class="active"><span class="ico-w"><svg class="ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M32 16 Q21 8 7 11 V50 Q21 47 32 55 Q43 47 57 50 V11 Q43 8 32 16 Z" fill="#fffaf0" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16 V55" fill="none" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 22 L24 23 M14 31 L24 32 M40 23 L50 22 M40 32 L50 31" fill="none" stroke="#e2302d" stroke-width="3.2" stroke-linecap="round"/></svg></span>單字表</button>
       <button id="flashBtn"><span class="ico-w"><svg class="ico" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="14" width="34" height="42" rx="6" fill="#9fd0b4" transform="rotate(-9 25 35)" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="22" y="10" width="34" height="44" rx="6" fill="#fff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M39 22 L42.5 29 L50 30 L44.5 35 L46 42.5 L39 38.8 L32 42.5 L33.500 35 L28 30 L35.500 29 Z" fill="#ffc533" stroke="#3b2f2a" stroke-width="2.4" stroke-linejoin="round"/></svg></span>字卡</button>
       <button id="phraseBtn">💬 句型</button>
-      <button id="alphaBtn"><span class="al-tab-ic">ก</span> 字母</button>
+      <button id="alphaBtn"><span class="al-tab-ic">가</span> 字母</button>
       <button id="mapBtn">🗺 路線圖</button>
       <button id="travelBtn">🏛 旅遊景點</button>
       <button id="regionBtn">📍 地區・省份</button>
@@ -128,33 +127,13 @@
     </div>
   </div>
 
-  <div id="mapView" style="display:none;">
-    <div class="toolbar" style="margin-bottom:10px">
-      <div class="mode-toggle" id="mapLabelMode">
-        <button data-mode="en" class="active">英文</button>
-        <button data-mode="th">泰文</button>
-        <button data-mode="both">英泰並列</button>
-      </div>
-    </div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">點選地圖上的任一車站，即可聆聽發音並查看例句；拖曳平移、滾輪或雙指縮放。此為示意圖，非實際比例。路線： <b style="color:#6cb33f">BTS Sukhumvit</b> · <b style="color:#00704a">BTS Silom</b> · <b style="color:#1e56a0">MRT Blue</b> · <b style="color:#d6001c">Airport Rail Link</b>. 虛線＝步行連通道。其他路線（Purple、Yellow、Pink、Gold…）未顯示。</div>
-    <div id="mapInfo" class="word-card" style="margin-bottom:10px"><div class="eng">請在地圖上點選一個車站。</div></div>
-    <div class="tv-map" id="mapScroll">
-      <svg id="mapSvg" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-        <g id="mapV"><g id="mapG" transform="translate(190,10)"></g></g>
-      </svg>
-      <div class="tv-ctrl">
-        <button id="mapZoomIn" title="放大" aria-label="放大">＋</button>
-        <button id="mapZoomOut" title="縮小" aria-label="縮小">－</button>
-        <button id="mapFit" title="顯示整張圖" aria-label="顯示整張圖">⤢</button>
-      </div>
-    </div>
-  </div>
+  <div id="mapView" style="display:none;"></div>
 
   <div id="phraseView" style="display:none;">
     <div class="ph-bar">
-      <div class="mode-toggle" id="phGender" title="句尾的禮貌語氣詞">
-        <button data-g="m">ครับ（男性）</button>
-        <button data-g="f">ค่ะ（女性）</button>
+      <div class="mode-toggle" id="phGender" title="句尾的禮貌語氣詞" hidden style="display:none">
+        <button data-g="m">男</button>
+        <button data-g="f">女</button>
       </div>
       <label class="ph-check"><input type="checkbox" id="phRo" checked> 顯示拼音</label>
     </div>
@@ -167,36 +146,16 @@
       <div class="mode-toggle" id="alTabs">
         <button data-t="cons" class="active">子音</button>
         <button data-t="vow">母音</button>
-        <button data-t="tone">聲調</button>
+        <button data-t="final">收尾音</button>
         <button data-t="rule">發音規則</button>
-        <button data-t="font">字體對照</button>
-        <button data-t="quiz">測驗</button>
       </div>
     </div>
-    <div class="al-filters" id="alFilters">
-      <button class="cat-btn active" data-c="all">全部</button>
-      <button class="cat-btn" data-c="m">中類</button>
-      <button class="cat-btn" data-c="h">高類</button>
-      <button class="cat-btn" data-c="l">低類</button>
-    </div>
+    <div class="al-filters" id="alFilters"></div>
     <div id="alBody"></div>
   </div>
   <div class="al-sheet" id="alSheet" role="dialog" aria-modal="true"><div class="al-sheet-card"><button class="al-close" aria-label="關閉">✕</button><div id="alSheetBody"></div></div></div>
 
-  <div id="regionView" style="display:none;">
-    <div class="mode-toggle rg-sub" id="rgSub"><button data-sub="list" class="active">清單</button><button data-sub="map">🗺 地圖</button></div>
-    <div class="categories" id="rgChips"></div>
-    <div id="rgIntro"></div>
-    <div id="rgBody" class="rg-grid"></div>
-    <div id="rgMapWrap" style="display:none;">
-      <div class="rg-map" id="rgMap">
-        <svg id="rgSvg" viewBox="0 0 600 1100" preserveAspectRatio="xMidYMid meet"><g id="rgG"></g></svg>
-        <div class="rg-tip" id="rgTip"></div>
-        <div class="rg-zoom"><button id="rgZin" aria-label="放大">＋</button><button id="rgZout" aria-label="縮小">－</button><button id="rgZfit" aria-label="重設">⤢</button></div>
-      </div>
-      <div id="rgInfo" class="rg-info">點地圖上的省份看介紹</div>
-    </div>
-  </div>
+  <div id="regionView" style="display:none;"></div>
 
   <div id="readView" style="display:none;"><div id="rdBody"></div></div>
   <div id="culView" style="display:none;"><div id="culBody"></div></div>
@@ -213,7 +172,7 @@
       <div class="set-note">開啟時，單字表和字卡的自動播放會先唸一次單字、再唸一次例句：唸到單字時例句自動展開，換下一個字時自動收回。</div></div>
     <div class="set-sec"><b>發音聲音</b>
       <div class="set-seg" id="setVoice"><button data-v="f">女聲</button><button data-v="m">男聲</button></div>
-      <div class="set-note">男聲時，句尾的 คะ／ค่ะ 會自動改成 ครับ。</div></div>
+      <div class="set-note">韓語句子不分男女，男聲和女聲唸的是同一句話。還沒有音檔的字會用手機或電腦內建的韓語語音。</div></div>
     <div class="set-sec"><b>離線存取</b>
       <div class="set-note" id="offNA" style="display:none">目前的開啟方式不支援離線存取。請用網站網址（https）開啟，再回來這裡下載音檔。</div>
   <div class="off-wrap" id="offWrap" hidden>
@@ -222,7 +181,7 @@
       <div id="offMsg"></div>
       <div id="offBar"><i></i></div>
       <button class="pri" id="offDlCur" type="button"></button>
-      <button id="offDlAll" type="button">下載女聲＋男聲（約 100MB）</button>
+      <button id="offDlAll" type="button">下載女聲＋男聲</button>
       <button id="offClear" type="button">清除離線音檔</button>
       <div style="color:var(--muted);font-size:12px;margin-top:8px">建議在 Wi-Fi 下載，並用「分享 → 加入主畫面」開啟，離線時比較不會被 iOS 清掉。沒下載過的音檔，離線時不會有聲音。</div>
     </div>
@@ -231,44 +190,13 @@
   </div></div>
   <div id="favView" style="display:none;"><div id="favBody"></div></div>
 
-  <div id="travelView" style="display:none;">
-    <div class="tv-top">
-      <div class="mode-toggle" id="travelTabs">
-        <button data-map="bkk" class="active">曼谷周邊</button>
-        <button data-map="ayu">大城周邊</button>
-        <button data-map="cnx">清邁周邊</button>
-      </div>
-      <div class="mode-toggle" id="travelLabelMode">
-        <button data-mode="zh" class="active">中文</button>
-        <button data-mode="th">泰文</button>
-        <button data-mode="both">中泰並列</button>
-      </div>
-    </div>
-    <div class="tv-filters" id="travelFilters"></div>
-    <div class="tv-body">
-      <div class="tv-map" id="travelMap">
-        <svg id="travelSvg" xmlns="http://www.w3.org/2000/svg"></svg>
-        <div class="tv-hint" id="tvHint"></div>
-        <div class="tv-ctrl">
-          <button id="tvZoomIn" title="放大" aria-label="放大">＋</button>
-          <button id="tvZoomOut" title="縮小" aria-label="縮小">－</button>
-          <button id="tvFit" title="顯示整張圖" aria-label="顯示整張圖">⤢</button>
-        </div>
-        <div class="tv-legend" id="travelLegend"></div>
-        <div class="tv-hover" id="tvHover"></div>
-      </div>
-      <aside class="tv-side">
-        <div id="travelInfo" class="word-card"></div>
-        <div class="tv-list" id="travelList"></div>
-      </aside>
-    </div>
-  </div>
+  <div id="travelView" style="display:none;"></div>
 
 </div>
 
 <footer><button type="button" id="toTop" class="to-top" aria-label="回到最上面">↑ 回到最上面</button></footer>
 
-<script>@@include:js/art.js@@@@include:js/data/vocab.js@@@@include:js/data/facts.js@@@@include:js/app/core.js@@@@include:js/data/freq.js@@@@include:js/app/words.js@@@@include:js/app/map.js@@@@include:js/app/travel.js@@@@include:js/data/phrases.js@@@@include:js/app/phrases.js@@@@include:js/app/settings.js@@@@include:js/data/alpha.js@@@@include:js/app/alpha.js@@@@include:js/data/regions.js@@@@include:js/app/regions.js@@@@include:js/data/readings.js@@@@include:js/app/readings.js@@@@include:js/app/culture.js@@@@include:js/app/quiz.js@@@@include:js/app/fav-search.js@@</script>
+<script>@@include:js/art.js@@@@include:js/data/vocab.js@@@@include:js/data/facts.js@@@@include:js/app/core.js@@@@include:js/data/freq.js@@@@include:js/app/words.js@@@@include:js/app/explore.js@@@@include:js/data/phrases.js@@@@include:js/app/phrases.js@@@@include:js/app/settings.js@@@@include:js/data/alpha.js@@@@include:js/app/alpha.js@@@@include:js/data/readings.js@@@@include:js/app/readings.js@@@@include:js/app/quiz.js@@@@include:js/app/fav-search.js@@</script>
 <script id="uxJs">@@include:js/ux.js@@</script>
 
 <style>@@include:css/quiz-alpha.css@@</style>

@@ -1,5 +1,5 @@
 
-/* ===== 學一點泰語：分區導覽、今日、範圍選擇、網址記錄位置、泰文鍵盤、備份 ===== */
+/* ===== 學一點韓語：分區導覽、今日、範圍選擇、網址記錄位置、韓文鍵盤、備份 ===== */
 (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -23,7 +23,7 @@
     {id:"today",   t:"首頁", pages:[["today","首頁"],["phrase","句型"],["alpha","字母"],["read","短文"]]},
     {id:"words",   t:"單字", pages:[["ref","單字表"],["flash","字卡"]]},
     {id:"prac",    t:"練習", pages:[["quiz","測驗"]]},
-    {id:"explore", t:"探索", pages:[["map","路線圖"],["travel","景點"],["region","地區・省份"],["cul","文化・歷史"]]},
+    // 探索（路線圖、景點、地區・行政區、文化・歷史）：韓文版準備中，先不放進導覽
     {id:"me",      t:"我的", pages:[["fav","收藏"],["set","設定"]]}
   ];
   const SEC_OF = {}, PAGE_T = {};
@@ -164,8 +164,8 @@
     const favs = FAV.list().slice(0, 8);
     $("todayBody").innerHTML = `<section class="td-card"><h2>今日複習</h2>${main}</section>` +
       `<section class="td-sec"><h3>學習內容</h3><div class="td-rows">` +
-        [["phrase","句型","常用句型與情境"],["alpha","字母","泰文字母與發音"],["read","短文","短文閱讀"]].map(r => `<button type="button" class="td-row" data-go="${r[0]}"><span class="td-k">${r[1]}</span><b>${r[2]}</b>${CHEV}</button>`).join("") + `</div></section>` +
-      (favs.length ? `<section class="td-sec"><h3>最近收藏</h3><div class="td-words">` + favs.map(v => `<button type="button" class="td-w" data-th="${esc(v.thai)}" aria-label="${esc(v.thai)}，${esc(v.eng)}，點一下聽發音"><span lang="th">${esc(v.thai)}</span><small>${esc(v.eng)}</small></button>`).join("") + `</div></section>` : "");
+        [["phrase","句型","常用句型與情境"],["alpha","字母","韓文字母與發音"],["read","短文","短文閱讀"]].map(r => `<button type="button" class="td-row" data-go="${r[0]}"><span class="td-k">${r[1]}</span><b>${r[2]}</b>${CHEV}</button>`).join("") + `</div></section>` +
+      (favs.length ? `<section class="td-sec"><h3>最近收藏</h3><div class="td-words">` + favs.map(v => `<button type="button" class="td-w" data-th="${esc(v.thai)}" aria-label="${esc(v.thai)}，${esc(v.eng)}，點一下聽發音"><span lang="ko">${esc(v.thai)}</span><small>${esc(v.eng)}</small></button>`).join("") + `</div></section>` : "");
   }
   $("todayBody").addEventListener("click", e => {
     if(e.target.closest("#tdDue")){ go("quiz"); QUIZ.startDue(); return; }
@@ -302,12 +302,44 @@
     document.addEventListener("focusout", () => setTimeout(kb, 120));
   }
 
-  /* ---------- 螢幕上的泰文鍵盤（拼寫、聽寫用；電腦沒有泰文鍵盤時） ---------- */
+  /* ---------- 螢幕上的韓文鍵盤（拼寫、聽寫用；裝置沒有韓文輸入法時）：兩벌式（두벌식），按字母即時組字 ---------- */
   (function(){
-    const R0 = ["ๅ/-ภถุึคตจขช", "ๆไำพะัีรนยบลฃ", "ฟหกดเ้่าสวง", "ผปแอิืทมใฝ"];
-    const R1 = ["+๑๒๓๔ู฿๕๖๗๘๙", "๐\"ฎฑธํ๊ณฯญฐ,ฅ", "ฤฆฏโฌ็๋ษศซ.", "()ฉฮฺ์?ฒฬฦ"];
+    const R0 = ["ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ", "ㅁㄴㅇㄹㅎㅗㅓㅏㅣ", "ㅋㅌㅊㅍㅠㅜㅡ"];
+    const R1 = ["ㅃㅉㄸㄲㅆㅛㅕㅑㅒㅖ", "ㅁㄴㅇㄹㅎㅗㅓㅏㅣ", "ㅋㅌㅊㅍㅠㅜㅡ"];
+    const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
+    const JONG = ["", "ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    const VV = {"ㅗㅏ":"ㅘ","ㅗㅐ":"ㅙ","ㅗㅣ":"ㅚ","ㅜㅓ":"ㅝ","ㅜㅔ":"ㅞ","ㅜㅣ":"ㅟ","ㅡㅣ":"ㅢ"};
+    const CC = {"ㄱㅅ":"ㄳ","ㄴㅈ":"ㄵ","ㄴㅎ":"ㄶ","ㄹㄱ":"ㄺ","ㄹㅁ":"ㄻ","ㄹㅂ":"ㄼ","ㄹㅅ":"ㄽ","ㄹㅌ":"ㄾ","ㄹㅍ":"ㄿ","ㄹㅎ":"ㅀ","ㅂㅅ":"ㅄ"};
+    const split2 = (m, x) => { for(const k in m) if(m[k] === x) return [k[0], k[1]]; return null; };
+    const syl = (c, v, t) => String.fromCharCode(0xAC00 + (CHO.indexOf(c) * 21 + JUNG.indexOf(v)) * 28 + (t ? JONG.indexOf(t) : 0));
+    const parts = ch => { const n = ch ? ch.charCodeAt(0) - 0xAC00 : -1; if(n < 0 || n > 11171) return null; return [CHO[Math.floor(n / 588)], JUNG[Math.floor(n % 588 / 28)], JONG[n % 28]]; };
+    // 前一個字 prev 加上字母 j，回傳取代 prev 的字串
+    function addJamo(prev, j){
+      const p = parts(prev), isV = JUNG.includes(j);
+      if(!isV){
+        if(p && !p[2] && JONG.includes(j)) return syl(p[0], p[1], j);
+        if(p && p[2] && CC[p[2] + j]) return syl(p[0], p[1], CC[p[2] + j]);
+        return prev + j;
+      }
+      if(CHO.includes(prev)) return syl(prev, j, "");
+      if(JUNG.includes(prev) && VV[prev + j]) return VV[prev + j];
+      if(p && !p[2]) return VV[p[1] + j] ? syl(p[0], VV[p[1] + j], "") : prev + j;
+      if(p && p[2]){
+        const sp = split2(CC, p[2]);
+        if(sp) return syl(p[0], p[1], sp[0]) + syl(sp[1], j, "");
+        if(CHO.includes(p[2])) return syl(p[0], p[1], "") + syl(p[2], j, "");
+      }
+      return prev + j;
+    }
+    // 刪除：拆掉最後一個字母
+    function delJamo(ch){
+      const p = parts(ch);
+      if(!p) return split2(VV, ch) ? split2(VV, ch)[0] : "";
+      if(p[2]){ const sp = split2(CC, p[2]); return syl(p[0], p[1], sp ? sp[0] : ""); }
+      const vs = split2(VV, p[1]); return vs ? syl(p[0], vs[0], "") : p[0];
+    }
     const qb = $("quizBody"); if(!qb) return;
-    let on = LS.get("thkb", !coarse()), shift = false, target = null;
+    let on = LS.get("kokb", !coarse()), shift = false, target = null;
     document.addEventListener("focusin", e => { if(e.target.matches && e.target.matches(".qz-in")) target = e.target; });
     const live = i => i && document.contains(i) && !i.disabled && !i.readOnly;
     const input = () => live(target) ? target : qb.querySelector(".qz-in:not([disabled]):not([readonly])");
@@ -320,10 +352,10 @@
       i.dispatchEvent(new Event("input", {bubbles:true}));
       if(!coarse()) i.focus();
     }
-    const keys = rows => rows.map(r => `<div class="thkb-r">` + Array.from(r).map(c => `<button type="button" data-k="${esc(c)}">${/[ัิ-ฺ็-๎]/.test(c) ? "◌" + c : esc(c)}</button>`).join("") + `</div>`).join("");
+    const keys = rows => rows.map(r => `<div class="thkb-r">` + Array.from(r).map(c => `<button type="button" data-k="${esc(c)}">${esc(c)}</button>`).join("") + `</div>`).join("");
     function paint(){
       const p = qb.querySelector(".thkb"), t = qb.querySelector(".thkb-t");
-      if(t){ t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); t.textContent = on ? "收起泰文鍵盤" : "打開泰文鍵盤"; }
+      if(t){ t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); t.textContent = on ? "收起韓文鍵盤" : "打開韓文鍵盤"; }
       if(!p) return;
       p.hidden = !on;
       p.innerHTML = keys(shift ? R1 : R0) + `<div class="thkb-r"><button type="button" class="wide${shift ? " on" : ""}" data-f="shift" aria-pressed="${shift}">Shift</button><button type="button" class="wide" data-f="space">空格</button><button type="button" class="wide" data-f="bs" aria-label="刪除">刪除</button></div>`;
@@ -331,20 +363,22 @@
     function ensure(){
       const i = qb.querySelector("#qzIn"); if(!i || qb.querySelector(".thkb-t")) return;
       const t = document.createElement("button"); t.type = "button"; t.className = "thkb-t";
-      const p = document.createElement("div"); p.className = "thkb"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "泰文鍵盤");
+      const p = document.createElement("div"); p.className = "thkb"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "韓文鍵盤");
       i.after(t, p); paint();
     }
     new MutationObserver(ensure).observe(qb, {childList:true, subtree:true});
     qb.addEventListener("mousedown", e => { if(e.target.closest(".thkb")) e.preventDefault(); });
     qb.addEventListener("click", e => {
-      if(e.target.closest(".thkb-t")){ on = !on; LS.set("thkb", on); paint(); return; }
+      if(e.target.closest(".thkb-t")){ on = !on; LS.set("kokb", on); paint(); return; }
       const b = e.target.closest(".thkb button"); if(!b) return;
       if(b.dataset.f === "shift"){ shift = !shift; paint(); return; }
-      if(b.dataset.f === "bs"){ put((a, z) => [Array.from(a).slice(0, -1).join(""), z]); return; }
-      const c = b.dataset.f === "space" ? " " : b.dataset.k;
-      put((a, z) => [a + c, z]);
-      if(shift && b.dataset.k){ shift = false; paint(); }
+      if(b.dataset.f === "bs"){ put((a, z) => [a.slice(0, -1) + delJamo(a.slice(-1)), z]); return; }
+      if(b.dataset.f === "space"){ put((a, z) => [a + " ", z]); return; }
+      const c = b.dataset.k;
+      put((a, z) => [a.slice(0, -1) + addJamo(a.slice(-1), c), z]);
+      if(shift){ shift = false; paint(); }
     });
+    window._KOKB = {addJamo, delJamo};   // 測試用
   })();
 
   /* ---------- 備份學習紀錄（設定頁） ---------- */
@@ -359,8 +393,8 @@
     $("bkOut").onclick = () => {
       const data = {}; try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); data[k] = localStorage.getItem(k); } }catch(e){}
       const d = new Date(), ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
-      const blob = new Blob([JSON.stringify({app: "學一點泰語", v: 1, at: d.toISOString(), data}, null, 1)], {type: "application/json"});
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "學一點泰語-備份-" + ymd + ".json";
+      const blob = new Blob([JSON.stringify({app: "學一點韓語", v: 1, at: d.toISOString(), data}, null, 1)], {type: "application/json"});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "學一點韓語-備份-" + ymd + ".json";
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
       toast("已匯出備份檔");
     };
@@ -370,7 +404,7 @@
       const rd = new FileReader();
       rd.onload = () => {
         let j = null; try{ j = JSON.parse(rd.result); }catch(x){}
-        if(!j || typeof j.data !== "object" || !j.data){ toast("這不是學一點泰語的備份檔"); return; }
+        if(!j || typeof j.data !== "object" || !j.data){ toast("這不是學一點韓語的備份檔"); return; }
         if(!confirm("用這個備份取代目前的收藏、錯題、複習進度和設定？")) return;
         try{ localStorage.clear(); Object.keys(j.data).forEach(k => localStorage.setItem(k, String(j.data[k]))); }catch(x){ toast("還原失敗：瀏覽器不允許寫入"); return; }
         location.reload();

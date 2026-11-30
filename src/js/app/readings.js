@@ -9,7 +9,7 @@ const READ = (function(){
   const rdRo = s => VOICE === "m" ? toMaleRo(s) : s;
   const DICE = ART.ui("shuffle");
   const rdIcon = r => ART.ui("rd_" + r.id, "ico rd-svg") || r.ic;
-  const sentTh = s => toks(s.t).map(k => k.th).join("");
+  const sentTh = s => toks(s.t).map(k => k.th).join(" ");   // 韓文詞間有空格（泰文版是 join(""))
   const sentRo = s => toks(s.t).map(k => k.ro).join(" ");
   function buildDeck(r){
     const seen = {}, out = [];
@@ -24,7 +24,7 @@ const READ = (function(){
     const LV = {1:"初級", 2:"中級", 3:"高級"}, SUB = {1:"約 6 句", 2:"約 20 句以上", 3:"約 50 句"};
     const tabs = [1, 2, 3].map(lv => '<button data-lv="' + lv + '" class="' + (lv === lvTab ? "active" : "") + '">' + LV[lv] + '（' + READINGS.filter(r => r.lv === lv).length + '）</button>').join("");
     const items = READINGS.map((r, i) => r.lv === lvTab ? '<button class="rd-item" data-i="' + i + '"><span class="rd-ic">' + rdIcon(r) + '</span><span class="rd-tt"><b>' + esc(rdTitle(r.th)) + '</b><small>' + esc(rdRo(r.ro)) + '</small><span>' + esc(r.zh) + '　·　' + r.s.length + ' 句</span></span></button>' : "").join("");
-    $("rdBody").innerHTML = '<div class="rd-intro">用簡單的泰文，認識泰國的歷史、文化、飲食、節慶、交通與生活。依難度分成初級、中級、高級三個子頁面，由短到長慢慢讀。點文章裡的字可以看拼音與意思，也可以用字卡複習。</div>' +
+    $("rdBody").innerHTML = '<div class="rd-intro">用簡單的韓文，認識韓國的生活、飲食、交通與文化。依難度分成初級、中級、高級三個子頁面，由短到長慢慢讀。點文章裡的字可以看拼音與意思，也可以用字卡複習。</div>' +
       '<div class="mode-toggle rd-lvtabs" id="rdLvTabs">' + tabs + '</div><button class="rd-rand" id="rdRand">' + DICE + '隨機一篇</button>' +
       '<div class="rd-lv lv' + lvTab + '">' + LV[lvTab] + '　·　' + SUB[lvTab] + '</div><div class="rd-list">' + items + '</div>';
   }
@@ -39,7 +39,7 @@ const READ = (function(){
     let h = head + '<div class="auto-bar"><button class="auto-btn" type="button">▶ 自動播放</button><span class="auto-n">依序唸出標題和全文，點任一句可以跳過去（左右滑動換上一篇／下一篇）</span></div><div class="rd-tools"><label class="ph-check"><input type="checkbox" id="rdRo"' + (showRo ? " checked" : "") + '> 拼音</label><label class="ph-check"><input type="checkbox" id="rdZh"' + (showZh ? " checked" : "") + '> 全部翻譯</label></div><div class="rd-text' + (showRo ? " ro" : "") + '">';
     r.s.forEach((s, i) => {
       h += '<div class="rd-sent" data-i="' + i + '" data-th="' + esc(sentTh(s)) + '"><button class="rd-say sm" data-sent="' + i + '" aria-label="播放這句">🔊</button><div class="rd-toks">' +
-        toks(s.t).map((k, j) => '<span class="rd-tok' + (k.fn ? " fn" : "") + '" data-i="' + i + '" data-j="' + j + '"><span class="th">' + esc(k.th) + '</span><span class="ro">' + esc(k.ro) + '</span></span>').join("") +
+        toks(s.t).map((k, j) => '<span class="rd-tok' + (k.fn ? " fn" : "") + '" data-i="' + i + '" data-j="' + j + '"><span class="th">' + esc(k.th) + '</span><span class="ro">' + esc(k.ro) + '</span></span>').join(" ") +
         '</div><div class="rd-zh' + (showZh ? " show" : "") + '">' + esc(s.zh) + '</div></div>';
     });
     h += '</div><div class="rd-pop" id="rdPop"></div>';

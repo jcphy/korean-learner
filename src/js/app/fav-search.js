@@ -90,10 +90,10 @@ const GS = (function(){
   const panel = document.createElement("div"); panel.id = "gsPanel"; panel.hidden = true; box.appendChild(panel);
   const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm = t => String(t == null ? "" : t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();   // 拼音可以不打聲調符號
-  const GROUPS = {vocab:["book","單字"], phrase:["chat","句型"], place:["@temple","旅遊地點"], station:["map","BTS／MRT 站名"], prov:["pin","省份"], read:["note","短文（標題與句子）"], word:["cards","短文裡的單字"], alpha:["alpha","字母"]};
+  const GROUPS = {vocab:["book","單字"], phrase:["chat","句型"], place:["@temple","旅遊地點"], station:["map","地鐵站名"], prov:["pin","行政區"], read:["note","短文（標題與句子）"], word:["cards","短文裡的單字"], alpha:["alpha","字母"]};
   const gIcon = k => k.charAt(0) === "@" ? ART.place(k.slice(1)) : ART.ui(k, "ico");
   const ORDER = ["vocab","phrase","place","station","prov","word","read","alpha"];
-  const CITY = {bkk:"曼谷", ayu:"大城", cnx:"清邁"};
+  const CITY = {};
   const click = id => document.getElementById(id).click();
   const later = (f, ms) => setTimeout(f, ms || 100);
   const strip = t => String(t).replace(/\{(X|p|q|I)\}/g, "…");
@@ -108,20 +108,20 @@ const GS = (function(){
     }));
     Object.keys(TRAVEL.MAPS).forEach(mk => TRAVEL.MAPS[mk].places.forEach(p =>
       add("place", p.zh + "　" + p.th, (CITY[mk] || "") + "　·　" + p.ro, [p.zh, p.th, p.ro, p.note], q => { click("travelBtn"); later(() => TRAVEL.goto(mk, p.id), 150); })));
-    MAP.nodes().forEach(n => add("station", n.en + (n.th ? "　" + n.th : ""), "BTS／MRT／機場快線站名", [n.en, n.th], q => { click("mapBtn"); later(() => { const el = document.querySelector('#mapSvg .stn[data-key="' + n.key + '"]'); if(el) el.dispatchEvent(new MouseEvent("click", {bubbles:true})); }, 250); }));
+    MAP.nodes().forEach(n => add("station", n.en + (n.th ? "　" + n.th : ""), "地鐵站名", [n.en, n.th], q => { click("mapBtn"); later(() => { const el = document.querySelector('#mapSvg .stn[data-key="' + n.key + '"]'); if(el) el.dispatchEvent(new MouseEvent("click", {bubbles:true})); }, 250); }));
     PROVINCES.forEach(p => add("prov", p.zh + "　" + p.th + "　" + p.en, p.ro, [p.th, p.ro, p.zh, p.en, p.note], q => { REG.setQuery(q); click("regionBtn"); }));
     READINGS.forEach((r, ri) => {
       const toks = t => t.split(" ").map(x => { const p = x.split("|"); const f = p[2].charAt(0) === "·"; return {th:p[0], ro:p[1], zh: f ? p[2].slice(1) : p[2], fn:f}; });
       add("read", r.th + "　" + r.zh, "短文　·　" + r.ro, [r.th, r.ro, r.zh], q => { click("readBtn"); later(() => READ.openAt(ri, -1, 0)); });
       r.s.forEach((s, si) => {
-        const tk = toks(s.t), th = tk.map(k => k.th).join(""), ro = tk.map(k => k.ro).join(" ");
+        const tk = toks(s.t), th = tk.map(k => k.th).join(" "), ro = tk.map(k => k.ro).join(" ");
         add("read", th, s.zh + "　·　〈" + r.zh + "〉第 " + (si + 1) + " 句", [th, ro, s.zh], q => { click("readBtn"); later(() => READ.openAt(ri, si, 0)); });
         const seen = {};
         tk.forEach((k, j) => { if(k.fn || seen[k.th]) return; seen[k.th] = 1;
           add("word", k.th + "　" + k.ro, k.zh + "　·　〈" + r.zh + "〉第 " + (si + 1) + " 句", [k.th, k.ro, k.zh], q => { click("readBtn"); later(() => READ.openAt(ri, si, j)); }); });
       });
     });
-    CONSONANTS.forEach(c => add("alpha", c[0] + "　" + c[1], c[2] + "　·　" + c[3] + "　·　子音", [c[0], c[1], c[2], c[3]], q => { click("alphaBtn"); later(() => ALPHA.cons(c[0]), 150); }));
+    CONSONANTS.forEach(c => add("alpha", c[0] + "　" + c[1], c[2] + "　·　" + c[4] + "　·　子音", [c[0], c[1], c[2], c[6], c[8]], q => { click("alphaBtn"); later(() => ALPHA.cons(c[0]), 150); }));
     VOWELS.forEach((v, i) => add("alpha", v[0] + "　" + v[1], v[2] + "　·　" + v[4] + " " + v[6] + "　·　母音", [v[0], v[1], v[2], v[4], v[5], v[6]], q => { click("alphaBtn"); later(() => ALPHA.vow(i), 150); }));
     return I;
   }
