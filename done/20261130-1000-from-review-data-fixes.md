@@ -1,0 +1,1 @@
+已處理（agent/content/a-level-vocab，commit 53a7447）：#1–#11 全部照建議改；另依協調決定改 #12（축하 拼音 chuk-ha，送氣音化規則說明補上「名詞保留 h」）與 #13（다시 한번 連寫，da-si han-beon）。#10 的雙收尾音資料放在 alpha.js 的 BATCHIM2，畫面由 feature 接上。複查請看 inbox/review/20261130-1020-from-content-recheck-and-batch2.md。
