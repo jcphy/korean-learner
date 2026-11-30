@@ -10,7 +10,7 @@ const PHRASES = [
    {th:"{X} 빼 주세요.", ro:"{X} ppae ju-se-yo.", zh:"請不要加{X}。",
     s:[["고수","go-su","香菜"],["얼음","eo-reum","冰塊"],["파","pa","蔥"],["오이","o-i","小黃瓜"]]},
    {th:"{X} 있어요?", ro:"{X} i-sseo-yo?", zh:"有{X}嗎？",
-    s:[["영어 메뉴","yeong-eo me-nyu","英文菜單"],["자리","ja-ri","位子"],["와이파이","wa-i-pa-i","Wi-Fi"],["포장","po-jang","外帶"]]}
+    s:[["영어 메뉴","yeong-eo me-nyu","英文菜單"],["자리","ja-ri","位子"],["와이파이","wa-i-pa-i","Wi-Fi"],["물티슈","mul-ti-syu","濕紙巾"]]}
   ],
   lines:[
    {who:"them", th:"몇 분이세요?", ro:"myeot bu-ni-se-yo?", zh:"請問幾位？"},
@@ -63,6 +63,6 @@ const PHRASES = [
    {who:"them", th:"이름이 뭐예요?", ro:"i-reu-mi mwo-ye-yo?", zh:"你叫什麼名字？"},
    {th:"한국어를 조금 할 수 있어요.", ro:"han-gu-geo-reul jo-geum hal su i-sseo-yo.", zh:"我會說一點韓語。"},
    {th:"천천히 말해 주세요.", ro:"cheon-cheon-hi mal-hae ju-se-yo.", zh:"請說慢一點。"},
-   {th:"다시 한 번 말해 주세요.", ro:"da-si han beon mal-hae ju-se-yo.", zh:"請再說一次。"}
+   {th:"다시 한번 말해 주세요.", ro:"da-si han-beon mal-hae ju-se-yo.", zh:"請再說一次。"}
   ]}
 ];

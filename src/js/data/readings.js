@@ -6,7 +6,7 @@ const READINGS = [
  {id:"me", ic:"🙋", th:"제 소개", ro:"je so-gae", zh:"自我介紹", lv:1,
   s:[
    {t:"안녕하세요|an-nyeong-ha-se-yo|你好", zh:"你好。"},
-   {t:"저는|jeo-neun|我（是） 대만|dae-man|台灣 사람이에요|sa-ra-mi-e-yo|是人", zh:"我是台灣人。"},
+   {t:"저는|jeo-neun|我 대만|dae-man|台灣 사람이에요|sa-ra-mi-e-yo|是人", zh:"我是台灣人。"},
    {t:"저는|jeo-neun|我 한국어를|han-gu-geo-reul|韓語 공부해요|gong-bu-hae-yo|學習", zh:"我在學韓語。"},
    {t:"한국|han-guk|韓國 음식을|eum-si-geul|食物 좋아해요|jo-a-hae-yo|喜歡", zh:"我喜歡韓國菜。"},
    {t:"특히|teu-ki|尤其 떡볶이가|tteok-bo-kki-ga|辣炒年糕 맛있어요|ma-si-sseo-yo|好吃", zh:"尤其辣炒年糕很好吃。"},
