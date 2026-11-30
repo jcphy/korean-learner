@@ -2,11 +2,12 @@
 const PHR = (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  /* 語體（附錄 G.5）：y＝해요體（預設，資料的 th/ro）、h＝합니다體（欄位 hb）、b＝반말（欄位 bm）。
-     hb、bm 的格式是 [韓文, 拼音]，句型裡一樣可以放 {X}；寫成 "" 表示這句不用這種語體，沒有欄位表示資料還沒補。
+  /* 語體（附錄 G.5）：y＝해요體（預設，資料的 th/ro）、h＝합니다體（欄位 hap）、b＝반말（欄位 ban）。
+     hap、ban 的格式是 {th, ro}（資料格式由「內容」定，見 data/phrases.js 開頭），句型裡一樣可以放 {X}；
+     寫成 null 表示這句不用這種語體（例如店員不會對客人用반말），沒有欄位表示資料還沒補。
      切到的語體沒有寫法時，顯示 해요體並加註。 */
   const LV = {y:{t:"해요體", d:"禮貌・日常：對店員、陌生人、同事都可以用"}, h:{t:"합니다體", d:"正式：廣播、簡報、客服、對長輩或上司"}, b:{t:"반말", d:"半語：對很熟的朋友、比自己小的人；對陌生人用會失禮"}};
-  const LV_KEY = {h:"hb", b:"bm"};
+  const LV_KEY = {h:"hap", b:"ban"};
   let lv = "y", cur = PHRASES[0].id, query = "", scope = null, collapsed = false, showRo = true;   // scope：搜尋時只看某一個情境（再點一次取消）
   const pick = {};
   try { const s = JSON.parse(localStorage.getItem("phr.prefs") || "{}"); if(LV[s.lv]) lv = s.lv; if(s.cur && PHRASES.some(x => x.id === s.cur)) cur = s.cur; if(s.ro === false) showRo = false; } catch(e) {}
@@ -19,8 +20,8 @@ const PHR = (function(){
     L = L || lv;
     if(L === "y") return [o.th, o.ro, ""];
     const v = o[LV_KEY[L]];
-    if(Array.isArray(v) && v[0]) return [v[0], v[1] || "", ""];
-    return [o.th, o.ro, v === "" ? "na" : "todo"];
+    if(v && v.th) return [v.th, v.ro || "", ""];
+    return [o.th, o.ro, v === null || v === "" ? "na" : "todo"];
   }
   const thOf = (o, x, L) => fill(form(o, L)[0], x);
   const roOf = (o, x, L) => fill(form(o, L)[1], x);

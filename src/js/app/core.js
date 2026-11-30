@@ -1,5 +1,5 @@
 const RGB = {
-  "빨간색":[211,47,47], "파란색":[30,90,200], "노란색":[250,204,21], "검은색":[20,20,20], "흰색":[255,255,255]
+  "빨간색":[211,47,47], "파란색":[30,90,200], "노란색":[250,204,21], "검은색":[20,20,20], "흰색":[255,255,255], "초록색":[46,160,67], "회색":[128,128,128], "분홍색":[244,143,177]
 };
 VOCAB.forEach(v => { if(FACTS[v.thai]) v.fact = FACTS[v.thai]; if(RGB[v.thai]) v.rgb = RGB[v.thai]; });
 const escH = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -8,13 +8,14 @@ const swatchHTML = c => `<div class="swatch-row"><span class="swatch" style="bac
 const factHTML = f => `<span class="fact-h">🧠 冷知識</span>${escH(f)}`;
 
 const CATEGORIES = ["All", ...Array.from(new Set(VOCAB.map(v => v.cat)))];
-const CAT_LABEL = {All:"全部", Greetings:"問候・基本句", Grammar:"代名詞・疑問詞", Verbs:"動詞", Adjectives:"形容詞", Numbers:"數字", Time:"時間", Food:"食物", Drinks:"飲料", Family:"家人・稱呼", Places:"地點・場所", Transportation:"交通", Colors:"顏色"};
+const CAT_LABEL = {All:"全部", Greetings:"問候・基本句", Grammar:"代名詞・疑問詞", Verbs:"動詞", Adjectives:"形容詞", Numbers:"數字", Time:"時間", Food:"食物", Drinks:"飲料", Family:"家人・稱呼", Places:"地點・場所", Transportation:"交通", Colors:"顏色", People:"人物・職業", Body:"身體", Nature:"天氣・自然", Things:"物品・生活", Adverbs:"副詞"};
 const CAT_GROUPS = [
-  {id:"lang",  t:"語言基礎",   cats:["Greetings","Grammar","Verbs","Adjectives","Colors"]},
+  {id:"lang",  t:"語言基礎",   cats:["Greetings","Grammar","Verbs","Adjectives","Adverbs","Colors"]},
   {id:"num",   t:"數字・時間", cats:["Numbers","Time"]},
   {id:"food",  t:"飲食",       cats:["Food","Drinks"]},
-  {id:"people",t:"人物",       cats:["Family"]},
-  {id:"trip",  t:"生活・交通", cats:["Places","Transportation"]}
+  {id:"people",t:"人物・身體", cats:["Family","People","Body"]},
+  {id:"trip",  t:"生活・交通", cats:["Things","Places","Transportation"]},
+  {id:"nature",t:"天氣・自然", cats:["Nature"]}
 ];
 const GROUP_OF = {}; CAT_GROUPS.forEach(g => g.cats.forEach(c => { GROUP_OF[c] = g.id; }));
 const GROUP_LABEL = {}; CAT_GROUPS.forEach(g => { GROUP_LABEL[g.id] = g.t; });

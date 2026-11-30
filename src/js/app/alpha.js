@@ -272,7 +272,10 @@ const ALPHA = (function(){
         <div class="al-grid vow">${VOWELS.map((v, i) => `<button class="al-tile vt ${v[3] === "b" ? "s" : "l"}" data-v="${i}"><span class="al-ch">${esc(v[0])}</span><span class="al-ro">${esc(v[2])}</span></button>`).join("")}</div>`;
     } else if(tab === "final"){
       body.innerHTML = `<div class="ph-note">收尾音（받침）寫在字的下方。寫法有很多種，但實際只唸成 7 個代表音。</div>` +
-        BATCHIM.map(b => `<details class="al-rule" open><summary>代表音 [${b[0]}]　${esc(b[2])}</summary><div class="al-sub">寫成：${esc(b[1])}</div>${exBox(b[3], b[4], b[5], b[6])}</details>`).join("");
+        BATCHIM.map(b => `<details class="al-rule" open><summary>代表音 [${b[0]}]　${esc(b[2])}</summary><div class="al-sub">寫成：${esc(b[1])}</div>${exBox(b[3], b[4], b[5], b[6])}</details>`).join("") +
+        // 雙收尾音（겹받침）：資料 BATCHIM2 = [寫法, 唸成, 例字, 唸法, 拼音, 中文, 說明]（由「內容」提供）
+        (typeof BATCHIM2 !== "undefined" && BATCHIM2.length ? `<h3 class="ph-h">雙收尾音（겹받침） <span>兩個子音只唸其中一個</span></h3>` +
+          BATCHIM2.map(b => `<details class="al-rule"><summary><span lang="ko">${esc(b[0])}</span> → [${esc(b[1])}]　<span lang="ko">${esc(b[2])}</span></summary>${exBox(b[2], b[4], b[5], b[3])}${b[6] ? `<div class="ph-note">💡 ${esc(b[6])}</div>` : ""}</details>`).join("") : "");
     } else if(tab === "rule"){
       body.innerHTML = `<div class="ph-note">韓語沒有聲調，難的是「寫法和唸法不一樣」。下面是最常見的規則，方括號是實際唸法。想考考自己，到「測驗」選「發音規則」。</div>` +
         SOUND_RULES.map((r, i) => `<details class="al-rule"${i < 2 ? " open" : ""}><summary>${esc(r[0])}（${esc(r[1])}）</summary><div class="al-sub">${esc(r[2])}</div>${r[3].map(x => exBox(x[0], x[2], x[3], x[1])).join("")}</details>`).join("");
@@ -559,6 +562,7 @@ const ALPHA = (function(){
     CONSONANTS.forEach(c => out.push(c[1], c[6]));
     VOWELS.forEach(v => out.push(v[1], v[4]));
     BATCHIM.forEach(b => out.push(b[3]));
+    if(typeof BATCHIM2 !== "undefined") BATCHIM2.forEach(b => out.push(b[2]));
     SOUND_RULES.forEach(r => r[3].forEach(x => out.push(x[0])));
     ruleBank().forEach(r => out.push(r[0]));
     return [...new Set(out)];
