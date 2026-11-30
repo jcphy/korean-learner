@@ -28,3 +28,9 @@
 - 探索區三頁加「地圖／清單」切換：首爾地鐵示意圖（可縮放、點站看卡片）、景點地圖（依類別上色）、行政區格狀示意圖。
 - 只改 src/js/app/explore.js。資料仍用 SEOUL_SEED fallback（geo/ll/t 欄位）；content 出 data/seoul.js 時請帶同欄位。
 - ⚠ 站點座標為近似值；1/3/4/5 號線只畫部分；行政區無真實邊界資料。
+
+## 2026-11-30 真實比例地圖（agent/feature/real-map）
+- 地區頁改成真實邊界：src/js/data/korea-geo.js（tools/make_geo.py 產生，來源 SGIS→vuski/admdongkor ver20261001，CC BY 4.0／공공누리 1）。
+- 地鐵、景點改成等比例投影（拿掉西邊壓縮）。站點官方座標要等使用者下載 CSV → tools/make_stations.py → src/js/data/seoul-stations.js。
+- 改到模板 src/index.template.html：在 explore.js 前多引入 korea-geo.js、seoul-stations.js（請 main 留意）。
+- ⚠ 給內容：邊界資料顯示 2026-07-01 光州＋全羅南道合併為 전남광주통합특별시，provinces 清單要不要改待使用者決定。
