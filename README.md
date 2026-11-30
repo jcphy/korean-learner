@@ -4,7 +4,7 @@
 
 網站（預計）：https://jcphy.github.io/korean-learner/
 
-> 狀態（2026-11-30）：規劃中，還沒有程式與資料。下表是目標功能，數字待內容完成後再填。
+> 狀態（2026-11-30）：骨架完成。已可用：首頁、單字表、字卡（起步 95 字）、句型（4 個情境）、字母、短文（2 篇）、測驗、收藏、設定。還沒做：探索區、音檔（目前用裝置內建語音）、字母測驗。下表是目標功能。
 
 ## 功能
 
@@ -41,23 +41,25 @@
 
 離線功能只在透過網站網址（https）開啟時可用。
 
-## 檔案說明（預計，比照泰文版）
+## 檔案說明
 
 | 檔案 | 用途 |
 |---|---|
-| `index.html` | 網站主程式 |
-| `audio/`、`audio/m/` | 女聲、男聲音檔與索引 `manifest.js` |
+| `src/` | 原始碼：`index.template.html`（骨架）、`css/`、`js/data/`（資料）、`js/app/`（功能）、`js/ux.js`、`js/art.js` |
+| `build.py` | 把 `src/` 組成 `index.html` |
+| `index.html` | 網站主程式（產生檔，不要直接改） |
+| `audio/`、`audio/m/` | 女聲、男聲音檔與索引 `manifest.js`（目前是空的） |
 | `sw.js` | 離線快取 |
-| `manifest.webmanifest`、`icon-*.png` | 加到主畫面的設定與圖示 |
+| `manifest.webmanifest`、`icon-*.png` | 加到主畫面的設定與圖示（圖示還是泰文版的） |
 | `agent.md`、`status.md` | 多 agent 分工與進度（不屬於網站內容） |
-| `泰文版參考/` | 從泰文專案複製來的原始 `agent.md`、`status.md`、`README.md`，只供對照 |
+| `泰文版參考/` | 泰文專案原本的 `agent.md`、`status.md`、`README.md`，只供對照 |
 
-## 本機更新流程（預計）
+## 更新流程
 
-1. 修改 repo 的 `index.html`。
-2. 有新增或修改發音文字時，更新 `audio_list.json`，執行 `python3 make_audio.py`（需要自己的 Google Cloud TTS API 金鑰；只補做缺少的音檔）。
-3. 執行 `python3 publish.py`，輸出到 `site/`（含 `sw.js`）。
-4. 發布 `site/` 的內容到 GitHub Pages。
+1. 修改 `src/` 裡的檔案。
+2. 執行 `python3 build.py`，產生 `index.html`。
+3. 有新增或修改發音文字時，更新 `audio_list.json`，執行 `python3 make_audio.py`（還沒建立；需要自己的 Google Cloud TTS API 金鑰）。
+4. 推到 GitHub，由 GitHub Pages 發布。
 
 ## 資料與隱私
 

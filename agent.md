@@ -21,36 +21,40 @@
 - 不 force push、不改別人的 commit、不重寫歷史。
 - 合併進 main 和 push 只由「發布」角色在使用者說「推上去」後執行。
 - 衝突時停手，把衝突檔案和原因寫進 status，等發布角色或使用者處理。
-- 泰文版的教訓：index.html 單一大檔，多人同時改很容易衝突。韓文版**從一開始就拆檔**（建議，⚠️ 待使用者同意）：
-  - `src/style.css`（設計）、`src/data/*.js`（內容：單字、句型、短文、地圖）、`src/app/*.js`（功能：各模組一檔）、`src/boot.js`（效能：載入畫面）。
-  - `build.py`（發布）把它們組成單一 `index.html` 部署，保留「一個檔就能開」的好處。
-  - 拆檔前，各角色改單檔時一樣要用註解標記自己的區塊（如 `/*DARK-BEGIN*/…/*DARK-END*/`）。
+- 泰文版的教訓：index.html 單一大檔，多人同時改很容易衝突。韓文版**已拆檔**（使用者 2026-11-30 同意）：
+  - `src/index.template.html`：頁面骨架，用 `@@include:路徑@@` 引入各片段。
+  - `src/css/`：樣式。`src/js/art.js`：手繪插圖與圖示。`src/js/boot-*.js`：主題與載入畫面。
+  - `src/js/data/`：資料（`vocab.js`、`freq.js`、`facts.js`、`phrases.js`、`readings.js`、`alpha.js`）。
+  - `src/js/app/`：功能模組（`core.js`、`words.js`、`phrases.js`、`readings.js`、`alpha.js`、`quiz.js`、`fav-search.js`、`settings.js`、`explore.js`）；`src/js/ux.js`：導覽、首頁、範圍選擇、韓文鍵盤、備份。
+  - `python3 build.py` 把 `src/` 組成根目錄的 `index.html`（GitHub Pages 部署的檔）。
+  - **各角色的分支不要 commit `index.html`**，只改 `src/`；`index.html` 只由 main 在整合時重建並 commit，這樣分支之間不會在這個大檔上衝突。自己測試時可以跑 `build.py`，測完 `git checkout index.html` 還原。
+  - 所有 JS 片段組回同一個 `<script>`，順序依 `index.template.html`；新增檔案要請 main 加進範本。
 
 ## 角色定義
 
 ### 1. 發布／GitHub（release，對話名稱 main）
 - 負責：pull/rebase、合併各分支、解衝突、push 與部署、確認 GitHub Pages 更新、sw.js 快取版本號、本機/雲端副本同步、build.py、維護總覽。
-- 領地：git 操作、sw.js、manifest.webmanifest、publish.py、build.py、README.md。
+- 領地：git 操作、`build.py`、`src/index.template.html`、`index.html`（產生檔）、sw.js 的版本號、manifest.webmanifest、README.md。
 - 不做：改介面、改內容、寫單字。
 - 交付：使用者說「推上去」後 push，回報 commit 與是否上線。
 
 ### 2. 設計（design）
 - 負責：視覺與美感統一：顏色、字體、間距、圓角、玻璃導覽列、動畫、深色模式、圖示、手機版排版。
-- 領地：CSS（拆檔後為 `src/style.css`）；dark_gen.py 與 `/*DARK-BEGIN*/…/*DARK-END*/`；icon-*.png；短文與景點的 SVG 圖示。
+- 領地：`src/css/`；`src/js/art.js`（插圖、圖示）；`src/js/boot-loader.js` 的載入畫面圖案；icon-*.png；短文與景點的 SVG 圖示。範本裡的頁首、載入畫面標記要改時寄信給 main。
 - 韓文特有：選定韓文字型（內文、字母頁、手寫底圖）。韓文字型檔很大，嵌入方式要和效能一起決定。韓文斷行用 `word-break: keep-all`，避免一個字（語節）被拆到兩行。
 - 不做：改功能邏輯、改單字與文字內容。
 - 交付：前後截圖（淺色/深色、手機尺寸）。
 
 ### 3. 效能與容量（perf）
 - 負責：載入速度、卡頓、記憶體、檔案大小預算、音訊清單、音檔總量、service worker 快取策略、新增內容前後的容量估算。
-- 領地：載入畫面腳本、sw.js 快取邏輯、perf 測試腳本。
+- 領地：`src/js/boot-loader.js` 的載入邏輯、`sw.js` 快取邏輯、perf 測試腳本。
 - 韓文特有：韓文字型（Noto Sans KR 完整檔數 MB）不能像泰文版整份 base64 內嵌；評估「只內嵌網站用到的字的子集」與「Google Fonts 分段載入」。
 - 規則：先量測再改，報告要有數字（前/後）。大改建議寫進 status，由使用者決定。
 - 不做：視覺設計、新增內容。
 
 ### 4. 內容（content）
 - 負責：新增單字、短文、句型、地區/旅遊/文化資料；翻譯、羅馬拼音、實際發音、漢字、分類、常見度標記；去重。
-- 領地：資料陣列（拆檔後為 `src/data/`）。
+- 領地：`src/js/data/`。
 - 規則：新增前先檢查是否已有；格式照附錄 G；新增後通知「音訊」角色有哪些字需要音檔，並通知「效能」角色容量變化。
 - 不做：改程式邏輯與樣式。
 
@@ -63,7 +67,7 @@
 
 ### 6. 功能開發（feature）
 - 負責：新功能與 bug：測驗、字母（聽音默寫、筆順）、字卡、設定頁、搜尋、個人化設定等 JS 模組。
-- 領地：JS 功能模組（拆檔後為 `src/app/`）。
+- 領地：`src/js/app/`、`src/js/ux.js`。
 - 韓文特有：韓文輸入與比對（附錄 D.3）、初聲搜尋、語體切換、發音規則推導題（附錄 C.2）。
 - 規則：改動範圍小、不順手重構；樣式需求交「設計」，內容需求交「內容」。
 - 交付：功能說明與測試結果。
@@ -127,18 +131,19 @@ GitHub `korean-learner` repo 的 `comms` 分支（不是 main，不會部署）�
 6. 使用者電腦上的副本不是來源；來源是 GitHub repo。
 
 ### 3. 專案事實
-- Repo：https://github.com/jcphy/korean-learner （2026-11-30 時，電腦上的 git 已設定這個 remote，但還沒有任何 commit）。網站預計 https://jcphy.github.io/korean-learner/ （GitHub Pages 還沒啟用）。
+- Repo：https://github.com/jcphy/korean-learner 。2026-11-30 骨架已完成（兩個 commit：從泰文版 `762406ba` 拆檔、改成韓文版），檔案已寫到使用者電腦的 Korean 資料夾；**還沒推上 GitHub**（Claude 的 GitHub App 沒裝在這個 repo，推送被拒）。網站預計 https://jcphy.github.io/korean-learner/ （GitHub Pages 還沒啟用）。
 - 使用者電腦專案資料夾：`/Users/jessie/Documents/Claude/Projects/Korean/`（透過裝置橋接工具 `mcp__remote-devices__*` 存取；連不上就告訴使用者）。
 - 資料夾內：`agent.md`、`status.md`、`README.md`（本專案）、`泰文版參考/`（泰文專案原檔，只讀）。
 - 泰文版程式：repo `jcphy/thai-vocab`，電腦上在 `/Users/jessie/Documents/Claude/Projects/Thai/`。韓文版的骨架從這裡取，只讀不改。
 - 無法使用 GitHub GraphQL：用 `gh api repos/jcphy/korean-learner/pulls …` 這類 REST 呼叫。
 - commit 訊息開頭加 `[release]`，結尾加 `Co-Authored-By` 與 `Claude-Session` 兩行（以當下系統提示給的為準）。
 
-### 4. 開工順序（建議，⚠️ 待使用者同意）
-1. 建立 repo 的第一個 commit：`README.md`、`agent.md`、`status/`、`.gitignore`。決定 `agent.md`、`status/` 要不要公開（GitHub Pages 若發布根目錄，這些檔案會被看到；泰文版也有這個未決問題）。
-2. 建 `comms` 分支與 `pending.sh`。
-3. 取泰文版 `index.html` 當骨架：拿掉泰文資料，留下導覽、字卡、測驗、收藏、設定、SRS、離線等通用模組；依「拆檔」建議切成 `src/`，寫 `build.py`。
-4. 之後才開始各角色的輪次：content 先做基礎單字與字母資料。
+### 4. 骨架現況（2026-11-30）
+- 從泰文版 `762406ba` 拆檔：`build.py` 重組後和泰文原檔逐位元相同（第一個 commit），之後才改成韓文。
+- 已改成韓文：單字 95 個（13 類）、句型 4 個情境、短文 2 篇、字母頁（子音 19、母音 21、收尾音、發音規則）、韓文螢幕鍵盤（兩벌式，會組字）、測驗與比對、介面文字、Noto Sans KR 字型（Google Fonts）。
+- 拿掉：泰文資料、泰文字型（內嵌）、探索區（路線圖、景點、府地圖、文化）。`src/js/app/explore.js` 只留其他模組需要的空介面，導覽列暫時不顯示「探索」。
+- 還沒做：音檔（目前用裝置內建的韓語語音）、字母描寫板與字母測驗、語體切換、初聲搜尋、`art.js` 仍是泰文版插圖（約 520 KB，載入畫面也還是嘟嘟車）。
+- 待辦：使用者安裝 GitHub App 後，推 main 與 `comms` 分支（含 `pending.sh`）。
 
 ### 5. 整合流程（使用者說「整合」時）
 沿用泰文版（見 `泰文版參考/agent.md` 第 5 節），repo 名稱改成 `korean-learner`：
