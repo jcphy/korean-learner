@@ -1,0 +1,3 @@
+
+/* 點兩下不放大；雙指縮放照常。地圖、手寫板原本的 touch-action:none 優先權較高，不受影響 */
+*{ touch-action:manipulation; }

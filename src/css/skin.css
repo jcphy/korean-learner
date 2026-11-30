@@ -1,0 +1,577 @@
+
+/* ===== 外觀層（版面・配色・透明感）=====
+   放在第二個 <style>，dark_gen.py 只會處理第一個，重跑不會蓋掉這裡。
+   深色模式的舊規則帶 !important，所以這裡的顏色也要帶 !important。 */
+:root{
+  --bg:#f7f2eb; --card:#fffdfa; --ink:#2d2520; --muted:#716559;
+  --accent:#b53a2b; --accent2:#1d6f55; --gold:#c4942f;
+  --border:rgba(92,66,42,.13);
+  --accent-fill:#b53a2b; --accent2-fill:#1d6f55;
+  --accent-soft:rgba(181,58,43,.10); --accent-line:rgba(181,58,43,.28);
+  --surface:rgba(255,253,250,.82); --track:rgba(112,80,48,.075); --raised:#fffdfa;
+  --glass:rgba(252,248,242,.74); --glass-line:rgba(255,255,255,.75);
+  --roman:#a8503f;
+  --wash-a:rgba(232,170,72,.17); --wash-b:rgba(58,140,112,.09); --wash-c:rgba(196,78,60,.07);
+  --shadow:0 1px 2px rgba(74,48,28,.05), 0 6px 20px -8px rgba(74,48,28,.13);
+  --float:0 2px 6px rgba(74,48,28,.07), 0 14px 34px -12px rgba(74,48,28,.24);
+}
+:root[data-theme="dark"]{
+  --bg:#191716; --card:#252120; --ink:#ede6dd; --muted:#b0a498;
+  --accent:#f08572; --accent2:#6ac7a2; --gold:#dcb565;
+  --border:rgba(255,236,218,.105);
+  --accent-fill:#ac4436; --accent2-fill:#27735a;
+  --accent-soft:rgba(240,133,114,.16); --accent-line:rgba(240,133,114,.36);
+  --surface:rgba(255,239,224,.052); --track:rgba(255,239,224,.052); --raised:rgba(255,239,224,.13);
+  --glass:rgba(34,30,28,.72); --glass-line:rgba(255,236,218,.11);
+  --roman:#e79b89;
+  --wash-a:rgba(210,142,70,.085); --wash-b:rgba(70,160,126,.065); --wash-c:rgba(190,80,66,.055);
+  --shadow:0 1px 2px rgba(0,0,0,.25), 0 8px 22px -10px rgba(0,0,0,.55);
+  --float:0 2px 8px rgba(0,0,0,.35), 0 18px 40px -14px rgba(0,0,0,.7);
+}
+:root{ background:var(--bg); -webkit-tap-highlight-color:transparent; }
+:root:root:root body{ background:transparent !important; line-height:1.5; accent-color:var(--accent-fill); }
+:root:root:root body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(90vmax 60vmax at 0% -8%, var(--wash-a), transparent 62%),
+    radial-gradient(70vmax 60vmax at 108% 24%, var(--wash-b), transparent 60%),
+    radial-gradient(80vmax 55vmax at 20% 108%, var(--wash-c), transparent 62%),
+    var(--bg); }
+::selection{ background:rgba(208,150,50,.30); }
+:root:root:root :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+:root:root:root input{ caret-color:var(--accent); }
+
+/* ---- 標題列：一行放完，把空間還給內容 ---- */
+:root:root:root header{ max-width:980px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 20px 0; display:grid; grid-template-columns:1fr auto; column-gap:14px; align-items:center; text-align:left; background:none !important; border:0 !important; }
+:root:root:root header h1{ grid-column:1; font-size:25px; line-height:1.4; letter-spacing:0; margin:0; }
+:root:root:root header h1 span{ margin-left:6px; }
+:root:root:root header p{ grid-column:1; font-size:13px; }
+:root:root:root header .voice-toggle{ grid-column:2; grid-row:1 / span 2; margin:0; }
+:root:root:root .container{ padding-top:14px; }
+
+:root:root:root .voice-toggle{ background:var(--surface) !important; border:1px solid var(--border) !important; box-shadow:var(--shadow); }
+:root:root:root .voice-toggle button.active{ background:var(--accent-fill) !important; color:#fff !important; }
+
+/* ---- 搜尋 + 分頁 ---- */
+:root:root:root .toolbar > .search{ flex:1 1 100%; }
+:root:root:root .toolbar > .search input{ width:100%; height:46px; padding:0 40px 0 44px; border-radius:999px; background-color:var(--surface) !important; border:1px solid var(--border) !important; box-shadow:var(--shadow);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23918274' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m20 20-4.2-4.2'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:16px 50%; background-size:19px; }
+:root:root:root .toolbar > .search input:focus{ outline:none; border-color:var(--accent-line) !important; box-shadow:0 0 0 3px var(--accent-soft); }
+:root:root:root ::placeholder{ color:var(--muted) !important; opacity:.9; }
+
+:root:root:root #viewTabs{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:2px; width:100%; padding:6px; border-radius:20px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); }
+:root:root:root #viewTabs button, :root:root:root #viewTabs button:nth-child(n){ grid-column:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:58px; padding:7px 0 6px; border:0 !important; border-radius:14px; background:transparent !important; color:var(--muted) !important; font-size:12px; line-height:1.25; letter-spacing:-.01em; white-space:nowrap; transition:background-color .18s ease, color .18s ease; }
+:root:root:root #viewTabs button:hover{ background:var(--track) !important; color:var(--ink) !important; }
+:root:root:root #viewTabs button.active{ background:var(--accent-soft) !important; color:var(--accent) !important; font-weight:700; box-shadow:inset 0 0 0 1px var(--accent-line); }
+:root:root:root #viewTabs .ico-w, :root:root:root #viewTabs .al-tab-ic{ display:flex; align-items:center; justify-content:center; width:24px; height:24px; margin:0; font-size:21px; line-height:1; }
+:root:root:root #viewTabs .ico-w .ico{ width:23px; height:23px; }
+:root:root:root #alphaBtn.active .al-tab-ic, :root:root:root .al-tab-ic{ color:var(--accent) !important; }
+
+/* ---- 子分頁：分段控制，選中的那格浮起來 ---- */
+:root:root:root .mode-toggle:not(#viewTabs), :root:root:root .set-seg{ display:inline-flex; flex-wrap:wrap; gap:3px; max-width:100%; padding:4px; border-radius:15px; background:var(--track); }
+:root:root:root .mode-toggle:not(#viewTabs) button, :root:root:root .set-seg button{ border:0 !important; border-radius:11px; background:transparent !important; color:var(--muted) !important; box-shadow:none; transition:background-color .18s ease, color .18s ease; }
+:root:root:root .mode-toggle:not(#viewTabs) button.active, :root:root:root .set-seg button.active{ background:var(--raised) !important; color:var(--accent) !important; font-weight:700; box-shadow:0 1px 3px rgba(60,38,20,.16); }
+:root:root:root .set-seg{ display:flex; }
+:root:root:root .set-seg button{ flex:1; }
+:root:root:root #alTabs{ display:flex; flex-wrap:nowrap; }
+:root:root:root #alTabs button{ flex:1 1 auto; padding-inline:6px; white-space:nowrap; }
+:root:root:root .rd-lvtabs{ display:flex !important; }
+:root:root:root .rd-lvtabs button{ flex:1; }
+
+/* ---- 篩選標籤 ---- */
+:root:root:root .cat-btn, :root:root:root .tv-chip, :root:root:root .qz-chip{ background:var(--surface) !important; border:1px solid var(--border) !important; transition:background-color .18s ease; }
+:root:root:root .cat-btn.active{ background:var(--accent2-fill) !important; border-color:transparent !important; color:#fff !important; font-weight:600; }
+:root:root:root .qz-chip.on{ background:var(--accent2-fill) !important; border-color:transparent !important; color:#fff !important; }
+:root:root:root .cat-sub{ background:var(--track) !important; border-color:transparent !important; border-radius:16px; }
+
+/* ---- 卡片面 ---- */
+:root:root:root :is(.word-card,.cu-sec,.cu-time,.rd-item,.rd-card,.ph-pat,.ph-bub,.al-tile,.al-ftile,.al-rule,.tt-wrap,.rd-wr,.qz-card,.rg-card,.fv-row,.tv-list){ background-color:var(--surface) !important; box-shadow:var(--shadow); }
+:root:root:root :is(.word-card,.cu-sec,.rd-item,.ph-pat,.al-rule,.tt-wrap,.qz-card,.rg-card,.tv-list){ border-color:var(--border) !important; border-radius:18px; }
+:root:root:root :is(.al-tile,.al-ftile){ border-left-color:var(--border) !important; border-right-color:var(--border) !important; border-bottom-color:var(--border) !important; border-radius:15px; }
+:root:root:root .grid{ gap:12px; }
+:root:root:root .word-card{ padding:16px 17px; }
+:root:root:root .word-card .roman, :root:root:root .flash-front .roman, :root:root:root .flash-back-w .roman, :root:root:root #mapInfo .roman{ color:var(--roman) !important; }
+:root:root:root .icon-btn{ background:var(--track) !important; border-radius:999px; padding:6px 11px; }
+:root:root:root .icon-btn:hover{ background:var(--accent-soft) !important; }
+:root:root:root .icon-btn.fav-btn.on, :root:root:root #favFlashBtn.on{ background:var(--accent-soft) !important; box-shadow:inset 0 0 0 1px var(--accent-line); }
+:root:root:root :is(.word-say,.rd-say,.ph-say,.map-say,.rg-say,.tt-say,.al-say){ background-color:var(--track) !important; border-color:transparent !important; }
+/* 提示框：拿掉左側色條，改用整塊淡色 */
+:root:root:root :is(.word-card .tip,.flash-back .tip,.ph-note){ border:0 !important; border-radius:12px; background:rgba(204,150,45,.13) !important; }
+:root:root:root :is(.word-card .example,.flash-back .example){ border:0 !important; border-radius:12px; background:rgba(38,132,100,.11) !important; }
+:root:root:root :is(.word-card .fact,.flash-back .fact){ border:0 !important; border-radius:12px; background:rgba(98,100,200,.12) !important; }
+:root:root:root .rd-lv{ background:var(--track) !important; border-radius:12px; }
+
+/* ---- 字卡 ---- */
+:root:root:root .flash-face{ background:var(--card) !important; border-color:var(--border) !important; border-radius:26px; box-shadow:var(--float); }
+:root:root:root .flash-controls button{ background:var(--surface) !important; border-color:var(--border) !important; border-radius:999px; }
+:root:root:root .flash-controls button.primary{ background:var(--accent-fill) !important; border-color:transparent !important; color:#fff !important; border-radius:15px; min-height:48px; }
+:root:root:root .flash-controls button#favFlashBtn.on{ background:var(--accent-soft) !important; }
+:root:root:root .flash-wrap.focus{ background:rgba(28,20,14,.46) !important; -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2); }
+:root:root:root .flash-wrap.focus .flash-controls:not(.flash-nav) button{ background:var(--card) !important; }
+
+/* ---- 主要按鈕 ---- */
+:root:root:root :is(.qz-go,.qz-row .pri,.ph-tag,.qz-big-say){ background-color:var(--accent2-fill) !important; color:#fff !important; }
+:root:root:root .qz-go:disabled{ opacity:.45; }
+:root:root:root #offPanel button.pri{ background:var(--accent-fill) !important; color:#fff !important; }
+:root:root:root .auto-btn{ background:var(--surface) !important; border-color:var(--border) !important; }
+:root:root:root .auto-btn.on{ background:var(--accent-fill) !important; color:#fff !important; border-color:transparent !important; }
+:root:root:root .auto-bar .auto-btn:not(.on){ background:var(--glass) !important; -webkit-backdrop-filter:blur(14px) saturate(1.6); backdrop-filter:blur(14px) saturate(1.6); }
+:root:root:root .to-top{ background:var(--surface) !important; border-color:var(--border) !important; }
+:root:root:root .rd-rand{ background:var(--surface) !important; border:1px solid var(--accent-line) !important; color:var(--accent) !important; }
+:root:root:root .rd-rand svg{ color:var(--accent) !important; stroke:currentColor !important; }
+
+/* ---- 浮在內容上的東西：毛玻璃 ---- */
+:root:root:root :is(#gsPanel,.tv-ctrl,.tv-hint span,.tv-leg,.rg-tip,.rd-pop,#offPanel){ background:var(--glass) !important; border-color:var(--glass-line) !important; -webkit-backdrop-filter:blur(18px) saturate(1.7); backdrop-filter:blur(18px) saturate(1.7); box-shadow:var(--float); }
+:root:root:root .al-sheet{ background:rgba(28,20,14,.38) !important; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+:root:root:root .al-sheet-card{ border-radius:24px; }
+:root:root:root .tv-ctrl button, :root:root:root .rg-zoom button{ color:var(--ink) !important; }
+:root:root:root .rg-zoom button{ background:var(--glass) !important; border-color:var(--glass-line) !important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+:root:root:root .tv-ctrl button:hover{ background:var(--accent-soft) !important; }
+:root:root:root .tv-hint span, :root:root:root .tv-leg{ color:var(--ink) !important; }
+:root:root:root #toast{ background:rgba(40,32,27,.82) !important; color:#fff !important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+:root:root:root .tv-map, :root:root:root .rg-map{ border-radius:20px; }
+:root:root:root .tv-gh{ background:var(--glass) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+
+/* 深色模式：地圖與插圖是淺色底，壓暗一點，晚上不刺眼 */
+:root[data-theme="dark"] :is(#travelSvg,#mapSvg){ filter:brightness(.84) saturate(.9); }
+:root[data-theme="dark"] .cu-fig svg{ filter:brightness(.82) saturate(.92); }
+:root[data-theme="dark"] .flash-face{ background:#292523 !important; }
+:root[data-theme="dark"] :is(.al-sheet-card){ background:#201d1c !important; }
+
+/* ---- 往下捲之後出現的分頁快捷列 ---- */
+#dock{ position:fixed; z-index:40; left:50%; top:calc(8px + env(safe-area-inset-top)); width:min(940px, calc(100% - 16px)); display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; padding:5px; border-radius:999px; background:var(--glass); border:1px solid var(--glass-line); box-shadow:var(--float); -webkit-backdrop-filter:blur(20px) saturate(1.8); backdrop-filter:blur(20px) saturate(1.8); transform:translate(-50%,-8px); opacity:0; visibility:hidden; transition:opacity .22s ease, transform .3s cubic-bezier(.16,1,.3,1), visibility 0s .3s; }
+#dock::-webkit-scrollbar{ display:none; }
+#dock.show{ transform:translate(-50%,0); opacity:1; visibility:visible; transition:opacity .22s ease, transform .3s cubic-bezier(.16,1,.3,1); }
+:root:root:root #dock button{ flex:1 0 auto; display:flex; align-items:center; justify-content:center; gap:5px; height:36px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:var(--ink); font:inherit; font-size:13px; white-space:nowrap; cursor:pointer; }
+:root:root:root #dock button.active{ background:var(--accent-soft); color:var(--accent); font-weight:700; box-shadow:inset 0 0 0 1px var(--accent-line); }
+#dock .ico-w, #dock .al-tab-ic{ display:flex; margin:0; }
+#dock .ico{ width:18px; height:18px; }
+body.qz-full #dock{ display:none; }
+body.has-dock .auto-bar{ top:62px; }
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ :root{ --glass:var(--card); } }
+
+/* ---- 手機 ---- */
+@media (max-width:760px){
+  :root:root:root #viewTabs{ grid-template-columns:repeat(6,minmax(0,1fr)); }
+  :root:root:root #viewTabs button, :root:root:root #viewTabs button:nth-child(n){ font-size:11px; letter-spacing:-.03em; min-height:56px; }
+}
+@media (max-width:600px){
+  :root:root:root header{ padding-left:16px; padding-right:16px; column-gap:8px; }
+  :root:root:root header h1{ font-size:19px; line-height:1.45; }
+  :root:root:root header h1 span{ display:block; margin:0; font-size:14px; letter-spacing:.04em; }
+  :root:root:root header p{ display:none; }
+  :root:root:root header .voice-toggle{ grid-row:1; }
+  :root:root:root .voice-toggle button{ padding-inline:11px; }
+  :root:root:root .voice-toggle .vt-txt{ display:none; }
+  :root:root:root .container{ padding:12px 14px 20px; }
+  :root:root:root .toolbar{ gap:10px; margin-bottom:14px; }
+  :root:root:root #viewTabs{ padding:4px; gap:1px; }
+}
+@media (max-width:370px){
+  :root:root:root #viewTabs button, :root:root:root #viewTabs button:nth-child(n){ font-size:10px; }
+  :root:root:root header h1{ font-size:17px; }
+}
+@media (prefers-reduced-motion:reduce){ #dock, #dock.show{ transition:none; } }
+@media (prefers-reduced-transparency:reduce){
+  :root{ --glass:var(--card); }
+  :root[data-theme="dark"]{ --glass:#252120; }
+}
+/* 深色底上的線條圖示（喇叭聲波、洗牌）改用淺色線 */
+:root[data-theme="dark"] :is(.word-say,.rd-say,.ph-say,.map-say,.rg-say,.tt-say,.al-say,.qz-say,.rd-rand,.qz-chip:not(.on),#dock) .ico path[fill="none"][stroke="#3b2f2a"]{ stroke:#ede6dd !important; }
+
+/* ---- 字母練習頁 ---- */
+:root:root:root .al-d-head{ border:0 !important; background:var(--cb) !important; background:color-mix(in srgb, var(--cc) 11%, transparent) !important; border-radius:18px; }
+:root[data-theme="dark"] .al-d-head .al-d-ch{ color:var(--cc) !important; color:color-mix(in srgb, var(--cc) 62%, #fff) !important; }
+:root:root:root .al-mini{ background:var(--glass) !important; border-color:var(--border) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+:root:root:root .al-pad-act .icon-btn{ background:var(--glass) !important; }
+:root:root:root :is(.al-pad-score,.al-sign-a){ background:var(--glass) !important; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+:root[data-theme="dark"] :is(.al-pad,.aq-pad){ background:#211e1d !important; border-color:var(--border) !important; }
+:root[data-theme="dark"] .al-pad .al-mini canvas{ background:#e9e1d5 !important; }
+:root[data-theme="dark"] .al-mini b{ color:var(--accent2) !important; }
+:root[data-theme="dark"] .flash-close{ background:var(--glass) !important; color:var(--ink) !important; }
+:root[data-theme="dark"] :is(.qz-say,#shuffleBtn,.rd-rand,.qz-chip:not(.on),.word-say,#dock) .ico path[fill="#3b2f2a"]{ fill:#ede6dd !important; }
+:root[data-theme="dark"] #shuffleBtn .ico path[fill="none"][stroke="#3b2f2a"]{ stroke:#ede6dd !important; }
+:root[data-theme="dark"] #loader{ background:var(--bg) !important; }
+/* 快捷列右緣淡出，提示還能往右滑 */
+@media (max-width:760px){ #dock{ scroll-padding:24px; } #dock::after{ content:""; position:sticky; right:-5px; flex:0 0 28px; margin-left:-28px; align-self:stretch; pointer-events:none; background:linear-gradient(90deg, transparent, var(--glass)); border-radius:0 999px 999px 0; } }
+/* 深色模式：地圖標籤白字深描邊；句型練習的詞塊改成中性底，不再偏濁黃 */
+:root[data-theme="dark"] .rg-map text{ fill:#fbf6ef !important; stroke:rgba(20,16,14,.85) !important; }
+:root[data-theme="dark"] .rg-map .rg-lab text{ fill:var(--rc) !important; }
+:root[data-theme="dark"] .rg-map path.pv.sel{ stroke:#fff !important; }
+:root[data-theme="dark"] .ph-slot:not(.on){ background:var(--track) !important; }
+:root[data-theme="dark"] .ph-slot.on{ background:rgba(106,199,162,.15) !important; }
+:root:root:root .ph-out{ background:var(--track) !important; border-radius:14px; }
+
+/* ===== 學一點泰語：導覽、今日、範圍選擇、字型、觸控 ===== */
+:root{ --navh:64px; }
+
+/* ---- 字型：泰文一律用有圈字型（內嵌，只套用在泰文字元）；按鈕沿用內文字型 ---- */
+:where(button,input,select,textarea){ font-family:inherit; }
+:root:root:root :is(.word-card .thai,.ex-thai,.qz-th,.qz-opt.th,.fv-w .thai,.rd-sent,.ph-th){ line-height:1.65; }
+:root:root:root :is(.roman,.ex-roman,.qz-ro,.tt-ro,.tv-ro,.rd-ro){ font-style:normal !important; }
+:root:root:root .word-card .roman{ font-size:15px; letter-spacing:.01em; }
+
+/* ---- 標題 ---- */
+:root:root:root header h1 .brand-sub{ display:inline-flex; align-items:baseline; gap:8px; margin-left:12px; font-size:16px; font-weight:600; letter-spacing:0; white-space:nowrap; }
+:root:root:root header h1 .brand-sub span{ display:inline; margin:0; letter-spacing:0; }
+:root:root:root header h1 .brand-sub .th{ color:var(--accent) !important; }
+:root:root:root header h1 .brand-sub .ro{ color:var(--muted) !important; font-weight:500; font-size:14px; }
+@media (max-width:600px){
+  :root:root:root header h1{ font-size:20px; }
+  :root:root:root header h1 span.brand-sub{ display:flex; margin:1px 0 0; font-size:14px; }
+  :root:root:root header h1 .brand-sub .ro{ font-size:13px; }
+}
+
+/* ---- 舊的 12 格分頁只留著當內部開關，畫面上改用分區導覽 ---- */
+:root:root:root #viewTabs{ display:none !important; }
+
+/* ---- 分區導覽：手機在底部，電腦在左側 ---- */
+#appNav{ position:fixed; z-index:60; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background:var(--glass); border-top:1px solid var(--glass-line); -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:0 -8px 24px -16px rgba(74,48,28,.28); }
+#appNav .an-sec{ min-width:0; }
+#appNav .an-subs{ display:none; }
+#appNav button{ border:0; background:transparent; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#appNav .an-main{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; width:100%; min-height:52px; padding:2px 0; color:var(--muted); font-size:12px; line-height:1.2; border-radius:14px; }
+#appNav .an-main .ico-w{ display:flex; align-items:center; justify-content:center; width:54px; height:30px; margin:0; border-radius:999px; transition:background-color .2s ease; }
+#appNav .an-main .ico{ width:23px; height:23px; }
+#appNav .an-main.on{ color:var(--accent); font-weight:700; }
+#appNav .an-main.on .ico-w{ background:var(--accent-soft); }
+#appNav :focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+:root:root:root body{ padding-bottom:calc(var(--navh) + 16px + env(safe-area-inset-bottom)); }
+body.qz-full #appNav, body.kb-open #appNav{ display:none; }
+:root:root:root #toast{ bottom:calc(var(--navh) + 14px + env(safe-area-inset-bottom)); }
+/* 短文：點字詞跳出的意思卡，要浮在底部導覽列上方，不要被它蓋住 */
+:root:root:root .rd-pop{ bottom:calc(var(--navh) + 12px + env(safe-area-inset-bottom)); z-index:5; }
+
+/* 分區裡的頁面：分段按鈕 */
+#subNav{ display:flex; gap:3px; width:100%; padding:4px; border-radius:15px; background:var(--track); }
+#subNav[hidden]{ display:none; }
+#subNav button{ flex:1 1 0; min-width:0; min-height:38px; padding:0 4px; border:0; border-radius:11px; background:transparent; color:var(--muted); font:inherit; font-size:14px; white-space:nowrap; cursor:pointer; transition:background-color .18s ease, color .18s ease; }
+#subNav button.on{ background:var(--raised); color:var(--accent); font-weight:700; box-shadow:0 1px 3px rgba(60,38,20,.16); }
+
+@media (min-width:900px){
+  :root:root:root body{ padding-left:220px; padding-bottom:24px; }
+  :root:root:root .rd-pop{ bottom:12px; }
+  #appNav{ top:0; right:auto; width:220px; display:flex; flex-direction:column; gap:2px; padding:calc(22px + env(safe-area-inset-top)) 12px 24px max(12px, env(safe-area-inset-left)); overflow:auto;
+    background:var(--surface); border-top:0; border-right:1px solid var(--border); box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  #appNav .an-main{ flex-direction:row; justify-content:flex-start; gap:10px; min-height:42px; padding:0 10px; color:var(--ink); font-size:15px; font-weight:600; }
+  #appNav .an-main .ico-w{ width:26px; height:26px; background:none !important; }
+  #appNav .an-main.on{ color:var(--ink); }
+  #appNav .an-main.on.solo{ background:var(--accent-soft); color:var(--accent); }
+  #appNav .an-subs{ display:flex; flex-direction:column; gap:1px; margin:0 0 10px 36px; }
+  #appNav .an-sub{ min-height:34px; padding:0 10px; text-align:left; border-radius:10px; color:var(--muted); font-size:14px; }
+  #appNav .an-sub:hover{ background:var(--track); color:var(--ink); }
+  #appNav .an-sub.on{ background:var(--accent-soft); color:var(--accent); font-weight:700; }
+  #subNav{ display:none !important; }
+  :root:root:root #toast{ bottom:22px; }
+}
+:root[data-theme="dark"] #appNav .ico [stroke="#3b2f2a"]{ stroke:#ede6dd; }
+:root[data-theme="dark"] #appNav .ico [fill="#3b2f2a"]{ fill:#ede6dd; }
+
+/* ---- 範圍（單字表、字卡共用） ---- */
+:root:root:root #categoryBar{ display:block; margin-bottom:12px; }
+.scope-btn{ display:flex; align-items:center; gap:8px; width:100%; min-height:46px; padding:0 14px; border:1px solid var(--border); border-radius:15px; background:var(--surface); color:var(--ink); font:inherit; font-size:15px; text-align:left; cursor:pointer; box-shadow:var(--shadow); }
+.scope-btn .scope-k{ color:var(--muted); font-size:13px; flex:none; }
+.scope-btn b{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:700; }
+.scope-btn .scope-f{ flex:none; padding:1px 8px; border-radius:999px; background:rgba(196,148,47,.16); color:var(--gold-ink); font-size:12px; font-weight:700; letter-spacing:.06em; }
+.scope-btn .scope-n{ margin-left:auto; flex:none; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+.scope-btn svg{ flex:none; width:16px; height:16px; color:var(--muted); }
+.scope-btn:hover{ border-color:var(--accent-line); }
+.scope-row{ display:flex; align-items:center; gap:10px; min-height:46px; padding:0 6px 0 14px; border-radius:15px; background:var(--track); font-size:14px; }
+.scope-row .scope-q{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.scope-row button{ flex:none; min-height:36px; padding:0 12px; border:0; border-radius:11px; background:var(--raised); color:var(--accent); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+:root{ --gold-ink:#7f5d14; }
+:root[data-theme="dark"]{ --gold-ink:#e2bf72; }
+
+.sheet{ position:fixed; inset:0; z-index:400; display:flex; align-items:flex-end; justify-content:center; background:rgba(28,20,14,.42); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+.sheet[hidden]{ display:none; }
+.sheet-card{ width:100%; max-width:560px; max-height:min(86dvh, 760px); overflow:auto; overscroll-behavior:contain; padding:0 16px calc(20px + env(safe-area-inset-bottom)); border-radius:24px 24px 0 0; background:var(--card); color:var(--ink); box-shadow:var(--float); animation:sheetIn .32s cubic-bezier(.16,1,.3,1); }
+@keyframes sheetIn{ from{ transform:translateY(24px); opacity:.4; } to{ transform:none; opacity:1; } }
+@media (min-width:700px){ .sheet{ align-items:center; padding:24px; } .sheet-card{ border-radius:24px; max-height:80vh; padding-bottom:20px; } }
+@media (prefers-reduced-motion:reduce){ .sheet-card{ animation:none; } }
+.sc-head{ position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; padding:14px 0 10px; background:var(--card); }
+.sc-head h2{ margin:0; font-size:18px; }
+.sc-close{ display:flex; align-items:center; justify-content:center; width:44px; height:44px; margin-right:-8px; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:pointer; }
+.sc-close:hover{ background:var(--track); }
+.sc-close svg{ width:20px; height:20px; }
+.sc-sec{ padding:6px 0 10px; }
+.sc-h{ margin:0 0 8px; color:var(--muted); font-size:13px; font-weight:600; }
+.sc-seg{ display:flex; gap:3px; padding:4px; border-radius:14px; background:var(--track); }
+.sc-seg button{ flex:1 1 0; min-width:0; min-height:40px; padding:0 2px; border:0; border-radius:10px; background:transparent; color:var(--muted); font:inherit; font-size:13px; white-space:nowrap; cursor:pointer; }
+.sc-seg button.on{ background:var(--raised); color:var(--accent); font-weight:700; box-shadow:0 1px 3px rgba(60,38,20,.16); }
+.sc-list, .sc-subs{ display:flex; flex-direction:column; gap:2px; }
+.sc-opt, .sc-g{ display:flex; align-items:center; gap:10px; width:100%; min-height:46px; padding:0 12px; border:0; border-radius:12px; background:transparent; color:var(--ink); font:inherit; font-size:15px; text-align:left; cursor:pointer; }
+.sc-opt small, .sc-g small{ margin-left:auto; color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; }
+.sc-opt:hover, .sc-g:hover{ background:var(--track); }
+.sc-opt.on{ background:var(--accent2-fill); color:#fff; font-weight:700; }
+.sc-opt.on small{ color:rgba(255,255,255,.85); }
+.sc-g.in{ font-weight:700; }
+.sc-g svg{ flex:none; width:16px; height:16px; color:var(--muted); transition:transform .2s ease; }
+.sc-grp.open .sc-g svg{ transform:rotate(90deg); }
+.sc-subs{ margin:2px 0 8px 14px; padding-left:10px; border-left:2px solid var(--border); }
+.sc-subs .sc-opt{ min-height:44px; font-size:14px; }
+.sc-opt.empty{ opacity:.5; }
+body.sheet-open{ overflow:hidden; }
+
+/* ---- 今日 ---- */
+#todayBody{ display:flex; flex-direction:column; gap:14px; max-width:640px; margin:0 auto; }
+.td-card{ padding:20px; border:1px solid var(--border); border-radius:20px; background:var(--surface); box-shadow:var(--shadow); }
+.td-card h2{ margin:0 0 6px; font-size:20px; }
+.td-lead{ margin:0 0 16px; color:var(--ink); font-size:15px; line-height:1.7; }
+.td-lead b{ color:var(--accent); font-size:22px; font-variant-numeric:tabular-nums; margin:0 2px; }
+.td-go{ display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; border:0; border-radius:15px; background:var(--accent-fill); color:#fff; font:inherit; font-size:17px; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(140,40,28,.2), 0 10px 22px -12px rgba(140,40,28,.45); }
+.td-go.alt{ background:var(--accent2-fill); box-shadow:none; }
+.td-go:active{ transform:translateY(1px); }
+.td-note{ margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.6; }
+.td-row{ display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:12px 16px; border:1px solid var(--border); border-radius:18px; background:var(--surface); color:var(--ink); font:inherit; text-align:left; cursor:pointer; box-shadow:var(--shadow); }
+.td-row:hover{ border-color:var(--accent-line); }
+.td-row .td-k{ flex:none; color:var(--muted); font-size:13px; }
+.td-row b{ flex:1; min-width:0; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.td-row svg{ flex:none; width:18px; height:18px; color:var(--muted); }
+.td-sec h3{ margin:4px 4px 10px; font-size:15px; }
+.td-words{ display:flex; flex-wrap:wrap; gap:8px; }
+.td-w{ display:flex; flex-direction:column; align-items:flex-start; min-height:52px; padding:7px 14px; border:1px solid var(--border); border-radius:14px; background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; text-align:left; }
+.td-w span{ font-size:18px; font-weight:600; line-height:1.5; }
+.td-w small{ color:var(--muted); font-size:12px; }
+
+/* ---- 字卡：卡片依內容長高（不再在卡片裡捲動、不再切掉例句）；還不熟／記得了和換卡按鈕固定在畫面下方 ---- */
+:root:root:root .flash-wrap:not(.focus) .flashcard{ height:auto !important; min-height:clamp(280px, 46dvh, 420px); }
+:root:root:root .flash-wrap:not(.focus) .flashcard-inner{ height:auto; }
+:root:root:root .flash-wrap:not(.focus) .flash-face{ position:relative; height:auto; min-height:inherit; }
+:root:root:root .flash-wrap:not(.focus) .flash-in{ height:auto; min-height:clamp(280px, 46dvh, 420px); overflow:visible; justify-content:center; padding:26px 22px 24px; }
+/* 背面：字和意思放最上面、置中；說明和例句靠左、字級夠讀 */
+:root:root:root .flash-wrap:not(.focus) .flash-back .flash-in{ justify-content:flex-start; }
+:root:root:root .flash-back-w{ margin-bottom:4px; }
+:root:root:root .flash-back-w .thai{ font-size:30px; line-height:1.35; }
+:root:root:root .flash-back-w .roman{ font-size:16px; }
+:root:root:root .flash-back .eng{ font-size:28px; line-height:1.3; margin:6px 0 14px; }
+:root:root:root .flash-back .note{ font-size:13px; line-height:1.6; }
+:root:root:root .flash-back :is(.tip,.example,.fact){ width:100%; box-sizing:border-box; font-size:14px; line-height:1.65; padding:12px 14px; margin:0 0 10px; text-align:left; }
+:root:root:root .flash-back .example .ex-thai{ font-size:18px; line-height:1.5; }
+:root:root:root .flash-back .example .ex-roman{ font-size:14px; }
+:root:root:root .flash-back .example .ex-en{ font-size:14px; }
+:root:root:root .flash-back .tip:empty, :root:root:root .flash-back .note:empty{ display:none; }
+.flash-dock{ display:flex; flex-direction:row; align-items:center; gap:8px; width:100%; max-width:440px; }
+.flash-dock > .flash-nav{ display:contents; }
+.flash-dock #prevBtn{ order:1; flex:1 1 0; } .flash-dock #nextBtn{ order:3; flex:1 1 0; }
+.flash-dock > .flash-rate{ order:2; flex:1 1 0; max-width:none; gap:8px; }
+.flash-dock.rated #prevBtn, .flash-dock.rated #nextBtn{ flex:0 0 auto; padding:0 14px; }
+.flash-dock #prevBtn, .flash-dock #nextBtn{ min-height:48px; font-size:14px; white-space:nowrap; }
+.flash-dock > .flash-rate button{ font-size:15px; padding:0 6px; }
+@media (max-width:899px){
+  :root:root:root .flash-wrap:not(.focus) .flash-dock{ position:sticky; z-index:5; bottom:calc(64px + env(safe-area-inset-bottom)); padding:10px 2px 10px; margin:0 -2px;
+    background:color-mix(in srgb, var(--bg, #f7f2eb) 90%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  :root:root:root .flash-wrap{ gap:12px; }
+}
+@media (min-width:900px){
+  :root:root:root .flash-wrap:not(.focus) .flash-dock{ position:sticky; bottom:12px; z-index:5; }
+}
+@media (max-height:520px) and (orientation:landscape){ :root:root:root .flash-wrap:not(.focus) .flashcard{ min-height:200px; } }
+:root:root:root .flashcard:focus-visible{ outline:3px solid var(--accent); outline-offset:4px; border-radius:26px; }
+:root:root:root .flash-wrap.focus #flashFocusBtn{ display:none; }
+#flashFocusBtn svg{ width:15px; height:15px; vertical-align:-2px; margin-right:3px; }
+:root:root:root .flash-progress{ color:var(--muted) !important; opacity:1 !important; font-variant-numeric:tabular-nums; }
+
+/* ---- 單字表分批載入的觸發點 ---- */
+.ref-more{ height:1px; }
+
+/* ---- 測驗：開始按鈕固定在可按到的地方 ---- */
+:root:root:root #quizBody > .qz-go{ position:sticky; bottom:calc(var(--navh) + 12px + env(safe-area-inset-bottom)); z-index:5; box-shadow:0 10px 24px -10px rgba(20,60,45,.5); }
+@media (min-width:900px){ :root:root:root #quizBody > .qz-go{ bottom:16px; } }
+
+/* ---- 螢幕上的泰文鍵盤 ---- */
+.thkb-t{ display:block; margin:8px auto 0; min-height:40px; padding:0 16px; border:1px solid var(--border); border-radius:999px; background:var(--surface); color:var(--muted); font:inherit; font-size:13px; cursor:pointer; }
+.thkb-t.on{ color:var(--accent); border-color:var(--accent-line); }
+.thkb{ display:flex; flex-direction:column; gap:5px; margin:10px 0 4px; padding:8px; border-radius:16px; background:var(--track); user-select:none; -webkit-user-select:none; }
+.thkb-r{ display:flex; justify-content:center; gap:4px; }
+.thkb button{ flex:1 1 0; max-width:46px; min-width:0; height:44px; padding:0; border:1px solid var(--border); border-radius:9px; background:var(--card); color:var(--ink); font:inherit; font-size:19px; cursor:pointer; }
+.thkb button:active{ background:var(--accent-soft); }
+.thkb .wide{ max-width:none; flex:1.6 1 0; font-size:13px; }
+.thkb .wide.on{ background:var(--accent-soft); color:var(--accent); border-color:var(--accent-line); }
+
+/* ---- 備份 ---- */
+.bk-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+.bk-row button{ flex:1 1 140px; min-height:44px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit; font-size:14px; cursor:pointer; }
+
+/* ---- 對比 ---- */
+:root:root:root .freq-stars{ color:var(--gold-ink) !important; opacity:1 !important; }
+:root:root:root :is(.icon-btn.fav-btn.on, #favFlashBtn.on){ color:var(--accent) !important; }
+:root:root:root .rg-en, :root:root:root .cu-sec small{ color:var(--muted) !important; opacity:1 !important; }
+
+/* ---- 觸控裝置：可按的東西至少 44px；沒有滑鼠就不要懸停效果 ---- */
+@media (pointer:coarse){
+  :root:root:root :is(.card-actions .icon-btn, .flash-controls button, .qz-chip, .tv-chip, .auto-btn, .rd-rand, .fv-acts button, .ph-slot){ min-height:44px; }
+  :root:root:root .word-say{ width:44px; height:44px; }
+  :root:root:root .word-card .thai-row{ padding-right:60px; }
+  :root:root:root #subNav button{ min-height:40px; }
+}
+@media (hover:none){
+  :root:root:root .icon-btn:hover{ background:var(--track) !important; }
+  :root:root:root .scope-btn:hover, .td-row:hover{ border-color:var(--border); }
+  .sc-opt:not(.on):hover, .sc-g:hover, .sc-close:hover{ background:transparent; }
+}
+
+/* ---- 字卡背面：還不熟／記得了（取代下方的次要按鈕列，版面不跳動） ---- */
+.flash-rate{ display:flex; gap:10px; width:100%; max-width:320px; }
+.flash-rate[hidden]{ display:none; }
+.flash-rate button{ flex:1; min-height:48px; border-radius:15px; font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+#rateNo{ border:1px solid var(--accent-line); background:var(--accent-soft); color:var(--accent); }
+#rateYes{ border:0; background:var(--accent2-fill); color:#fff; }
+:root:root:root .flash-wrap.rated .flash-controls:not(.flash-nav){ display:none; }
+/* 專注模式按鈕：放在張數那一行右側，不佔按鈕列 */
+:root:root:root .flash-wrap{ position:relative; }
+:root:root:root #flashFocusBtn{ position:absolute; top:-10px; right:0; display:flex; align-items:center; justify-content:center; gap:4px; min-height:36px; padding:0 12px; border:1px solid var(--border) !important; border-radius:999px; background:var(--surface) !important; color:var(--muted); font-size:13px; }
+#flashFocusBtn svg{ margin:0; }
+
+/* ===== 配色分工 =====
+   綠：要按下去的主要動作（開始、記得了、選中的篩選）
+   紅：品牌、目前所在的分區、收藏、泰文名
+   中性深色：分段按鈕與聲音切換的「目前選中」 */
+:root{ --sel-bg:#2d2520; --sel-ink:#fffaf3; }
+:root[data-theme="dark"]{ --sel-bg:#ede6dd; --sel-ink:#1d1a19; }
+:root:root:root .voice-toggle button.active{ background:var(--sel-bg) !important; color:var(--sel-ink) !important; }
+:root:root:root :is(#subNav button.on, .mode-toggle:not(#viewTabs) button.active, .set-seg button.active, .sc-seg button.on){ color:var(--ink) !important; }
+.td-go{ background:var(--accent2-fill); box-shadow:0 2px 6px rgba(20,80,60,.18), 0 10px 22px -12px rgba(20,80,60,.45); }
+.td-lead b{ color:var(--accent2); }
+:root[data-theme="dark"] .td-lead b{ color:#7fd6b3; }
+/* 上一張／下一張是每張都要按的導覽，不用搶眼的紅；改成清楚的中性按鈕 */
+:root:root:root .flash-controls button.primary{ background:var(--raised) !important; color:var(--ink) !important; border:1px solid var(--border) !important; box-shadow:var(--shadow); font-weight:700; }
+:root:root:root .flash-controls button.primary:hover{ border-color:var(--accent-line) !important; }
+/* 深色模式：地圖、插圖的亮底再壓暗 */
+:root[data-theme="dark"] :is(#travelSvg,#mapSvg){ filter:brightness(.72) saturate(.85); }
+:root[data-theme="dark"] :is(.cu-fig svg,.rg-map svg){ filter:brightness(.74) saturate(.9); }
+:root[data-theme="dark"] :is(.tv-map,.map-wrap){ background:#2a2624 !important; }
+/* 文化頁拼音小字 */
+:root:root:root .cu-sec :is(small,.cu-ro){ color:var(--muted) !important; }
+:root:root:root :is(.cu-h small, h2 + small, .cu-sec > small){ color:var(--muted) !important; }
+:root:root:root .cu-head small{ color:var(--muted) !important; }
+
+:root:root:root #flashFocusBtn{ width:44px; min-height:44px; padding:0; top:-14px; border-radius:999px; }
+#flashFocusBtn svg{ width:18px; height:18px; margin:0; }
+/* 專注（全螢幕）：蓋滿整個畫面，背景半透明加模糊，看得到後面的頁面 */
+:root:root:root .flash-wrap.focus{ position:fixed; inset:0; z-index:300; }
+:root:root:root .flash-wrap.focus .flash-dock{ position:static; background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; max-width:480px; padding:0; margin:0; }
+
+/* ===== 玻璃質感（iOS 風）：只用在「浮在內容上面」的東西 ===== */
+:root{
+  --gl-fill:linear-gradient(160deg, rgba(255,255,255,.72), rgba(255,255,255,.38));
+  --gl-tint-red:linear-gradient(160deg, rgba(196,60,45,.20), rgba(196,60,45,.09));
+  --gl-tint-green:linear-gradient(160deg, rgba(31,115,88,.92), rgba(31,115,88,.74));
+  --gl-rim:rgba(255,255,255,.72); --gl-edge:rgba(110,80,50,.16);
+  --gl-hi:inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(110,80,50,.10), inset 1px 0 0 rgba(255,255,255,.5), inset -1px 0 0 rgba(255,255,255,.3);
+  --gl-shadow:0 8px 24px -10px rgba(74,48,28,.36), 0 1px 3px rgba(74,48,28,.10);
+  --gl-blur:blur(22px) saturate(1.9);
+}
+:root[data-theme="dark"]{
+  --gl-fill:linear-gradient(160deg, rgba(88,80,75,.62), rgba(48,43,40,.46));
+  --gl-tint-red:linear-gradient(160deg, rgba(219,110,98,.28), rgba(219,110,98,.12));
+  --gl-tint-green:linear-gradient(160deg, rgba(48,150,115,.88), rgba(31,115,88,.70));
+  --gl-rim:rgba(255,236,218,.18); --gl-edge:rgba(0,0,0,.35);
+  --gl-hi:inset 0 1.5px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(0,0,0,.30), inset 1px 0 0 rgba(255,255,255,.08);
+  --gl-shadow:0 10px 28px -10px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.35);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{ --gl-fill:var(--card); } :root[data-theme="dark"]{ --gl-fill:#2d2927; }
+}
+/* 共用配方 */
+:root:root:root :is(#appNav, .flash-dock #prevBtn, .flash-dock #nextBtn, #flashFocusBtn, .flash-close, .scope-btn, #toast.gl){
+  background:var(--gl-fill) !important; -webkit-backdrop-filter:var(--gl-blur); backdrop-filter:var(--gl-blur);
+  border:1px solid var(--gl-rim) !important; box-shadow:var(--gl-hi), var(--gl-shadow) !important; color:var(--ink) !important;
+}
+/* 底部導覽：懸浮的玻璃膠囊 */
+/* iPhone Safari：捲動、網址列收合時，底部導覽列有時會漂到畫面中間。
+   讓導覽列自己獨立一層（不跟著頁面重繪），並關掉頁面到底時的橡皮筋彈跳 */
+:root:root:root #appNav{ -webkit-transform:translate3d(0,0,0); transform:translate3d(0,0,0); will-change:transform; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+html{ overscroll-behavior-y:none; }
+@media (max-width:899px){
+  :root:root:root #appNav{ left:12px; right:12px; bottom:calc(8px + env(safe-area-inset-bottom)); padding:5px 6px; border-radius:30px; }
+  :root:root:root #appNav .an-main.on .ico-w{ background:var(--accent-soft); box-shadow:inset 0 1px 0 rgba(255,255,255,.55); }
+  :root:root:root .flash-wrap:not(.focus) .flash-dock{ bottom:calc(var(--navh) + 18px + env(safe-area-inset-bottom)); }
+  :root:root:root #toast{ bottom:calc(var(--navh) + 22px + env(safe-area-inset-bottom)); }
+}
+/* 字卡底部列：不再鋪一整塊底色，按鈕自己是玻璃 */
+:root:root:root .flash-wrap:not(.focus) .flash-dock{ background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+:root:root:root .flash-dock #prevBtn, :root:root:root .flash-dock #nextBtn{ border-radius:999px; }
+:root:root:root .flash-dock #rateNo{ background:var(--gl-tint-red) !important; -webkit-backdrop-filter:var(--gl-blur); backdrop-filter:var(--gl-blur); border:1px solid var(--gl-rim) !important; box-shadow:var(--gl-hi), var(--gl-shadow); color:var(--accent) !important; border-radius:999px; }
+:root:root:root .flash-dock #rateYes{ background:var(--gl-tint-green) !important; -webkit-backdrop-filter:var(--gl-blur); backdrop-filter:var(--gl-blur); border:1px solid rgba(255,255,255,.28) !important; box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(0,0,0,.18), var(--gl-shadow); color:#fff !important; border-radius:999px; }
+:root:root:root #flashFocusBtn{ color:var(--muted) !important; }
+:root:root:root .scope-btn{ border-radius:18px; }
+/* 今日頁很短，不需要「回到最上面」 */
+:root:root:root body[data-pg="today"] footer{ display:none; }
+
+/* ---- 例句後面的喇叭 ---- */
+.ex-head{ display:flex; align-items:flex-start; gap:8px; width:100%; }
+.ex-head .ex-thai{ flex:1; min-width:0; }
+:root:root:root .ex-say{ flex:none; width:38px; height:38px; margin:-2px 0 0; }
+:root:root:root .ex-say .ico{ width:20px; height:20px; }
+@media (pointer:coarse){ :root:root:root .ex-say{ width:44px; height:44px; } }
+/* 字卡背面的泰文，字型、粗細、大小跟正面一致 */
+:root:root:root .flash-back-w .thai{ font-size:40px; font-weight:700; line-height:1.4; }
+:root:root:root .flash-back-w .roman{ font-size:16px; font-style:italic; }
+:root:root:root .ex-say{ margin:-6px 0 -12px; }
+
+/* ---- 翻面：卡片高度跟著動畫平滑變化（--fh 由翻面程式暫時設定） ---- */
+:root:root:root .flash-wrap:not(.focus) .flashcard{ height:var(--fh, auto) !important; transition:height .26s cubic-bezier(.1,.6,.2,1); }
+:root:root:root .flash-wrap:not(.focus) .flashcard.flipping{ overflow:visible; }
+:root:root:root .flash-wrap:not(.focus) .flashcard.flipping .flash-face{ min-height:0; }
+.flashcard-inner{ transform-style:flat; backface-visibility:hidden; }
+@media (prefers-reduced-motion:reduce){ :root:root:root .flashcard{ transition:none; } }
+
+/* ===== 全螢幕字卡：卡片貼著內容、置中，不再撐滿整個畫面留一大片空白 ===== */
+:root:root:root .flash-wrap.focus{ justify-content:center; padding-bottom:calc(18px + env(safe-area-inset-bottom)); }
+:root:root:root .flash-wrap.focus .flashcard{ flex:0 1 auto; height:var(--fh, auto) !important; min-height:min(440px, 54dvh); max-height:calc(100dvh - 200px - env(safe-area-inset-bottom)); transition:height .26s cubic-bezier(.1,.6,.2,1); }
+:root:root:root .flash-wrap.focus .flashcard-inner{ height:auto; }
+:root:root:root .flash-wrap.focus .flash-face{ position:relative; height:auto; min-height:inherit; max-height:inherit; }
+:root:root:root .flash-wrap.focus .flash-in{ height:auto; min-height:min(440px, 54dvh); max-height:calc(100dvh - 200px - env(safe-area-inset-bottom)); justify-content:safe center; padding:28px 22px; }
+:root:root:root .flash-wrap.focus .flash-back .flash-in{ justify-content:safe center; }
+:root:root:root .flash-wrap.focus .flash-progress{ color:rgba(255,255,255,.88) !important; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+
+/* ===== 底部四顆按鈕：換成清楚的顏色（深色底上不再是髒髒的灰與褐） ===== */
+:root:root:root .flash-dock :is(#prevBtn,#nextBtn){
+  background:color-mix(in srgb, var(--card) 86%, transparent) !important; color:var(--ink) !important; font-weight:700; }
+:root:root:root .flash-dock #rateNo{
+  background:color-mix(in srgb, var(--accent) 13%, var(--card)) !important; color:var(--accent-ink, var(--accent)) !important;
+  border:1.5px solid color-mix(in srgb, var(--accent) 42%, transparent) !important; box-shadow:var(--gl-shadow); font-weight:800; }
+:root:root:root .flash-dock #rateYes{
+  background:var(--accent2-fill) !important; color:#fff !important; border:1px solid rgba(255,255,255,.22) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.30), var(--gl-shadow); font-weight:800; }
+:root[data-theme="dark"] .flash-dock #rateNo{ background:color-mix(in srgb, var(--accent) 22%, var(--card)) !important; }
+
+/* ===== 字卡頁別太擠：搜尋列收起、工具按鈕縮成圖示放在張數那一行 ===== */
+body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, body[data-pg="set"] .toolbar .search{ display:none; }   /* 字卡、我的（收藏、設定）不需要全站搜尋 */
+:root:root:root .flash-wrap:not(.focus) .flashcard, :root:root:root .flash-wrap:not(.focus) .flash-in{ min-height:clamp(260px, 38dvh, 380px); }
+:root:root:root .flash-wrap:not(.focus) .flash-progress{ align-self:flex-start; text-align:left; display:flex; align-items:center; min-height:40px; padding-left:4px; font-size:15px; }
+.flash-progress b{ font-weight:700; color:var(--ink); }
+:root:root:root .flash-wrap:not(.focus) .fp-l{ display:none; }
+:root:root:root .flash-wrap:not(.focus) .flash-controls:not(.flash-nav){ position:absolute; top:0; right:0; display:flex; flex-wrap:nowrap; gap:6px; width:auto; margin:0; padding:0; }
+:root:root:root .flash-wrap.rated:not(.focus) .flash-controls:not(.flash-nav){ display:flex; }
+:root:root:root .flash-wrap:not(.focus) .flash-controls:not(.flash-nav) button{
+  position:static; width:40px; min-width:40px; height:40px; min-height:40px; padding:0; margin:0; font-size:0; line-height:0;
+  display:inline-flex; align-items:center; justify-content:center; border-radius:999px; gap:0;
+  background:var(--surface) !important; border:1px solid var(--border) !important; color:var(--ink) !important; box-shadow:none; }
+:root:root:root .flash-wrap:not(.focus) .flash-controls:not(.flash-nav) button svg{ width:20px; height:20px; margin:0; }
+:root:root:root .flash-wrap:not(.focus) .flash-controls .auto-btn::before{ content:"▶"; font-size:15px; line-height:1; }
+:root:root:root .flash-wrap:not(.focus) .flash-controls .auto-btn.on::before{ content:"■"; }
+:root:root:root .flash-wrap:not(.focus) .flash-controls .auto-btn.on{ background:var(--accent-fill) !important; color:#fff !important; border-color:transparent !important; }
+:root:root:root .flash-wrap:not(.focus) .flash-controls button#favFlashBtn.on{ background:var(--accent-soft) !important; color:var(--accent) !important; }
+
+:root:root:root .flash-wrap:not(.focus) .flash-controls #flashFocusBtn{ position:static; width:40px; height:40px; }
+.td-rows{ display:flex; flex-direction:column; gap:10px; }
+
+/* ---- 字母頁的分頁按鈕列：置中、跟上面同寬 ---- */
+:root:root:root #alTabs{ display:flex; width:100%; box-sizing:border-box; justify-content:space-between; overflow-x:auto; scrollbar-width:none; }
+:root:root:root #alTabs button{ flex:1 1 auto; justify-content:center; text-align:center; white-space:nowrap; padding-left:6px; padding-right:6px; }
+#alTabs::-webkit-scrollbar{ display:none; }
+
+/* ===== 全螢幕字卡：版面固定，翻面、換下一張時不再晃動 ===== */
+:root:root:root .flash-wrap.focus .flashcard{ height:clamp(380px, calc(100dvh - 290px - env(safe-area-inset-bottom)), 620px) !important; min-height:0; max-height:none; transition:none; flex:0 0 auto; }
+:root:root:root .flash-wrap.focus .flashcard-inner{ height:100%; }
+:root:root:root .flash-wrap.focus .flash-face{ position:absolute; inset:0; height:100%; min-height:0; max-height:none; }
+:root:root:root .flash-wrap.focus .flash-in{ height:100%; min-height:0; max-height:none; overflow:auto; -webkit-overflow-scrolling:touch; }
+/* 下面那排小圖示：全螢幕裡一直佔著位置（翻面時只留收藏），不會因為出現／消失讓卡片位移 */
+:root:root:root .flash-wrap.focus .flash-controls:not(.flash-nav){ display:flex !important; justify-content:center; gap:8px; min-height:44px; flex:0 0 auto; }
+:root:root:root .flash-wrap.focus .flash-controls:not(.flash-nav) button{
+  width:44px; min-width:44px; height:44px; min-height:44px; padding:0; margin:0; font-size:0; line-height:0; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; }
+:root:root:root .flash-wrap.focus .flash-controls:not(.flash-nav) button svg{ width:20px; height:20px; margin:0; }
+:root:root:root .flash-wrap.focus .flash-controls .auto-btn::before{ content:"▶"; font-size:15px; line-height:1; }
+:root:root:root .flash-wrap.focus .flash-controls .auto-btn.on::before{ content:"■"; }
+:root:root:root .flash-wrap.focus.rated .flash-controls:not(.flash-nav) button:not(#favFlashBtn){ display:none; }

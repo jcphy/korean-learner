@@ -1,0 +1,13 @@
+
+/* 全螢幕正反面都顯示收藏、洗牌、播放 */
+:root:root:root .flash-wrap.focus.rated .flash-controls:not(.flash-nav) button#shuffleBtn,
+:root:root:root #flashWrap.focus.rated .flash-controls:not(.flash-nav) button.auto-btn{ display:inline-flex; }
+/* 圓形工具按鈕：圖示置中（隱藏的文字不再佔位） */
+:root:root:root .flash-wrap .flash-controls:not(.flash-nav) button{ display:inline-flex; align-items:center; justify-content:center; gap:0 !important; padding:0 !important; text-indent:0; letter-spacing:0; }
+:root:root:root .flash-wrap .flash-controls:not(.flash-nav) button :is(.ico-w, svg){ margin:0 !important; }
+/* 字卡頁不顯示「回到最上面」（會從底部導覽列後面露出來） */
+body[data-pg="flash"] #toTop{ display:none !important; }
+/* 手機非全螢幕：正面卡片撐到一樣的高度，翻面時底部按鈕不移動 */
+@media (max-width:899px) and (min-height:521px){
+  :root:root:root .flash-wrap:not(.focus) .flashcard, :root:root:root .flash-wrap:not(.focus) .flash-front .flash-in{ min-height:max(280px, calc(100dvh - 415px - env(safe-area-inset-bottom))); }
+}
