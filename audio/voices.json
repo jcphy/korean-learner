@@ -1,0 +1,5 @@
+{
+ "_說明": "make_audio.py gen 用的聲音。voice 填 Google Cloud TTS 的聲音名稱（先用 make_audio.py try 試聽）；rate 是語速，1.0 為正常。",
+ "f": {"voice": "⚠ 待決定：女聲", "rate": 0.9},
+ "m": {"voice": "⚠ 待決定：男聲", "rate": 0.9}
+}
