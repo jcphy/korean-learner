@@ -1,0 +1,5 @@
+{
+ "_說明": "make_audio.py gen 用的聲音。voice 填 Google Cloud TTS 的聲音名稱（先用 make_audio.py try 試聽）；rate 是語速，1.0 為正常。2026-11-30 使用者選定。",
+ "f": {"voice": "ko-KR-Chirp3-HD-Autonoe", "rate": 0.9},
+ "m": {"voice": "ko-KR-Chirp3-HD-Enceladus", "rate": 0.9}
+}
