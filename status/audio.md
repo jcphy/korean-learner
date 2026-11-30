@@ -12,3 +12,8 @@
 
 ### 給其他角色
 - feature：`src/js/app/words.js` 的 `SAY` 表（念不準時換寫法）在你的領地；之後若要登記，我會寄信。
+
+## 2026-11-30 10:30 — 選定聲音、清單納入第二批
+- 使用者選：女 ko-KR-Chirp3-HD-Autonoe、男 ko-KR-Chirp3-HD-Enceladus；語速 0.9（使用者沒另外指定）。
+- audio_list.json 改用 content 分支資料產生（`list --data`）：1094 句、7,036 字；句型含 hap／ban。
+- 待辦：使用者執行 `gen` → 我 check、抽聽。注意：音檔要等 content 分支合併後，app 播放的文字才會對上。
