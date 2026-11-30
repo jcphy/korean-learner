@@ -17,9 +17,9 @@ const thaiShow = v => numDig(v) ? numDig(v) + " (" + v.thai + ")" : v.thai;
 function getFiltered(){
   const _dueSet = currentCat === "__due" ? new Set(QUIZ.dueWords().map(x => x.thai)) : null;
   return VOCAB.filter(v => {
-    const q = currentSearch.trim().toLowerCase();
+    const q = KO.clean(currentSearch).trim().toLowerCase();
     const catOk = q || currentCat === "All" || (currentCat === "__fav" ? FAV.has(v.thai) : currentCat === "__due" ? _dueSet.has(v.thai) : false) || (currentCat.charAt(0) === "@" ? GROUP_OF[v.cat] === currentCat.slice(1) : v.cat === currentCat);   // 有搜尋文字時，一律搜尋全部分類
-    const searchOk = !q || v.thai.includes(q) || v.roman.toLowerCase().includes(q) || v.eng.toLowerCase().includes(q);
+    const searchOk = !q || KO.has(v.thai, q) || v.roman.toLowerCase().includes(q) || v.eng.toLowerCase().includes(q);   // 韓文可用初聲找（ㅈㅎㅊ → 지하철）
     const freqOk = q || !currentFreq || FREQ[v.thai] === currentFreq;
     return catOk && searchOk && freqOk;
   });

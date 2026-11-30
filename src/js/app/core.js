@@ -54,3 +54,32 @@ const CAT_COUNT = {}; VOCAB.forEach(v => { CAT_COUNT[v.cat] = (CAT_COUNT[v.cat] 
 const groupCats = id => { const g = CAT_GROUPS.find(x => x.id === id); return g ? g.cats.filter(c => CAT_COUNT[c]) : []; };
 const groupCount = id => groupCats(id).reduce((n, c) => n + CAT_COUNT[c], 0);
 // 所有單字依 TNC 詞頻排名分 1–3 級（排名≤1500＝1、≤6000＝2、其餘＝3；星越多越常用：★★★＝最常用）。新增單字後執行 apply_freq.py 重算
+
+/* ===== 韓文文字工具：NFC 正規化、初聲（초성）比對 =====
+   KO.clean：合成音節（NFD 的 ᄒ+ᅡ+ᆫ → 한）、去掉零寬字元。
+   KO.cho：每個音節換成初聲（지하철 → ㅈㅎㅊ）。
+   KO.has(hay, q)：q 裡有單獨子音（ㄱ–ㅎ）時，子音可以對應任何以它開頭的音節（ㅈㅎㅊ、지ㅎ철 都找得到 지하철），比對時忽略空格；
+   沒有單獨子音就是一般的「包含」（不分大小寫）。 */
+const KO = (function(){
+  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  const clean = s => String(s == null ? "" : s).normalize("NFC").replace(/[​-‍﻿]/g, "");
+  const choOf = ch => { const c = ch.charCodeAt(0);
+    if(c >= 0xAC00 && c <= 0xD7A3) return CHO[Math.floor((c - 0xAC00) / 588)];
+    if(c >= 0x1100 && c <= 0x1112) return CHO[c - 0x1100];   // 拆開的初聲字母
+    return ch; };
+  const cho = s => [...clean(s)].map(choOf).join("");
+  const isConsQ = q => /[ㄱ-ㅎ]/.test(q);                       // 查詢裡有單獨子音
+  const chMatch = (h, q) => h === q || (CHO.includes(q) && choOf(h) === q);
+  function has(hay, q){
+    hay = clean(hay); q = clean(q).trim();
+    if(!q) return true;
+    if(!isConsQ(q)) return hay.toLowerCase().includes(q.toLowerCase());
+    const H = [...hay.replace(/\s+/g, "")], Q = [...q.replace(/\s+/g, "")];
+    outer: for(let i = 0; i + Q.length <= H.length; i++){
+      for(let j = 0; j < Q.length; j++) if(!chMatch(H[i + j], Q[j])) continue outer;
+      return true;
+    }
+    return false;
+  }
+  return {clean, cho, has, isConsQ, CHO};
+})();

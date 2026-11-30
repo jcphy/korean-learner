@@ -89,7 +89,7 @@ const GS = (function(){
   box.style.position = "relative";
   const panel = document.createElement("div"); panel.id = "gsPanel"; panel.hidden = true; box.appendChild(panel);
   const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const norm = t => String(t == null ? "" : t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();   // 拼音可以不打聲調符號
+  const norm = t => String(t == null ? "" : t).normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC").toLowerCase();   // 拼音可以不打附加符號；韓文合回音節
   const GROUPS = {vocab:["book","單字"], phrase:["chat","句型"], place:["@temple","旅遊地點"], station:["map","地鐵站名"], prov:["pin","行政區"], read:["note","短文（標題與句子）"], word:["cards","短文裡的單字"], alpha:["alpha","字母"]};
   const gIcon = k => k.charAt(0) === "@" ? ART.place(k.slice(1)) : ART.ui(k, "ico");
   const ORDER = ["vocab","phrase","place","station","prov","word","read","alpha"];
@@ -100,7 +100,7 @@ const GS = (function(){
   let IDX = null, SHOWN = [], OPEN = {};
 
   function build(){
-    const I = [], add = (g, title, sub, hay, go) => I.push({g, title, sub, h: norm(hay.join(" ")), t: norm(title), s: norm(sub), go});
+    const I = [], add = (g, title, sub, hay, go) => { const h = norm(hay.filter(Boolean).join(" ")); I.push({g, title, sub, h, t: norm(title), s: norm(sub), go}); };
     VOCAB.forEach(v => add("vocab", v.thai + "　" + v.roman, v.eng + "　·　" + catLabel(v.cat), [v.thai, v.roman, v.eng, v.tip, v.ex && v.ex.th, v.ex && v.ex.en], q => { click("refBtn"); currentSearch = v.thai; inp.value = v.thai; renderReference(); window.scrollTo(0, 0); }));
     PHRASES.forEach(sc => sc.pats.forEach(p => {
       const words = (p.s || []).map(w => w.join(" "));
@@ -137,8 +137,11 @@ const GS = (function(){
     if(!raw){ close(); return; }
     if(!IDX) IDX = build();
     const toks = norm(raw).split(/\s+/).filter(Boolean), hide = hiddenGroups(), by = {};
-    IDX.forEach(it => { if(hide[it.g]) return; if(!toks.every(t => it.h.includes(t))) return;
-      const sc = it.t === toks.join(" ") ? 0 : it.t.startsWith(toks[0]) ? 1 : it.t.includes(toks[0]) ? 2 : it.s.includes(toks[0]) ? 2.5 : 3;
+    // 初聲搜尋：「ㅈㅎㅊ」「지ㅎ철」這種含單獨子音的詞，用 KO.has 逐字比對（一個子音對應一個音節）
+    const hit = (s, t) => KO.isConsQ(t) ? KO.has(s, t) : s.includes(t);
+    const pre = (s, t) => KO.isConsQ(t) ? KO.has([...s].slice(0, [...t].length).join(""), t) : s.startsWith(t);
+    IDX.forEach(it => { if(hide[it.g]) return; if(!toks.every(t => hit(it.h, t))) return;
+      const sc = it.t === toks.join(" ") ? 0 : pre(it.t, toks[0]) ? 1 : hit(it.t, toks[0]) ? 2 : hit(it.s, toks[0]) ? 2.5 : 3;
       (by[it.g] = by[it.g] || []).push({it, sc}); });
     SHOWN = []; let html = "", total = 0;
     ORDER.forEach(g => { const a = by[g]; if(!a) return;

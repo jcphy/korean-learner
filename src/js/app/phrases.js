@@ -66,7 +66,7 @@ const PHR = (function(){
     $("phRo").checked = showRo;
     const body = $("phBody");
     if(query){
-      const q = query.toLowerCase(), hit = s => s && s.toLowerCase().includes(q);
+      const hit = s => s && KO.has(s, query);   // 含初聲搜尋（ㄱㅅㅎㄴㄷ → 감사합니다）
       const groups = PHRASES.filter(sc => !scope || sc.id === scope).map(sc => ({sc, lines: sc.lines.filter(l => hit(l.th) || hit(l.zh) || hit(l.ro) || hit(thOf(l.th, null, l.who)))})).filter(x => x.lines.length);
       body.innerHTML = groups.length ? groups.map(x => `<div class="ph-group"><div class="ph-gt">${esc(x.sc.t)}</div>${sceneHTML(x.sc, x.lines)}</div>`).join("")
         : `<div class="empty">找不到包含「${esc(query)}」的句子${scope ? "（目前只搜尋「" + esc(PHRASES.find(x => x.id === scope).t) + "」，再點一次該情境可改為搜尋全部）" : ""}。</div>`;
