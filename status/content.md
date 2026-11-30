@@ -20,3 +20,11 @@
 
 ### 待辦
 - 發音規則例詞（附錄 C.2）、17 個行政區清單、中級短文。
+
+## 2026-11-30 14:10 — 中級、進階短文（分支agent/content/readings，commit dc5b5cf）
+- 中級 5 篇：jeonju（全州旅行）、plans（改約，반말）、clinic（看醫生）、kimjang（김장）、metro（地鐵禮儀）。
+- 進階 5 篇：hangeul（韓文字誕生，한다體）、ppalli（快快文化，한다體）、chuseok（中秋，합니다體）、jeonse（全租，합니다體）、hallyu（韓流，한다體）。
+- 新選填欄位：st（整篇語體）、g（句子文法說明）；已請 feature 接上畫面。
+- 驗證：token 格式、拼音無韓文；build 後 Playwright 打開中級、進階分頁與第一篇，沒有頁面錯誤。
+- 寄信：review（審核）、feature（st、g 顯示）、audio（音檔）、design（圖示）。
+- 尚未處理的信：feature 的發音規則題庫（rules.js）、首爾資料（seoul.js，和地圖有關，等協調安排）。
