@@ -4,27 +4,29 @@
    深色模式的舊規則帶 !important，所以這裡的顏色也要帶 !important。 */
 :root{
   --bg:#f7f2eb; --card:#fffdfa; --ink:#2d2520; --muted:#716559;
-  --accent:#b53a2b; --accent2:#1d6f55; --gold:#c4942f;
+  --accent:#c0313c; --accent2:#1f5aa6; --gold:#c4942f;
   --border:rgba(92,66,42,.13);
-  --accent-fill:#b53a2b; --accent2-fill:#1d6f55;
-  --accent-soft:rgba(181,58,43,.10); --accent-line:rgba(181,58,43,.28);
+  --accent-fill:#c0313c; --accent2-fill:#1f5aa6;
+  --accent-soft:rgba(192,49,60,.10); --accent-line:rgba(192,49,60,.28);
+  --accent2-soft:rgba(31,90,166,.30); --ok-bg:#e6eef9; --ok-ink:#173f78;
   --surface:rgba(255,253,250,.82); --track:rgba(112,80,48,.075); --raised:#fffdfa;
   --glass:rgba(252,248,242,.74); --glass-line:rgba(255,255,255,.75);
-  --roman:#a8503f;
-  --wash-a:rgba(232,170,72,.17); --wash-b:rgba(58,140,112,.09); --wash-c:rgba(196,78,60,.07);
+  --roman:#4b6a9b;
+  --wash-a:rgba(232,170,72,.17); --wash-b:rgba(58,100,170,.08); --wash-c:rgba(196,78,60,.07);
   --shadow:0 1px 2px rgba(74,48,28,.05), 0 6px 20px -8px rgba(74,48,28,.13);
   --float:0 2px 6px rgba(74,48,28,.07), 0 14px 34px -12px rgba(74,48,28,.24);
 }
 :root[data-theme="dark"]{
   --bg:#191716; --card:#252120; --ink:#ede6dd; --muted:#b0a498;
-  --accent:#f08572; --accent2:#6ac7a2; --gold:#dcb565;
+  --accent:#f0848a; --accent2:#7fa8e8; --gold:#dcb565;
   --border:rgba(255,236,218,.105);
-  --accent-fill:#ac4436; --accent2-fill:#27735a;
-  --accent-soft:rgba(240,133,114,.16); --accent-line:rgba(240,133,114,.36);
+  --accent-fill:#b03a42; --accent2-fill:#2e5fa8;
+  --accent-soft:rgba(240,132,138,.16); --accent-line:rgba(240,132,138,.36);
+  --accent2-soft:rgba(127,168,232,.35); --ok-bg:rgba(127,168,232,.16); --ok-ink:#cfe0fb;
   --surface:rgba(255,239,224,.052); --track:rgba(255,239,224,.052); --raised:rgba(255,239,224,.13);
   --glass:rgba(34,30,28,.72); --glass-line:rgba(255,236,218,.11);
-  --roman:#e79b89;
-  --wash-a:rgba(210,142,70,.085); --wash-b:rgba(70,160,126,.065); --wash-c:rgba(190,80,66,.055);
+  --roman:#9db8e3;
+  --wash-a:rgba(210,142,70,.085); --wash-b:rgba(80,120,200,.065); --wash-c:rgba(190,80,66,.055);
   --shadow:0 1px 2px rgba(0,0,0,.25), 0 8px 22px -10px rgba(0,0,0,.55);
   --float:0 2px 8px rgba(0,0,0,.35), 0 18px 40px -14px rgba(0,0,0,.7);
 }
@@ -454,8 +456,8 @@ body.sheet-open{ overflow:hidden; }
 /* ===== 玻璃質感（iOS 風）：只用在「浮在內容上面」的東西 ===== */
 :root{
   --gl-fill:linear-gradient(160deg, rgba(255,255,255,.72), rgba(255,255,255,.38));
-  --gl-tint-red:linear-gradient(160deg, rgba(196,60,45,.20), rgba(196,60,45,.09));
-  --gl-tint-green:linear-gradient(160deg, rgba(31,115,88,.92), rgba(31,115,88,.74));
+  --gl-tint-red:linear-gradient(160deg, rgba(192,49,60,.20), rgba(192,49,60,.09));
+  --gl-tint-green:linear-gradient(160deg, rgba(31,90,166,.92), rgba(31,90,166,.74));
   --gl-rim:rgba(255,255,255,.72); --gl-edge:rgba(110,80,50,.16);
   --gl-hi:inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(110,80,50,.10), inset 1px 0 0 rgba(255,255,255,.5), inset -1px 0 0 rgba(255,255,255,.3);
   --gl-shadow:0 8px 24px -10px rgba(74,48,28,.36), 0 1px 3px rgba(74,48,28,.10);
@@ -464,7 +466,7 @@ body.sheet-open{ overflow:hidden; }
 :root[data-theme="dark"]{
   --gl-fill:linear-gradient(160deg, rgba(88,80,75,.62), rgba(48,43,40,.46));
   --gl-tint-red:linear-gradient(160deg, rgba(219,110,98,.28), rgba(219,110,98,.12));
-  --gl-tint-green:linear-gradient(160deg, rgba(48,150,115,.88), rgba(31,115,88,.70));
+  --gl-tint-green:linear-gradient(160deg, rgba(60,120,200,.88), rgba(31,90,166,.70));
   --gl-rim:rgba(255,236,218,.18); --gl-edge:rgba(0,0,0,.35);
   --gl-hi:inset 0 1.5px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(0,0,0,.30), inset 1px 0 0 rgba(255,255,255,.08);
   --gl-shadow:0 10px 28px -10px rgba(0,0,0,.65), 0 1px 3px rgba(0,0,0,.35);
@@ -575,3 +577,8 @@ body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, bo
 :root:root:root .flash-wrap.focus .flash-controls .auto-btn::before{ content:"▶"; font-size:15px; line-height:1; }
 :root:root:root .flash-wrap.focus .flash-controls .auto-btn.on::before{ content:"■"; }
 :root:root:root .flash-wrap.focus.rated .flash-controls:not(.flash-nav) button:not(#favFlashBtn){ display:none; }
+
+/* ===== 韓文排版（design）：韓文以語節（空格）斷行，不把一個語節拆到兩行 =====
+   只套在韓文元素上：中文沒有空格，整段 keep-all 會無法換行。 */
+:lang(ko), .thai, .th, .ex-thai, .qz-th, .rd-ex-th, .rd-pth, .rd-cth, .ph-th, .ph-txt{ word-break:keep-all; overflow-wrap:anywhere; line-break:strict; }
+:lang(zh), :lang(zh-TW){ word-break:normal; }

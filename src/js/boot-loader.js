@@ -1,9 +1,20 @@
 
 (function(){
-  var bar = document.getElementById("ldBar"), tuk = document.getElementById("ldTuk"), ld = document.getElementById("loader"), tx = document.getElementById("ldTx"), pc = document.getElementById("ldPc");
+  var bar = document.getElementById("ldBar"), ld = document.getElementById("loader"), tx = document.getElementById("ldTx"), pc = document.getElementById("ldPc");
+  /* 載入畫面（design）：字母方塊 ㅎ、ㅏ、ㄴ 依進度掉進格子，拼成「한」。 */
+  var old = document.getElementById("ldTuk"); if(old && old.parentNode) old.parentNode.removeChild(old);
+  var J = [   // [出現的進度, 筆畫, class]
+    [4,  "M25 9 H37 M13 20 H49 M31 27 A11 11 0 1 0 31.01 27", "j1"],
+    [38, "M71 6 V62 M71 33 H88", "j2"],
+    [72, "M17 70 V91 H87", "j3"]
+  ];
+  var jw = document.createElement("div"); jw.className = "ld-jamo"; jw.setAttribute("aria-hidden", "true");
+  jw.innerHTML = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + J.map(function(j){ return '<path class="ld-ghost" d="' + j[1] + '"/>'; }).join("") + J.map(function(j){ return '<path class="ld-j ' + j[2] + '" d="' + j[1] + '"/>'; }).join("") + "</svg>";
+  ld.insertBefore(jw, ld.firstChild);
+  var parts = jw.querySelectorAll(".ld-j");
   var shown = 0, target = 3, done = false, docOK = false, pageLoaded = false;
   var FILES = [{u:"audio/manifest.js", got:0, tot:0, ok:false}, {u:"audio/m/manifest.js", got:0, tot:0, ok:false}];
-  function set(v){ shown = v; var s = v.toFixed(1) + "%"; bar.style.width = v >= 99.95 ? "calc(100% + 2px)" : s; bar.style.borderColor = v >= 99.95 ? "#d62828" : ""; tuk.style.left = s; pc.textContent = Math.round(v) + "%"; }
+  function set(v){ shown = v; var s = v.toFixed(1) + "%"; bar.style.width = v >= 99.95 ? "calc(100% + 2px)" : s; bar.style.borderColor = v >= 99.95 ? "var(--accent-fill, #c0313c)" : ""; for(var i = 0; i < J.length; i++) if(v >= J[i][0]) parts[i].classList.add("in"); if(v >= 99.9) jw.classList.add("done"); pc.textContent = Math.round(v) + "%"; }
   function calc(){   // 0–30：網頁本體；30–95：音檔清單（依實際下載位元組）；95–100：頁面完成
     var base = docOK ? 30 : Math.min(28, target), fr = 0;
     FILES.forEach(function(f){ fr += f.ok ? 1 : (f.tot ? Math.min(.98, f.got / f.tot) : (f.got ? Math.min(.9, f.got / 520000) : 0)); });
