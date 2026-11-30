@@ -8,7 +8,7 @@
 - 和 design 分支的 boot-loader.js 有一處相鄰行衝突，解法寫在 perf/README.md。
 
 ### ⚠ 待決定
-- 字型方案：子集內嵌（建議）／Google Fonts（現況）／系統字型。
+- （已決定 2026-11-30）字型方案：使用者選子集內嵌，已寄信請 main 整合。
 - 預算：index.html 不含字型 gzip ≤ 300 KB；字型子集 woff2 ≤ 150 KB，超過改獨立檔。
 
 ### 寄出
