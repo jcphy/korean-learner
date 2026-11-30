@@ -1,8 +1,9 @@
 /* ===== 探索區（首爾）：地鐵路線、景點、地區・行政區 =====
    沿用泰文版的做法：可拖曳、縮放的 SVG 地圖，站名自動排位置；每頁都有「地圖／清單」兩種看法。
-   - MAP：首爾地鐵示意圖（依大約經緯度投影，西邊機場線壓縮），點車站看站名、唸法和兩句問路用語；清單模式可用初聲找站。
+   - MAP：首爾地鐵，依經緯度等比例畫（等距圓柱投影，東西向乘 cos 緯度，同泰文版 TRAVEL 的 mkP），點車站看站名、唸法和兩句問路用語；清單模式可用初聲找站。
    - TRAVEL：景點畫在同一張底圖（漢江＋淡色路線）上，依區域篩選，可以跳到最近的車站。
-   - REG：17 個一級行政區（附錄 G.6），格狀示意地圖（沒有真實邊界資料）＋清單，可用最上方搜尋欄篩選。
+   - REG：一級行政區（附錄 G.6），真實邊界（src/js/data/korea-geo.js，由 tools/make_geo.py 產生，格式同泰文版 PROV_GEO）＋清單。
+   站點座標：有 src/js/data/seoul-stations.js（tools/make_stations.py 由首爾市開放資料產生）就用它，沒有就用下方 SEED 的近似值。
    資料：之後由「內容」放在 src/js/data/ 的 SEOUL（格式見下方 SEED 的註解）；還沒有時用這裡的起步資料。
    ⚠️ 起步資料是「功能」先放的示範，站名中文、拼音、景點說明都要「內容」校對、「審核」確認。
    文化・歷史（culView）：還沒有資料，先不放進導覽。 */
@@ -72,42 +73,45 @@ const SEOUL_SEED = {
     {id:"coex", ll:[37.5115,127.0592], ko:"코엑스", ro:"ko-ek-seu", zh:"COEX 會展中心", kind:"購物", area:"gangnam", st:"삼성", note:"地下商場裡有星空圖書館（별마당 도서관）。"},
     {id:"yeouido", ll:[37.5284,126.9332], ko:"여의도한강공원", ro:"yeo-ui-do-han-gang-gong-won", zh:"汝矣島漢江公園", kind:"公園", area:"river", st:"여의나루", note:"春天賞櫻；可以叫炸雞外送到河邊野餐。"}
   ],
-  /* 一級行政區（附錄 G.6）：韓文、t＝格狀示意地圖的位置 [欄, 列, 寬, 高]、拼音、中文、類型、地區群 ⚠️ 2023–2024 年江原、全北改制為特別自治道，上線前再查一次 */
+  /* 一級行政區（附錄 G.6）：韓文（也是 KOREA_GEO.prov 的鍵）、拼音、中文、類型、地區群 ⚠️ 2023–2024 年江原、全北改制為特別自治道，上線前再查一次 */
   provinces: [
-    {ko:"서울특별시", t:[1,1,1,1], ro:"seo-ul-teuk-byeol-si", zh:"首爾特別市", type:"特別市", g:"capital"},
-    {ko:"인천광역시", t:[0,1,1,1], ro:"in-cheon-gwang-yeok-si", zh:"仁川廣域市", type:"廣域市", g:"capital"},
-    {ko:"경기도", t:[1,0,1,1], ro:"gyeong-gi-do", zh:"京畿道", type:"道", g:"capital"},
-    {ko:"강원특별자치도", t:[2,0,2,1], ro:"gang-won-teuk-byeol-ja-chi-do", zh:"江原特別自治道", type:"特別自治道", g:"gangwon"},
-    {ko:"대전광역시", t:[2,2,1,1], ro:"dae-jeon-gwang-yeok-si", zh:"大田廣域市", type:"廣域市", g:"chung"},
-    {ko:"세종특별자치시", t:[1,2,1,1], ro:"se-jong-teuk-byeol-ja-chi-si", zh:"世宗特別自治市", type:"特別自治市", g:"chung"},
-    {ko:"충청북도", t:[2,1,1,1], ro:"chung-cheong-buk-do", zh:"忠清北道", type:"道", g:"chung"},
-    {ko:"충청남도", t:[0,2,1,1], ro:"chung-cheong-nam-do", zh:"忠清南道", type:"道", g:"chung"},
-    {ko:"광주광역시", t:[0,4,1,1], ro:"gwang-ju-gwang-yeok-si", zh:"光州廣域市", type:"廣域市", g:"jeolla"},
-    {ko:"전북특별자치도", t:[0,3,2,1], ro:"jeon-buk-teuk-byeol-ja-chi-do", zh:"全北特別自治道", type:"特別自治道", g:"jeolla"},
-    {ko:"전라남도", t:[0,5,2,1], ro:"jeol-la-nam-do", zh:"全羅南道", type:"道", g:"jeolla"},
-    {ko:"부산광역시", t:[3,4,1,1], ro:"bu-san-gwang-yeok-si", zh:"釜山廣域市", type:"廣域市", g:"gyeong"},
-    {ko:"대구광역시", t:[2,3,1,1], ro:"dae-gu-gwang-yeok-si", zh:"大邱廣域市", type:"廣域市", g:"gyeong"},
-    {ko:"울산광역시", t:[3,3,1,1], ro:"ul-san-gwang-yeok-si", zh:"蔚山廣域市", type:"廣域市", g:"gyeong"},
-    {ko:"경상북도", t:[3,1,1,2], ro:"gyeong-sang-buk-do", zh:"慶尚北道", type:"道", g:"gyeong"},
-    {ko:"경상남도", t:[1,4,2,1], ro:"gyeong-sang-nam-do", zh:"慶尚南道", type:"道", g:"gyeong"},
-    {ko:"제주특별자치도", t:[0,6.35,1,.75], ro:"je-ju-teuk-byeol-ja-chi-do", zh:"濟州特別自治道", type:"特別自治道", g:"jeju"}
+    {ko:"서울특별시", ro:"seo-ul-teuk-byeol-si", zh:"首爾特別市", type:"特別市", g:"capital"},
+    {ko:"인천광역시", ro:"in-cheon-gwang-yeok-si", zh:"仁川廣域市", type:"廣域市", g:"capital"},
+    {ko:"경기도", ro:"gyeong-gi-do", zh:"京畿道", type:"道", g:"capital"},
+    {ko:"강원특별자치도", ro:"gang-won-teuk-byeol-ja-chi-do", zh:"江原特別自治道", type:"特別自治道", g:"gangwon"},
+    {ko:"대전광역시", ro:"dae-jeon-gwang-yeok-si", zh:"大田廣域市", type:"廣域市", g:"chung"},
+    {ko:"세종특별자치시", ro:"se-jong-teuk-byeol-ja-chi-si", zh:"世宗特別自治市", type:"特別自治市", g:"chung"},
+    {ko:"충청북도", ro:"chung-cheong-buk-do", zh:"忠清北道", type:"道", g:"chung"},
+    {ko:"충청남도", ro:"chung-cheong-nam-do", zh:"忠清南道", type:"道", g:"chung"},
+    {ko:"광주광역시", ro:"gwang-ju-gwang-yeok-si", zh:"光州廣域市", type:"廣域市", g:"jeolla"},
+    {ko:"전북특별자치도", ro:"jeon-buk-teuk-byeol-ja-chi-do", zh:"全北特別自治道", type:"特別自治道", g:"jeolla"},
+    {ko:"전라남도", ro:"jeol-la-nam-do", zh:"全羅南道", type:"道", g:"jeolla"},
+    {ko:"부산광역시", ro:"bu-san-gwang-yeok-si", zh:"釜山廣域市", type:"廣域市", g:"gyeong"},
+    {ko:"대구광역시", ro:"dae-gu-gwang-yeok-si", zh:"大邱廣域市", type:"廣域市", g:"gyeong"},
+    {ko:"울산광역시", ro:"ul-san-gwang-yeok-si", zh:"蔚山廣域市", type:"廣域市", g:"gyeong"},
+    {ko:"경상북도", ro:"gyeong-sang-buk-do", zh:"慶尚北道", type:"道", g:"gyeong"},
+    {ko:"경상남도", ro:"gyeong-sang-nam-do", zh:"慶尚南道", type:"道", g:"gyeong"},
+    {ko:"제주특별자치도", ro:"je-ju-teuk-byeol-ja-chi-do", zh:"濟州特別自治道", type:"特別自治道", g:"jeju"}
   ],
   pgroups: [["capital","首都圈"],["gangwon","江原"],["chung","忠清"],["jeolla","全羅"],["gyeong","慶尚"],["jeju","濟州"]]
 };
 const SEOUL_DATA = (typeof SEOUL !== "undefined" && SEOUL) ? Object.assign({}, SEOUL_SEED, SEOUL) : SEOUL_SEED;
+// 有官方站點座標（tools/make_stations.py 產生）就蓋過起步資料的近似值
+const STN_SRC = (typeof SEOUL_STATIONS !== "undefined" && SEOUL_STATIONS && SEOUL_STATIONS.geo) ? SEOUL_STATIONS : null;
+if(STN_SRC) SEOUL_DATA.geo = Object.assign({}, SEOUL_DATA.geo, STN_SRC.geo);
 const PROVINCES = SEOUL_DATA.provinces.map(p => Object.assign({th:p.ko, en:""}, p));   // th、en：全站搜尋沿用泰文版的欄位名稱
 
 /* ---------- 地圖工具：投影、縮放平移、自動排標籤（沿用泰文版的做法） ---------- */
 const MAPKIT = (function(){
-  const LAT0 = 37.54, LON0 = 126.98, K = 14000, CL = Math.cos(37.54 * Math.PI / 180), WEST = 126.88, SQ = 0.22;
-  // 經緯度 → 世界座標；西邊（機場線）壓縮，整張圖才不會太寬
-  function proj(ll){
-    let d = ll[1] - LON0; if(ll[1] < WEST) d = (WEST - LON0) + (ll[1] - WEST) * SQ;
-    return [d * K * CL, (LAT0 - ll[0]) * K];
-  }
+  // 經緯度 → 世界座標：等距圓柱投影（同泰文版 mkP）。東西向乘 cos(首爾緯度 37.56°) ≈ 0.79，
+  // 不乘的話整張圖會被橫向拉寬約 25%。每 1° 緯度 = 14000 單位。
+  const LAT0 = 37.54, LON0 = 126.98, K = 14000, CL = Math.cos(37.56 * Math.PI / 180);
+  const proj = ll => [(ll[1] - LON0) * K * CL, (LAT0 - ll[0]) * K];
   const FONT = "'Noto Sans KR',-apple-system,'Segoe UI','PingFang TC','Microsoft JhengHei',sans-serif";
   const cv = document.createElement("canvas").getContext("2d");
-  const textW = (t, fs, fw) => { cv.font = `${fw || 400} ${fs}px ${FONT}`; return cv.measureText(t).width; };
+  // 字寬：有 canvas 就精確量；沒有時估算，韓文、漢字算 1 字寬，其他 0.55
+  const textW = (t, fs, fw) => { if(cv){ cv.font = `${fw || 400} ${fs}px ${FONT}`; return cv.measureText(t).width; }
+    let w = 0; for(const ch of String(t)) w += /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3\u3400-\u9fff\uff00-\uffef]/.test(ch) ? 1 : 0.55; return w * fs * (fw >= 700 ? 1.05 : 1); };
   /* 標籤位置：每個候選方向算出外框，挑不會壓到其他標籤、站點、路線的那一個 */
   function geom(x, y, pos, w, fs){
     let tx = x, ty = y, anchor = "start", rot = 0, dy = fs * 0.35;
@@ -164,11 +168,13 @@ const MAPKIT = (function(){
   const label = (g, text, fs, fw, cls) => `<text class="${cls || ""}" x="${g.tx.toFixed(1)}" y="${(g.ty + g.dy).toFixed(1)}" text-anchor="${g.anchor}" font-size="${fs}" font-weight="${fw || 400}"${g.rot ? ` transform="rotate(${g.rot} ${g.tx.toFixed(1)} ${g.ty.toFixed(1)})"` : ""} style="fill:var(--ink);stroke:var(--card);stroke-width:5px;paint-order:stroke;stroke-linejoin:round">${esc(text)}</text>`;
 
   /* 縮放平移：拖曳、滾輪、雙指、＋－⤢、雙擊（跟泰文版同一套操作） */
-  function panzoom(box, svg, vg, getWH, ctrl){
+  // opts.onView(k, kFit)：每次畫面更新後呼叫（地區圖用來反向縮放字級、放大才顯示小地名）
+  function panzoom(box, svg, vg, getWH, ctrl, opts){
+    opts = opts || {};
     const V = {k:1, tx:0, ty:0}; let cw = 0, ch = 0, kFit = 1, moved = false, raf = 0, anim = 0, W = 1, H = 1;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const kMin = () => kFit * 0.9, kMax = () => Math.max(kFit * 12, 2.2);
-    function apply(){ if(raf) return; raf = requestAnimationFrame(() => { raf = 0; vg.setAttribute("transform", `translate(${V.tx.toFixed(2)} ${V.ty.toFixed(2)}) scale(${V.k.toFixed(4)})`); }); }
+    function apply(){ if(raf) return; raf = requestAnimationFrame(() => { raf = 0; vg.setAttribute("transform", `translate(${V.tx.toFixed(2)} ${V.ty.toFixed(2)}) scale(${V.k.toFixed(4)})`); if(opts.onView) opts.onView(V.k, kFit); }); }
     function clampView(){ const w = W * V.k, h = H * V.k, m = 40;
       V.tx = clamp(V.tx, Math.min(m, cw - w - m), Math.max(m, cw - w - m) > m ? Math.max(m, cw - w - m) : m);
       V.ty = clamp(V.ty, Math.min(m, ch - h - m), Math.max(m, ch - h - m) > m ? Math.max(m, ch - h - m) : m);
@@ -202,6 +208,7 @@ const MAPKIT = (function(){
         if(!moved && Math.hypot(dx, dy) > 4){ moved = true; box.classList.add("dragging"); }
         if(moved){ V.tx = drag.tx + dx; V.ty = drag.ty + dy; clampView(); apply(); } } });
     const end = e => { ptrs.delete(e.pointerId); if(ptrs.size < 2) pinch = null;
+      // 雙指放開一指：用剩下那指「現在」的位置重設拖曳起點，地圖才不會跳回舊位置（泰文版踩過的坑）
       if(ptrs.size === 1){ const q = [...ptrs.values()][0]; drag = {x:q[0], y:q[1], tx:V.tx, ty:V.ty}; moved = true; }
       if(ptrs.size === 0){ drag = null; box.classList.remove("dragging"); setTimeout(() => { moved = false; }, 0); } };
     svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
@@ -255,6 +262,15 @@ const EXP = (function(){
     return s;
   }
 
+  // 地圖頁腳：資料來源與授權（공공누리 第 1 類、CC BY 4.0 都要求標示出處）
+  const GEO = typeof KOREA_GEO !== "undefined" ? KOREA_GEO : null;
+  function srcNote(kind){
+    const t = kind === "geo" ? (GEO ? `邊界：統計廳 SGIS 行政洞邊界（공공누리 第 1 類），經 vuski/admdongkor 加工（CC BY 4.0，${esc(GEO.src.replace(/^.*ver(\d{4})(\d\d).*$/, "$1-$2"))} 版），mapshaper 簡化。` : "")
+      : kind === "stn" ? (STN_SRC ? `車站位置：${esc(STN_SRC.src)}。` : "⚠ 車站位置是近似值（還沒換成首爾市開放資料的座標）。")
+      : "⚠ 景點位置是近似值。";
+    return t ? `<div class="map-src" style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5">${t}</div>` : "";
+  }
+
   /* ---------- 地鐵 ---------- */
   const MAP = (function(){
     let line = LS.get("exp.map", {}).line || "2", sub = LS.get("exp.map", {}).sub || "map", sel = null, q = "", lab = LS.get("exp.map", {}).lab || "ko", focus = null;
@@ -297,7 +313,7 @@ const EXP = (function(){
       const box = `<div id="exStBox">${sel ? stCard(sel) : `<div class="rg-count">${sub === "map" ? "點地圖上的車站" : "點車站"}看站名唸法、轉乘路線和問路用語。</div>`}</div>`;
       if(sub === "map"){
         v.innerHTML = subToggle(sub) + chips + MAPKIT.shell("mapScroll") + `<div class="mode-toggle" id="exLab" style="margin:10px 0 8px">${[["ko","韓文"],["zh","中文"],["both","韓中並列"]].map(x => `<button type="button" data-lab="${x[0]}" class="${x[0] === lab ? "active" : ""}">${x[1]}</button>`).join("")}</div>
-          <div class="rg-count">示意圖，位置是大約的，不是實際比例。拖曳平移、滾輪或雙指縮放；點路線只看那一條。${D.lines.some(l => l.part) ? "1、3、4、5 號線只畫市中心路段。" : ""} ⚠ 待決定：要畫哪些路線、畫到多遠。</div>` + box;
+          <div class="rg-count">依經緯度等比例畫，車站之間用直線相連。拖曳平移、滾輪或雙指縮放；點路線只看那一條。${D.lines.some(l => l.part) ? "1、3、4、5 號線只畫市中心路段。" : ""} ⚠ 待決定：要畫哪些路線、畫到多遠。</div>` + box + srcNote("stn");
         const sc = document.getElementById("mapScroll");
         drawMap();
         pz = MAPKIT.panzoom(sc, sc.querySelector("svg"), sc.querySelector(".mk-v"), () => [W, H], sc.querySelector(".tv-ctrl"));
@@ -380,8 +396,8 @@ const EXP = (function(){
       const ls = list();
       const head = subToggle(sub) + `<div class="categories" style="display:flex;margin-bottom:10px">${[["all","全部"]].concat(D.areas).map(a => `<button class="cat-btn${a[0] === area ? " active" : ""}" data-area="${esc(a[0])}">${esc(a[1])}</button>`).join("")}</div>`;
       if(sub === "map"){
-        V().innerHTML = head + `<div class="rg-count">首爾景點 ${ls.length} 個・點地圖上的圓點看介紹（示意位置）</div>` + MAPKIT.shell("tvScroll")
-          + `<div class="tv-legend" style="position:static;margin-top:8px">${[...new Set(D.places.map(p => p.kind))].map(k => `<span class="tv-leg"><i style="border-color:${KIND_C[k] || "#c0504d"};width:10px;height:10px;border-top-width:0;border:5px solid ${KIND_C[k] || "#c0504d"};border-radius:50%"></i>${esc(k)}</span>`).join("")}</div><div id="tvBox" style="margin-top:10px">${sel ? card(D.places.find(p => p.id === sel)) : ""}</div>`;
+        V().innerHTML = head + `<div class="rg-count">首爾景點 ${ls.length} 個・點地圖上的圓點看介紹</div>` + MAPKIT.shell("tvScroll")
+          + `<div class="tv-legend" style="position:static;margin-top:8px">${[...new Set(D.places.map(p => p.kind))].map(k => `<span class="tv-leg"><i style="border-color:${KIND_C[k] || "#c0504d"};width:10px;height:10px;border-top-width:0;border:5px solid ${KIND_C[k] || "#c0504d"};border-radius:50%"></i>${esc(k)}</span>`).join("")}</div><div id="tvBox" style="margin-top:10px">${sel ? card(D.places.find(p => p.id === sel)) : ""}</div>` + srcNote("place");
         const sc = document.getElementById("tvScroll"); sc.querySelector(".mk-v").innerHTML = svgInner();
         pz = MAPKIT.panzoom(sc, sc.querySelector("svg"), sc.querySelector(".mk-v"), () => [W, H], sc.querySelector(".tv-ctrl"));
         requestAnimationFrame(() => { pz.measure(); const pts = ls.filter(p => PL[p.id]).map(p => XY(PL[p.id]));
@@ -415,48 +431,76 @@ const EXP = (function(){
     return {init, render, goto, MAPS};
   })();
 
-  /* ---------- 地區・行政區（格狀示意地圖＋清單） ---------- */
+  /* ---------- 地區・行政區（真實邊界地圖＋清單） ---------- */
   const G_C = {capital:"#c0504d", gangwon:"#3f9a5a", chung:"#d08a2c", jeolla:"#2f7fb8", gyeong:"#7a5aa8", jeju:"#d0508a"};
   const REG = (function(){
-    let g = "all", query = "", inited = false, sub = LS.get("exp.reg", "map"), sel = null;
+    let g = "all", query = "", inited = false, sub = LS.get("exp.reg", "map"), sel = null, pz = null;
     const V = () => document.getElementById("regionView");
     const gName = id => (D.pgroups.find(x => x[0] === id) || [id, id])[1];
     const short = p => p.ko.replace(/(특별자치시|특별자치도|특별시|광역시)$/, "").replace(/^(.)[청라상](.)도$/, "$1$2").replace(/도$/, "");   // 충청북도 → 충북、경기도 → 경기
-    const card = p => `<div class="rg-card"><button class="rg-say" data-say="${esc(p.ko)}" aria-label="唸名稱">🔊</button><div class="rg-th" lang="ko">${esc(p.ko)}</div><div class="rg-ro">${esc(p.ro)}</div><div class="rg-zh">${esc(p.zh)}</div>${p.note ? `<div class="rg-note">${esc(p.note)}</div>` : ""}<span class="rg-tag">${esc(p.type)}</span> <span class="rg-tag">${esc(gName(p.g))}</span></div>`;
-    function tileSVG(list){
-      const U = 120, GAP = 6, show = new Set(list.map(p => p.ko));
-      let s = "";
-      PROVINCES.forEach(p => { if(!p.t) return; const [cx, cy, w, h] = p.t, x = cx * U + GAP, y = cy * U + GAP, ww = w * U - GAP * 2, hh = h * U - GAP * 2, c = G_C[p.g] || "#888", on = show.has(p.ko), isSel = p.ko === sel;
-        s += `<g class="tp" data-ko="${esc(p.ko)}" tabindex="0" role="button" aria-label="${esc(p.ko + " " + p.zh)}" style="cursor:pointer" opacity="${on ? 1 : .25}">
-          <rect x="${x}" y="${y}" width="${ww}" height="${hh}" rx="16" fill="${c}" fill-opacity="${isSel ? .95 : .18}" stroke="${c}" stroke-width="${isSel ? 4 : 2}"/>
-          <text x="${x + ww / 2}" y="${y + hh / 2 - 2}" text-anchor="middle" font-size="${hh < 80 ? 22 : 26}" font-weight="700" style="fill:${isSel ? "#fff" : "var(--ink)"}">${esc(short(p))}</text>
-          <text x="${x + ww / 2}" y="${y + hh / 2 + 24}" text-anchor="middle" font-size="15" style="fill:${isSel ? "#fff" : "var(--muted)"}">${esc(p.zh.replace(/(特別自治道|特別自治市|特別市|廣域市)$/, ""))}</text></g>`; });
-      return `<svg viewBox="0 0 ${4 * 120} ${7.2 * 120}" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="韓國行政區示意圖">${s}</svg>`;
+    const zhShort = p => p.zh.replace(/(特別自治道|特別自治市|特別市|廣域市)$/, "");
+    // 2026-07-01 光州與全羅南道合併（資料見 KOREA_GEO.merged）
+    const mergedInto = ko => { const m = GEO && GEO.merged; if(!m) return null; const k = Object.keys(m).find(x => Array.isArray(m[x]) && m[x].includes(ko)); if(!k) return null;
+      const other = m[k].filter(x => x !== ko).map(x => (PROVINCES.find(p => p.ko === x) || {zh:x}).zh).join("、"); return {name:k, since:m.since, other}; };
+    const card = p => { const m = mergedInto(p.ko);
+      return `<div class="rg-card"><button class="rg-say" data-say="${esc(p.ko)}" aria-label="唸名稱">🔊</button><div class="rg-th" lang="ko">${esc(p.ko)}</div><div class="rg-ro">${esc(p.ro)}</div><div class="rg-zh">${esc(p.zh)}</div>${p.note ? `<div class="rg-note">${esc(p.note)}</div>` : ""}${m ? `<div class="rg-note">⚠ 邊界資料顯示 ${esc(m.since)} 起與${esc(m.other)}合併為 <span lang="ko">${esc(m.name)}</span>；名稱與分類待「內容」確認。</div>` : ""}<span class="rg-tag">${esc(p.type)}</span> <span class="rg-tag">${esc(gName(p.g))}</span></div>`; };
+    // 廣域市、特別自治市面積小，縮小時先不標名（同泰文版：放大到 1.8 倍才全部顯示）
+    const minor = p => /(광역시|특별자치시)$/.test(p.ko) && p.ko !== "부산광역시";
+    function geoSVG(list){
+      const show = new Set(list.map(p => p.ko)); let paths = "", labs = "";
+      PROVINCES.forEach(p => { const f = GEO.prov[p.ko]; if(!f) return;
+        const c = G_C[p.g] || "#888", on = show.has(p.ko), isSel = p.ko === sel;
+        paths += `<path class="tp rg-prov" data-ko="${esc(p.ko)}" tabindex="0" role="button" aria-label="${esc(p.ko + " " + p.zh)}" d="${f.d}" fill="${c}" fill-opacity="${isSel ? .85 : on ? .32 : .08}" fill-rule="evenodd" stroke="var(--card)" stroke-width="${isSel ? 2.5 : 1.2}" vector-effect="non-scaling-stroke" style="cursor:pointer"/>`;
+        if(on) labs += `<g class="rg-lab${minor(p) && !isSel ? " minor" : ""}" pointer-events="none"><text x="${f.c[0]}" y="${f.c[1]}" text-anchor="middle" style="font-size:calc(13px / var(--k, 1));font-weight:700;fill:${isSel ? "#fff" : "var(--ink)"};stroke:${isSel ? c : "var(--card)"};stroke-width:calc(3px / var(--k, 1));paint-order:stroke;stroke-linejoin:round" lang="ko">${esc(short(p))}</text><text class="rg-zhl" x="${f.c[0]}" y="${f.c[1]}" dy="1.25em" text-anchor="middle" style="font-size:calc(10px / var(--k, 1));fill:var(--muted);stroke:var(--card);stroke-width:calc(3px / var(--k, 1));paint-order:stroke">${esc(zhShort(p))}</text></g>`; });
+      const dk = GEO.dokdo ? `<g class="rg-lab minor" pointer-events="none"><circle cx="${GEO.dokdo[0]}" cy="${GEO.dokdo[1]}" r="1.6" fill="${G_C.gyeong}"/><text x="${GEO.dokdo[0]}" y="${GEO.dokdo[1]}" dy="-0.6em" text-anchor="middle" style="font-size:calc(10px / var(--k, 1));fill:var(--muted)" lang="ko">독도</text></g>` : "";
+      return paths + dk + labs;
     }
+    // 篩選或選取後，把相關的市道框進畫面（同泰文版 fit／focusProv）
+    function frame(names, anim){
+      if(!pz) return; const bs = names.map(k => GEO.prov[k] && GEO.prov[k].b).filter(Boolean); if(!bs.length) return;
+      const x0 = Math.min(...bs.map(b => b[0])), y0 = Math.min(...bs.map(b => b[1])), x1 = Math.max(...bs.map(b => b[2])), y1 = Math.max(...bs.map(b => b[3]));
+      const st = pz.state(), w = Math.max(x1 - x0, 60), h = Math.max(y1 - y0, 60);
+      pz.animTo(Math.min(st.cw / w, st.ch / h) * (names.length === 1 ? 0.55 : 0.9), (x0 + x1) / 2, (y0 + y1) / 2, anim ? 360 : 1);
+    }
+    const filtered = () => PROVINCES.filter(p => (query ? true : g === "all" || p.g === g) && (!query || KO.has(p.ko, query) || KO.has(p.ro, query) || KO.has(p.zh, query) || KO.has(p.type, query)));
+    function drawMap(){ const v = V().querySelector("#rgScroll .mk-v"); if(v) v.innerHTML = geoSVG(filtered()); }
     function render(){
-      const list = PROVINCES.filter(p => (query ? true : g === "all" || p.g === g) && (!query || KO.has(p.ko, query) || KO.has(p.ro, query) || KO.has(p.zh, query) || KO.has(p.type, query)));
+      const list = filtered();
       const head = subToggle(sub) + `<div class="categories" style="display:flex;margin-bottom:10px">${[["all","全部 " + PROVINCES.length]].concat(D.pgroups.map(x => [x[0], x[1] + " " + PROVINCES.filter(p => p.g === x[0]).length])).map(x => `<button class="cat-btn${x[0] === g && !query ? " active" : ""}" data-g="${esc(x[0])}">${esc(x[1])}</button>`).join("")}</div>`;
       const count = `<div class="rg-count">${query ? `符合「${esc(query)}」的行政區 ${list.length} 個` : "韓國的一級行政區：1 個特別市、6 個廣域市、1 個特別自治市、6 個道、3 個特別自治道。"}</div>`;
-      if(sub === "map"){
+      if(sub === "map" && GEO){
         const p = PROVINCES.find(x => x.ko === sel);
-        V().innerHTML = head + count + `<div class="rg-count">格狀示意圖：每一格是一個行政區，位置大致照地理方位，大小不代表面積。⚠ 待決定：要不要改畫真實邊界（需要找有授權的地圖資料）。</div>
-          <div class="rg-info" id="rgInfo" style="margin-bottom:10px">${p ? card(p) : '<div class="rg-count">點格子看名稱與唸法。</div>'}</div>${tileSVG(list)}`;
+        V().innerHTML = head + count + MAPKIT.shell("rgScroll")
+          + `<div class="rg-count" style="margin-top:8px">依真實邊界與比例畫（東西向乘 cos 35.9°）。廣域市放大後才顯示名稱。⚠ 邊界資料顯示光州與全羅南道已在 2026-07-01 合併為 <span lang="ko">전남광주통합특별시</span>，地圖暫時照清單分開畫，待決定要不要改。</div>
+          <div class="rg-info" id="rgInfo" style="margin-top:10px">${p ? card(p) : '<div class="rg-count">點地圖上的行政區看名稱與唸法。</div>'}</div>` + srcNote("geo");
+        const sc = document.getElementById("rgScroll"), svg = sc.querySelector("svg");
+        drawMap();
+        pz = MAPKIT.panzoom(sc, svg, sc.querySelector(".mk-v"), () => [GEO.W, GEO.H], sc.querySelector(".tv-ctrl"),
+          {onView: (k, kf) => { svg.style.setProperty("--k", k.toFixed(4)); svg.classList.toggle("rg-zoomed", k >= kf * 1.8); }});
+        requestAnimationFrame(() => { pz.measure(); if(sel) frame([sel], false); else if(query || g !== "all") frame(list.map(x => x.ko), false); });
         return;
       }
+      pz = null;
       V().innerHTML = head + count + `<div class="rg-grid">${list.map(card).join("") || '<div class="rg-count">找不到符合的行政區</div>'}</div>`;
     }
+    function pick(ko){ sel = ko; const b = document.getElementById("rgInfo"), p = PROVINCES.find(x => x.ko === ko); if(b && p) b.innerHTML = card(p); drawMap(); frame([ko], true); speak(ko); }
     function init(){
       inited = true;
+      // 縮小時藏廣域市名稱：用 class 切換，不重畫
+      if(!document.getElementById("rgMapCss")){ const st = document.createElement("style"); st.id = "rgMapCss";
+        st.textContent = "#rgScroll svg:not(.rg-zoomed) .rg-lab.minor{display:none}#rgScroll svg:not(.rg-zoomed) .rg-zhl{display:none}#rgScroll .rg-prov:hover{fill-opacity:.55}#rgScroll .rg-prov:focus{outline:none;stroke:var(--ink)}";
+        document.head.appendChild(st); }
       V().addEventListener("click", e => {
         const s = e.target.closest("[data-say]"); if(s){ speak(s.dataset.say); return; }
         const sb = e.target.closest("[data-sub]"); if(sb){ sub = sb.dataset.sub; LS.set("exp.reg", sub); render(); return; }
-        const t = e.target.closest("g.tp[data-ko]"); if(t){ sel = t.dataset.ko; render(); speak(sel); return; }
-        const b = e.target.closest("[data-g]"); if(b){ g = b.dataset.g; if(query){ query = ""; const i = document.getElementById("searchInput"); if(i) i.value = ""; } render(); }
+        const t = e.target.closest(".tp[data-ko]"); if(t){ if(pz && pz.moved()) return; pick(t.dataset.ko); return; }
+        const b = e.target.closest("[data-g]"); if(b){ g = b.dataset.g; sel = null; if(query){ query = ""; const i = document.getElementById("searchInput"); if(i) i.value = ""; } render(); }
       });
+      V().addEventListener("keydown", e => { const t = e.target.closest && e.target.closest(".tp[data-ko]"); if(t && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); pick(t.dataset.ko); } });
       render();
     }
     function setQuery(v){ query = (v || "").trim(); if(inited) render(); }
-    return {init, render, setQuery, getQuery: () => query};
+    return {init, render, setQuery, getQuery: () => query, _pz: () => pz};
   })();
 
   return {MAP, TRAVEL, REG};

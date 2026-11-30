@@ -68,3 +68,23 @@
 ## 說明
 
 內容供個人學習使用。單字、拼音與冷知識僅供參考，正式使用前請向母語者確認。
+
+## 地圖資料來源與授權
+
+| 資料 | 來源 | 授權 | 檔案 |
+|---|---|---|---|
+| 市道邊界 | 統計廳 SGIS 行政洞邊界，經 [vuski/admdongkor](https://github.com/vuski/admdongkor) 加工，版本 ver20261001 | 原始資料 공공누리 第 1 類（標示出處）；加工部分 CC BY 4.0 | `src/js/data/korea-geo.js`（由 `tools/make_geo.py` 產生） |
+| 首爾地鐵站座標 | 首爾市開放資料「서울시 역사마스터 정보」（⚠ 還沒下載，目前用近似值） | 공공누리 第 1 類（⚠ 下載時再確認） | `src/js/data/seoul-stations.js`（由 `tools/make_stations.py` 產生） |
+| 景點座標 | 手動輸入的近似值 | — | `src/js/app/explore.js` |
+| 簡化工具 | [mapshaper](https://github.com/mbloch/mapshaper) 0.6.121 | MPL-2.0（只在轉檔時用，不進網站） | — |
+
+要求的出處標示：「본 데이터는 통계청 통계지리정보서비스(SGIS, https://sgis.kostat.go.kr)에서 공공누리 제1유형으로 개방한 행정동 경계를 가공한 것이며(가공: vuski/admdongkor, https://github.com/vuski/admdongkor), CC BY 4.0으로 배포됩니다.」地圖頁腳也有簡短版本。
+
+重產步驟：
+1. 下載 `https://raw.githubusercontent.com/vuski/admdongkor/master/ver20261001/HangJeongDong_ver20261001.geojson`，放到 `tools/geo-src/`（這個資料夾不進 git）。
+2. `python3 tools/make_geo.py`（需要 Node.js，會用 npx 執行 mapshaper）。
+3. 站點座標：從 data.seoul.go.kr 下載「서울시 역사마스터 정보」CSV，存成 `tools/geo-src/stations.csv`，執行 `python3 tools/make_stations.py tools/geo-src/stations.csv 2026-11`。
+
+投影方法跟泰文版一樣，都是等距圓柱投影：全國圖的 bbox 是 [124.55, 33.1, 131.95, 38.65]，W=700、H=648，東西向乘 cos 35.9°；首爾圖東西向乘 cos 37.56°。
+
+⚠ 邊界資料顯示光州廣域市與全羅南道已在 2026-07-01 合併為「전남광주통합특별시」。轉檔時用原光州 5 個區把兩者拆開，所以地圖照清單畫 17 塊。
