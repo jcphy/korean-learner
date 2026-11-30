@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """韓文版音檔工具（音訊角色維護）。只用 Python 標準庫；`list` 需要 node。
 
-  python3 make_audio.py list          從 src/js/data 收集網站會唸的所有韓文，寫成 audio_list.json（不需要 key）
+  python3 make_audio.py list [--data 資料夾]  從 src/js/data（或指定資料夾） 收集網站會唸的所有韓文，寫成 audio_list.json（不需要 key）
   python3 make_audio.py voices        列出 Google Cloud TTS 的 ko-KR 聲音（需要 key）
   python3 make_audio.py try [聲音…]   每個聲音唸幾句試聽句，做成一頁試聽網頁（需要 key）
   python3 make_audio.py gen [--only f|m] [--limit N] [--dry]
@@ -26,21 +26,24 @@ SAMPLES = ["안녕하세요", "기역", "의", "국물", "화장실이 어디예
 # ---- 收集網站會唸的文字：照 src/js/app 的 speak() 呼叫整理（程式改了這裡也要跟著改） ----
 COLLECT_JS = r"""
 const fs = require("fs"), vm = require("vm"), path = require("path");
-const dir = path.join(process.argv[1], "src/js/data");
+const dir = process.argv[1];
 const ctx = {}; vm.createContext(ctx);
 const files = fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort();
 vm.runInContext(files.map(f => fs.readFileSync(path.join(dir, f), "utf8")).join("\n;\n") +
-  "\n;this.D={VOCAB:typeof VOCAB!=='undefined'?VOCAB:[],PHRASES:typeof PHRASES!=='undefined'?PHRASES:[],CONSONANTS:typeof CONSONANTS!=='undefined'?CONSONANTS:[],VOWELS:typeof VOWELS!=='undefined'?VOWELS:[],BATCHIM:typeof BATCHIM!=='undefined'?BATCHIM:[],SOUND_RULES:typeof SOUND_RULES!=='undefined'?SOUND_RULES:[],READINGS:typeof READINGS!=='undefined'?READINGS:[],READ_EX:typeof READ_EX!=='undefined'?READ_EX:{}};", ctx);
+  "\n;this.D={VOCAB:typeof VOCAB!=='undefined'?VOCAB:[],PHRASES:typeof PHRASES!=='undefined'?PHRASES:[],CONSONANTS:typeof CONSONANTS!=='undefined'?CONSONANTS:[],VOWELS:typeof VOWELS!=='undefined'?VOWELS:[],BATCHIM:typeof BATCHIM!=='undefined'?BATCHIM:[],BATCHIM2:typeof BATCHIM2!=='undefined'?BATCHIM2:[],SOUND_RULES:typeof SOUND_RULES!=='undefined'?SOUND_RULES:[],READINGS:typeof READINGS!=='undefined'?READINGS:[],READ_EX:typeof READ_EX!=='undefined'?READ_EX:{}};", ctx);
 const D = ctx.D, out = [];
 const add = (t, src) => { if(t != null && String(t).trim()) out.push([String(t).trim(), src]); };
 // phrases.js 的 fill()：{p}{q}{I} 換成語尾，{X} 換成替換詞，去掉標點前的空白
 const fill = (s, x) => s.replace(/\{(p|q|I)\}/g, (_, k) => k === "I" ? "저" : "").replace("{X}", x == null ? "{X}" : x).replace(/\s+([.?!])/g, "$1").trim();
 const toks = t => t.split(" ").map(x => x.split("|"));
 D.VOCAB.forEach(v => { add(v.thai, "word"); if(v.ex) add(v.ex.th, "example"); });
-D.PHRASES.forEach(sc => { (sc.pats || []).forEach(p => p.s.forEach(x => add(fill(p.th, x[0]), "phrase:" + sc.id))); (sc.lines || []).forEach(l => add(fill(l.th), "phrase:" + sc.id)); });
+// 句型三種語體：th＝해요體、hap＝합니다體、ban＝반말（null 表示不適用）
+const styles = o => [o.th, o.hap && o.hap.th, o.ban && o.ban.th].filter(Boolean);
+D.PHRASES.forEach(sc => { (sc.pats || []).forEach(p => styles(p).forEach(t => p.s.forEach(x => add(fill(t, x[0]), "phrase:" + sc.id)))); (sc.lines || []).forEach(l => styles(l).forEach(t => add(fill(t), "phrase:" + sc.id))); });
 D.CONSONANTS.forEach(c => { add(c[1], "alpha:name"); add(c[6], "alpha:example"); });
 D.VOWELS.forEach(v => { add(v[1], "alpha:vowel"); add(v[4], "alpha:example"); });
 D.BATCHIM.forEach(b => add(b[3], "alpha:batchim"));
+D.BATCHIM2.forEach(b => add(b[2], "alpha:batchim"));
 D.SOUND_RULES.forEach(r => r[3].forEach(x => add(x[0], "alpha:rule")));
 D.READINGS.forEach(r => { add(r.th, "reading:" + r.id); r.s.forEach(s => { const k = toks(s.t); add(k.map(p => p[0]).join(" "), "reading:" + r.id); k.forEach(p => add(p[0], "reading-word:" + r.id)); }); });
 Object.values(D.READ_EX).forEach(e => add(e[0], "reading-ex"));
@@ -91,7 +94,7 @@ def synth(text, voice, rate=1.0):
         res = call("/text:synthesize", body)
     except RuntimeError as e:
         if "speakingRate" in cfg and "400" in str(e):   # 有些聲音（例如部分 Chirp）不接受語速設定：改用預設語速再試
-            del cfg["speakingRate"]; res = call("/text:synthesize", body)
+            print(f"  注意：{voice} 不接受語速 {rate}，這句改用正常語速"); del cfg["speakingRate"]; res = call("/text:synthesize", body)
         else:
             raise
     return base64.b64decode(res["audioContent"])
@@ -119,9 +122,10 @@ def write_manifest(sub, var, label, m):
 
 
 # ---- 指令 ----
-def cmd_list():
+def cmd_list(args=()):
+    data = args[args.index("--data") + 1] if "--data" in args else os.path.join(ROOT, "src", "js", "data")
     try:
-        raw = subprocess.run(["node", "-e", COLLECT_JS, ROOT], capture_output=True, text=True, check=True).stdout
+        raw = subprocess.run(["node", "-e", COLLECT_JS, data], capture_output=True, text=True, check=True).stdout
     except FileNotFoundError:
         sys.exit("需要 node 才能讀 src/js/data（或請音訊角色在 repo 裡更新 audio_list.json）")
     items = {}
@@ -250,7 +254,7 @@ def cmd_check():
 if __name__ == "__main__":
     a = sys.argv[1:]
     c = a[0] if a else ""
-    if c == "list": cmd_list()
+    if c == "list": cmd_list(a[1:])
     elif c == "voices": cmd_voices()
     elif c == "try": cmd_try(a[1:])
     elif c == "gen": cmd_gen(a[1:])
