@@ -30,6 +30,14 @@
   - **各角色的分支不要 commit `index.html`**，只改 `src/`；`index.html` 只由 main 在整合時重建並 commit，這樣分支之間不會在這個大檔上衝突。自己測試時可以跑 `build.py`，測完 `git checkout index.html` 還原。
   - 所有 JS 片段組回同一個 `<script>`，順序依 `index.template.html`；新增檔案要請 main 加進範本。
 
+## 合併與本機同步（使用者 2026-11-30 定的，沿用泰文版做法）
+1. **合併時機與負責人**：不定期，使用者說「整合」才開始。只有 main 可以合併：建 `release/<YYYYMMDD>` 分支，依 content → audio → feature → design → perf 的順序合進來，跑檢查，review 驗收通過、使用者說「推上去」之後，才 fast-forward 進 main。流程細節見下面「main 說明」第 5 節。
+2. **各角色只改自己的範圍**（見「角色定義」的領地）。改到別人範圍的分支會被退回。
+3. **使用者電腦上的 Korean 資料夾不靠 pull 同步**：它是副本，不是來源。發布後由 main 用電腦連線工具同步：先和 repo 版本三方合併（`git merge-file`），寫回時帶原本的修改時間（`expectedMtimeMs`，使用者剛好在改的話會被拒絕），寫完用 sha256 核對。刪檔或覆蓋一定先問使用者。資料夾若有 git，只在 main 發布後才 `git pull`；不要在本機直接改 `src/`。
+4. **需要在使用者電腦上執行的步驟**（例如用 API key 產生音檔）：負責的角色不等合併、也不要使用者 pull。直接在 Korean 資料夾建一個專用資料夾（音訊用 `audio_agent/`），放腳本、設定（如 `voices.json`）、清單和兩三行指令說明，**只新增檔案、不覆蓋使用者的檔案**。使用者跑完後，角色再把輸出收回自己的分支。專用資料夾已列在 `.gitignore`。
+   - 使用者也可以只拿分支裡的某幾個檔：`git fetch && git checkout origin/agent/audio/<主題> -- voices.json make_audio.py`。
+5. 使用者在本機只改專用資料夾裡的檔案，其他一律以 repo 為準，就不會和角色分支衝突。
+
 ## 角色定義
 
 ### 1. 發布／GitHub（release，對話名稱 main）
@@ -168,7 +176,7 @@ node -e "const fs=require('fs'),vm=require('vm');const s=fs.readFileSync('index.
 Playwright：容器內只有 Chromium。`nohup python3 -m http.server 8123 &` 獨立背景啟動；用 `devices['iPhone 13']`；音訊要 stub；操作用 `page.evaluate(()=>el.click())`。無頭瀏覽器若載不到網路字型，韓文會用系統字型或顯示方框，截圖要注意。
 
 ### 7. 同步使用者電腦
-沿用泰文版：先 `device_list_dir` 看時間大小 → `device_stage_files` 暫存 → 比對、必要時 `git merge-file` 三方合併 → `device_commit_files` 帶 `expectedMtimeMs` 寫回；每次用新的暫存路徑，寫完等幾十秒用 sha256 核對。刪檔要先 `device_request_delete_permission`。
+規則見前面「合併與本機同步」第 3 點。步驟：先 `device_list_dir` 看時間大小 → `device_stage_files` 暫存 → 比對、必要時 `git merge-file` 三方合併 → `device_commit_files` 帶 `expectedMtimeMs` 寫回；每次用新的暫存路徑，寫完等幾十秒用 sha256 核對。刪檔要先 `device_request_delete_permission`。
 
 ---
 

@@ -3,3 +3,8 @@ out.html
 __pycache__/
 .DS_Store
 *.zip
+# 角色在使用者電腦上用的專用資料夾（見 agent.md「合併與本機同步」）
+audio_agent/
+*_agent/
+*.bundle
+stale-*
