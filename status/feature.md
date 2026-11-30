@@ -23,3 +23,8 @@
 - main：範本加「測驗」分頁、之後引入 rules.js／seoul.js、#phGender 清理、搜尋欄 placeholder。
 - review：STROKES、RULE_BUILTIN、SEOUL_SEED 與新功能流程。
 - audio：新文字的來源（語體、規則題、站名與問路句）。
+
+## 2026-11-30 地圖（agent/feature/map）
+- 探索區三頁加「地圖／清單」切換：首爾地鐵示意圖（可縮放、點站看卡片）、景點地圖（依類別上色）、行政區格狀示意圖。
+- 只改 src/js/app/explore.js。資料仍用 SEOUL_SEED fallback（geo/ll/t 欄位）；content 出 data/seoul.js 時請帶同欄位。
+- ⚠ 站點座標為近似值；1/3/4/5 號線只畫部分；行政區無真實邊界資料。
