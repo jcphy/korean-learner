@@ -34,3 +34,5 @@
 - 地鐵、景點改成等比例投影（拿掉西邊壓縮）。站點官方座標要等使用者下載 CSV → tools/make_stations.py → src/js/data/seoul-stations.js。
 - 改到模板 src/index.template.html：在 explore.js 前多引入 korea-geo.js、seoul-stations.js（請 main 留意）。
 - ⚠ 給內容：邊界資料顯示 2026-07-01 光州＋全羅南道合併為 전남광주통합특별시，provinces 清單要不要改待使用者決定。
+
+- 2026-12-01：車站座標已換成首爾市開放資料（89/89 站），同一分支 agent/feature/real-map。
