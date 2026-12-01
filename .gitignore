@@ -8,3 +8,6 @@ audio_agent/
 *_agent/
 *.bundle
 stale-*
+
+# 地圖原始資料（很大，不進 git；下載方式見 tools/make_geo.py、tools/make_stations.py）
+tools/geo-src/
