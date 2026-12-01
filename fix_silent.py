@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""修補 Chirp3-HD 唸成「沒聲音」的極短詞（2026-11-30 檢查：女聲 26 句、男聲 12 句，音量低於 -37 dB）。
+"""修補 Chirp3-HD 唸成「沒聲音」的極短詞（第 2 輪，2026-12-01：女聲 3 句、男聲 1 句；第 1 輪 38 句已修好）。
 
   cd ~/Documents/Claude/Projects/Korean/audio_agent && export GOOGLE_TTS_KEY=你的key
   python3 fix_silent.py
@@ -11,7 +11,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_audio as M
 
-SILENT = {"audio": ["게", "국", "그", "나", "네", "넷", "둘", "뭐", "방", "백", "빨리", "빵", "십", "씨", "아", "얘", "어", "에", "예", "옷", "외", "워", "으", "이", "입", "차"], "audio/m": ["게", "그", "더", "뒤", "셋", "어", "에", "예", "와", "이", "입", "저"]}
+SILENT = {"audio": ["날", "두", "해야"], "audio/m": ["있어"]}
 # 候選寫法：(代號, 聲音, 文字樣式)。句點常能讓引擎把單字唸完整；最後一個是改用 Neural2 聲音。
 VARIANTS = {
  "f": [("dot", "ko-KR-Chirp3-HD-Autonoe", "{}."), ("ell", "ko-KR-Chirp3-HD-Autonoe", "{}..."), ("exc", "ko-KR-Chirp3-HD-Autonoe", "{}!"), ("n2", "ko-KR-Neural2-A", "{}")],

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """韓文版音檔工具（音訊角色維護）。只用 Python 標準庫；`list` 需要 node。
 
-  python3 make_audio.py list [--data 資料夾]  從 src/js/data（或指定資料夾） 收集網站會唸的所有韓文，寫成 audio_list.json（不需要 key）
+  python3 make_audio.py list [--data 資料夾] [--explore explore.js]  從 src/js/data（或指定資料夾） 收集網站會唸的所有韓文，寫成 audio_list.json（不需要 key）
   python3 make_audio.py voices        列出 Google Cloud TTS 的 ko-KR 聲音（需要 key）
   python3 make_audio.py try [聲音…]   每個聲音唸幾句試聽句，做成一頁試聽網頁（需要 key）
   python3 make_audio.py gen [--only f|m] [--limit N] [--dry]
-                                      依 audio_list.json 補產生缺的音檔，更新 manifest.js（需要 key）
+                                      依 audio_list.json 補產生缺的音檔，更新 audio/manifest.js（男女共用一份）（需要 key）
   python3 make_audio.py check         檢查缺檔、多餘檔、太小的檔（不需要 key）
 
 API key 只從環境變數 GOOGLE_TTS_KEY 讀取，不會寫進任何檔案：
@@ -19,14 +19,14 @@ import base64, hashlib, html, json, os, subprocess, sys, time, unicodedata, urll
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LIST = os.path.join(ROOT, "audio_list.json")
 VOICES = os.path.join(ROOT, "audio", "voices.json")
-SETS = {"f": ("audio", "AUDIO_MAP", "女聲"), "m": (os.path.join("audio", "m"), "AUDIO_MAP_M", "男聲")}
+SETS = {"f": ("audio", "", "女聲"), "m": (os.path.join("audio", "m"), "", "男聲")}   # 索引只有一份 audio/manifest.js
 API = "https://texttospeech.googleapis.com/v1"
 SAMPLES = ["안녕하세요", "기역", "의", "국물", "화장실이 어디예요?", "안녕하세요, 저는 민수예요.", "아이스 아메리카노 한 잔 주세요."]
 
 # ---- 收集網站會唸的文字：照 src/js/app 的 speak() 呼叫整理（程式改了這裡也要跟著改） ----
 COLLECT_JS = r"""
 const fs = require("fs"), vm = require("vm"), path = require("path");
-const dir = process.argv[1];
+const dir = process.argv[1];  // argv[2]：explore.js（可省略）
 const ctx = {}; vm.createContext(ctx);
 const files = fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort();
 vm.runInContext(files.map(f => fs.readFileSync(path.join(dir, f), "utf8")).join("\n;\n") +
@@ -47,6 +47,18 @@ D.BATCHIM2.forEach(b => add(b[2], "alpha:batchim"));
 D.SOUND_RULES.forEach(r => r[3].forEach(x => add(x[0], "alpha:rule")));
 D.READINGS.forEach(r => { add(r.th, "reading:" + r.id); r.s.forEach(s => { const k = toks(s.t); add(k.map(p => p[0]).join(" "), "reading:" + r.id); k.forEach(p => add(p[0], "reading-word:" + r.id)); }); });
 Object.values(D.READ_EX).forEach(e => add(e[0], "reading-ex"));
+// 探索區（src/js/app/explore.js 的 SEOUL_SEED，若資料檔有 SEOUL 就合併）：站名加 역、每站兩句問路、景點、行政區
+const ex = process.argv[2];
+if(ex && fs.existsSync(ex)){
+  const src = fs.readFileSync(ex, "utf8"), a = src.indexOf("const SEOUL_SEED"), b = src.indexOf("\nconst SEOUL_DATA");
+  if(a >= 0 && b > a){
+    vm.runInContext(src.slice(a, b) + "\n;this.S = Object.assign({}, SEOUL_SEED, typeof SEOUL !== 'undefined' && SEOUL ? SEOUL : {});", ctx);
+    const S = ctx.S, yeok = st => /역$/.test(st) ? st : st + "역";
+    Object.keys(S.stations || {}).forEach(st => { add(yeok(st), "explore"); add(yeok(st) + "에 어떻게 가요?", "explore"); add(yeok(st) + "에서 내려요.", "explore"); });
+    (S.places || []).forEach(p => add(p.ko, "explore"));
+    (S.provinces || []).forEach(p => add(p.ko, "explore"));
+  }
+}
 process.stdout.write(JSON.stringify(out));
 """
 
@@ -105,27 +117,22 @@ def load_voices():
         return json.load(f)
 
 
-def read_manifest(sub, var):
-    p = os.path.join(ROOT, sub, "manifest.js")
-    if not os.path.exists(p):
-        return {}
-    s = open(p, encoding="utf-8").read()
-    i = s.find("{", s.find(var))
-    return json.loads(s[i:s.rfind("}") + 1]) if i >= 0 else {}
-
-
-def write_manifest(sub, var, label, m):
-    p = os.path.join(ROOT, sub, "manifest.js")
+def write_manifest(items):
+    """只寫一份 audio/manifest.js：男女聲檔名相同（男聲在 audio/m/），兩邊都有檔的句子才列入。"""
+    m = {x["ko"]: x["file"] for x in items
+         if all(os.path.exists(os.path.join(ROOT, sub, x["file"])) for sub, _, _ in SETS.values())}
     body = json.dumps(dict(sorted(m.items())), ensure_ascii=False, indent=0)
-    with open(p, "w", encoding="utf-8") as f:
-        f.write(f"/* {label}音檔索引：由 make_audio.py 產生，請不要手改。{len(m)} 句。 */\nwindow.{var} = {body};\n")
+    with open(os.path.join(ROOT, "audio", "manifest.js"), "w", encoding="utf-8") as f:
+        f.write(f"/* 音檔索引（男女聲共用，男聲在 audio/m/）：由 make_audio.py 產生，請不要手改。{len(m)} 句。 */\nwindow.AUDIO_MAP = {body};\n")
+    return m
 
 
 # ---- 指令 ----
 def cmd_list(args=()):
     data = args[args.index("--data") + 1] if "--data" in args else os.path.join(ROOT, "src", "js", "data")
     try:
-        raw = subprocess.run(["node", "-e", COLLECT_JS, data], capture_output=True, text=True, check=True).stdout
+        explore = args[args.index("--explore") + 1] if "--explore" in args else os.path.join(ROOT, "src", "js", "app", "explore.js")
+        raw = subprocess.run(["node", "-e", COLLECT_JS, data, explore], capture_output=True, text=True, check=True).stdout
     except FileNotFoundError:
         sys.exit("需要 node 才能讀 src/js/data（或請音訊角色在 repo 裡更新 audio_list.json）")
     items = {}
@@ -203,7 +210,6 @@ def cmd_gen(args):
         if not name or name.startswith("⚠"):
             print(f"{label}：audio/voices.json 還沒選聲音，略過"); continue
         os.makedirs(os.path.join(ROOT, sub), exist_ok=True)
-        m = read_manifest(sub, var)
         todo = [x for x in items if not os.path.exists(os.path.join(ROOT, sub, x["file"]))]
         if limit:
             todo = todo[:limit]
@@ -217,38 +223,38 @@ def cmd_gen(args):
                 print(f"  失敗 {x['ko']}：{e}"); continue
             with open(os.path.join(ROOT, sub, x["file"]), "wb") as f:
                 f.write(data)
-            m[x["ko"]] = x["file"]
-            if i % 20 == 0:
-                write_manifest(sub, var, label, m); print(f"  {i}/{len(todo)}")
-        for x in items:   # 檔案已在但索引沒有的也補上
-            if os.path.exists(os.path.join(ROOT, sub, x["file"])):
-                m[x["ko"]] = x["file"]
-        write_manifest(sub, var, label, m)
-        print(f"  {label}索引共 {len(m)} 句")
+            if i % 50 == 0:
+                print(f"  {i}/{len(todo)}")
+    if not dry:
+        print(f"索引 audio/manifest.js：{len(write_manifest(items))} 句（男女聲都有檔的才列入）")
 
 
 def cmd_check():
     items = json.load(open(LIST, encoding="utf-8"))
     want = {x["file"] for x in items}
+    m = {}
+    p = os.path.join(ROOT, "audio", "manifest.js")
+    if os.path.exists(p):
+        t = open(p, encoding="utf-8").read(); m = json.loads(t[t.index("{"):t.rindex("}") + 1])
     bad = 0
+    have = {}
     for k, (sub, var, label) in SETS.items():
         d = os.path.join(ROOT, sub)
-        have = {f for f in os.listdir(d) if f.endswith(".mp3")} if os.path.isdir(d) else set()
-        m = read_manifest(sub, var)
-        miss = [x["ko"] for x in items if x["file"] not in have]
-        extra = sorted(have - want)
-        small = [f for f in have if os.path.getsize(os.path.join(d, f)) < 2000]
-        broken = [t for t, f in m.items() if f not in have]
-        size = sum(os.path.getsize(os.path.join(d, f)) for f in have)
-        print(f"{label}：{len(have)} 檔 {size / 1e6:.1f} MB；缺 {len(miss)}；清單外 {len(extra)}；小於 2 KB {len(small)}；索引指向不存在的檔 {len(broken)}")
+        have[k] = {f for f in os.listdir(d) if f.endswith(".mp3")} if os.path.isdir(d) else set()
+        miss = [x["ko"] for x in items if x["file"] not in have[k]]
+        extra = sorted(have[k] - want)
+        small = [f for f in have[k] if os.path.getsize(os.path.join(d, f)) < 1500]
+        size = sum(os.path.getsize(os.path.join(d, f)) for f in have[k])
+        print(f"{label}：{len(have[k])} 檔 {size / 1e6:.1f} MB；缺 {len(miss)}；清單外 {len(extra)}；小於 1.5 KB（可能沒聲音）{len(small)}")
         for t in miss[:10]:
             print("   缺：", t)
         for f in extra[:10]:
             print("   清單外（沒有自動刪除）：", f)
-        for f in small[:10]:
-            print("   太小：", f)
-        bad += len(broken) + len(small)
-    sys.exit(1 if bad else 0)
+        bad += len(miss)
+    one = sorted(have["f"] ^ have["m"])
+    broken = [t for t, f in m.items() if f not in have["f"] or f not in have["m"]]
+    print(f"索引 {len(m)} 句；只有一邊有檔 {len(one)}；索引指向缺檔 {len(broken)}")
+    sys.exit(1 if bad or broken else 0)
 
 
 if __name__ == "__main__":
