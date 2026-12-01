@@ -73,7 +73,7 @@ const SEOUL_SEED = {
     {id:"coex", ll:[37.5115,127.0592], ko:"코엑스", ro:"ko-ek-seu", zh:"COEX 會展中心", kind:"購物", area:"gangnam", st:"삼성", note:"地下商場裡有星空圖書館（별마당 도서관）。"},
     {id:"yeouido", ll:[37.5284,126.9332], ko:"여의도한강공원", ro:"yeo-ui-do-han-gang-gong-won", zh:"汝矣島漢江公園", kind:"公園", area:"river", st:"여의나루", note:"春天賞櫻；可以叫炸雞外送到河邊野餐。"}
   ],
-  /* 一級行政區（附錄 G.6）：韓文（也是 KOREA_GEO.prov 的鍵）、拼音、中文、類型、地區群 ⚠️ 2023–2024 年江原、全北改制為特別自治道，上線前再查一次 */
+  /* 一級行政區（附錄 G.6，2026-07 起 16 個）：韓文（也是 KOREA_GEO.prov 的鍵）、拼音、中文、類型、地區群 ⚠️ 2023–2024 年江原、全北改制為特別自治道，上線前再查一次 */
   provinces: [
     {ko:"서울특별시", ro:"seo-ul-teuk-byeol-si", zh:"首爾特別市", type:"特別市", g:"capital"},
     {ko:"인천광역시", ro:"in-cheon-gwang-yeok-si", zh:"仁川廣域市", type:"廣域市", g:"capital"},
@@ -83,9 +83,8 @@ const SEOUL_SEED = {
     {ko:"세종특별자치시", ro:"se-jong-teuk-byeol-ja-chi-si", zh:"世宗特別自治市", type:"特別自治市", g:"chung"},
     {ko:"충청북도", ro:"chung-cheong-buk-do", zh:"忠清北道", type:"道", g:"chung"},
     {ko:"충청남도", ro:"chung-cheong-nam-do", zh:"忠清南道", type:"道", g:"chung"},
-    {ko:"광주광역시", ro:"gwang-ju-gwang-yeok-si", zh:"光州廣域市", type:"廣域市", g:"jeolla"},
     {ko:"전북특별자치도", ro:"jeon-buk-teuk-byeol-ja-chi-do", zh:"全北特別自治道", type:"特別自治道", g:"jeolla"},
-    {ko:"전라남도", ro:"jeol-la-nam-do", zh:"全羅南道", type:"道", g:"jeolla"},
+    {ko:"전남광주통합특별시", ro:"jeon-nam-gwang-ju-tong-hap-teuk-byeol-si", zh:"全南光州統合特別市", type:"統合特別市", g:"jeolla", note:"2026 年 7 月由光州廣域市（광주광역시）和全羅南道（전라남도）合併而成。"},
     {ko:"부산광역시", ro:"bu-san-gwang-yeok-si", zh:"釜山廣域市", type:"廣域市", g:"gyeong"},
     {ko:"대구광역시", ro:"dae-gu-gwang-yeok-si", zh:"大邱廣域市", type:"廣域市", g:"gyeong"},
     {ko:"울산광역시", ro:"ul-san-gwang-yeok-si", zh:"蔚山廣域市", type:"廣域市", g:"gyeong"},
@@ -437,13 +436,9 @@ const EXP = (function(){
     let g = "all", query = "", inited = false, sub = LS.get("exp.reg", "map"), sel = null, pz = null;
     const V = () => document.getElementById("regionView");
     const gName = id => (D.pgroups.find(x => x[0] === id) || [id, id])[1];
-    const short = p => p.ko.replace(/(특별자치시|특별자치도|특별시|광역시)$/, "").replace(/^(.)[청라상](.)도$/, "$1$2").replace(/도$/, "");   // 충청북도 → 충북、경기도 → 경기
-    const zhShort = p => p.zh.replace(/(特別自治道|特別自治市|特別市|廣域市)$/, "");
-    // 2026-07-01 光州與全羅南道合併（資料見 KOREA_GEO.merged）
-    const mergedInto = ko => { const m = GEO && GEO.merged; if(!m) return null; const k = Object.keys(m).find(x => Array.isArray(m[x]) && m[x].includes(ko)); if(!k) return null;
-      const other = m[k].filter(x => x !== ko).map(x => (PROVINCES.find(p => p.ko === x) || {zh:x}).zh).join("、"); return {name:k, since:m.since, other}; };
-    const card = p => { const m = mergedInto(p.ko);
-      return `<div class="rg-card"><button class="rg-say" data-say="${esc(p.ko)}" aria-label="唸名稱">🔊</button><div class="rg-th" lang="ko">${esc(p.ko)}</div><div class="rg-ro">${esc(p.ro)}</div><div class="rg-zh">${esc(p.zh)}</div>${p.note ? `<div class="rg-note">${esc(p.note)}</div>` : ""}${m ? `<div class="rg-note">⚠ 邊界資料顯示 ${esc(m.since)} 起與${esc(m.other)}合併為 <span lang="ko">${esc(m.name)}</span>；名稱與分類待「內容」確認。</div>` : ""}<span class="rg-tag">${esc(p.type)}</span> <span class="rg-tag">${esc(gName(p.g))}</span></div>`; };
+    const short = p => p.ko.replace(/(통합특별시|특별자치시|특별자치도|특별시|광역시)$/, "").replace(/^(.)[청라상](.)도$/, "$1$2").replace(/도$/, "");   // 충청북도 → 충북、경기도 → 경기
+    const zhShort = p => p.zh.replace(/(統合特別市|特別自治道|特別自治市|特別市|廣域市)$/, "");
+    const card = p => `<div class="rg-card"><button class="rg-say" data-say="${esc(p.ko)}" aria-label="唸名稱">🔊</button><div class="rg-th" lang="ko">${esc(p.ko)}</div><div class="rg-ro">${esc(p.ro)}</div><div class="rg-zh">${esc(p.zh)}</div>${p.note ? `<div class="rg-note">${esc(p.note)}</div>` : ""}<span class="rg-tag">${esc(p.type)}</span> <span class="rg-tag">${esc(gName(p.g))}</span></div>`;
     // 廣域市、特別自治市面積小，縮小時先不標名（同泰文版：放大到 1.8 倍才全部顯示）
     const minor = p => /(광역시|특별자치시)$/.test(p.ko) && p.ko !== "부산광역시";
     function geoSVG(list){
@@ -467,11 +462,11 @@ const EXP = (function(){
     function render(){
       const list = filtered();
       const head = subToggle(sub) + `<div class="categories" style="display:flex;margin-bottom:10px">${[["all","全部 " + PROVINCES.length]].concat(D.pgroups.map(x => [x[0], x[1] + " " + PROVINCES.filter(p => p.g === x[0]).length])).map(x => `<button class="cat-btn${x[0] === g && !query ? " active" : ""}" data-g="${esc(x[0])}">${esc(x[1])}</button>`).join("")}</div>`;
-      const count = `<div class="rg-count">${query ? `符合「${esc(query)}」的行政區 ${list.length} 個` : "韓國的一級行政區：1 個特別市、6 個廣域市、1 個特別自治市、6 個道、3 個特別自治道。"}</div>`;
+      const count = `<div class="rg-count">${query ? `符合「${esc(query)}」的行政區 ${list.length} 個` : "韓國的一級行政區（2026 年 7 月起）：1 個特別市、1 個統合特別市、5 個廣域市、1 個特別自治市、5 個道、3 個特別自治道，共 16 個。"}</div>`;
       if(sub === "map" && GEO){
         const p = PROVINCES.find(x => x.ko === sel);
         V().innerHTML = head + count + MAPKIT.shell("rgScroll")
-          + `<div class="rg-count" style="margin-top:8px">依真實邊界與比例畫（東西向乘 cos 35.9°）。廣域市放大後才顯示名稱。⚠ 邊界資料顯示光州與全羅南道已在 2026-07-01 合併為 <span lang="ko">전남광주통합특별시</span>，地圖暫時照清單分開畫，待決定要不要改。</div>
+          + `<div class="rg-count" style="margin-top:8px">依真實邊界與比例畫（東西向乘 cos 35.9°）。廣域市放大後才顯示名稱。</div>
           <div class="rg-info" id="rgInfo" style="margin-top:10px">${p ? card(p) : '<div class="rg-count">點地圖上的行政區看名稱與唸法。</div>'}</div>` + srcNote("geo");
         const sc = document.getElementById("rgScroll"), svg = sc.querySelector("svg");
         drawMap();
