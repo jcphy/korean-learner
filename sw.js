@@ -1,5 +1,5 @@
 // 離線快取：網頁本體「網路優先、失敗用快取」，音檔「快取優先」（iOS 需要支援 Range 請求，所以自己切片回應）
-const SHELL = "shell-v5", AUDIO = "audio-v1";
+const SHELL = "shell-v6", AUDIO = "audio-v1";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
