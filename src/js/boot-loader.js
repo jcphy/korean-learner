@@ -6,14 +6,14 @@
   var old = document.getElementById("ldTuk"); if(old && old.parentNode) old.parentNode.removeChild(old);
   var S = [   // [開始, 結束, 筆畫, 粗細]（進度 0–100）
     [2, 14, "M36 23.5 H48", 6.6], [12, 28, "M24 35 H60", 6.6], null,
-    [44, 64, "M82 18 V73", 8.2], [62, 74, "M82 46 H97", 6.6], [72, 96, "M28 82 V98.5 Q28 101.5 31 101.5 H97", 8.2]
+    [44, 64, "M82 18 V73", 8.2], [62, 74, "M82 46 H97", 6.6], [72, 96, "M32 80 V91.5 Q32 94.5 35 94.5 H82", 8.2]
   ], TG = [26, 46];
   var lw = document.createElement("div"); lw.className = "ld-logo"; lw.setAttribute("aria-hidden", "true");
   lw.innerHTML = '<svg viewBox="-6 -6 136 136" xmlns="http://www.w3.org/2000/svg">'
     + '<rect class="lg-paper" width="120" height="120" rx="26"/>'
     + '<g class="lg-guide"><rect x="12" y="12" width="96" height="96" rx="6"/><path d="M60 12 V108 M12 60 H108" stroke-dasharray="2.2 2.6"/></g>'
     + S.map(function(x){ return x ? '<path class="lg-s" pathLength="1" stroke-width="' + x[3] + '" d="' + x[2] + '"/>' : '<g transform="translate(42 54) rotate(-28)"><g class="lg-tg"><circle r="11.6" fill="#1f5aa6"/><path d="M-11.6 0 A11.6 11.6 0 0 1 11.6 0 A5.8 5.8 0 0 1 0 0 A5.8 5.8 0 0 0 -11.6 0 Z" fill="#c0313c"/></g></g>'; }).join("")
-    + '<g transform="translate(97 96) rotate(-7)"><g class="lg-seal"><rect width="21" height="21" rx="4" fill="#c0313c"/><path d="M5.5 4.8 H15.5 M10.5 4.8 L5.6 11 M10.3 7.8 L15.4 11 M10.5 12.6 V15.3 M4.6 16.4 H16.4" fill="none" stroke="#fff6ef" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
+    + '<g transform="translate(91 88) rotate(-7)"><g class="lg-seal"><rect width="21" height="21" rx="4" fill="#c0313c"/><path d="M5.5 4.8 H15.5 M10.5 4.8 L5.6 11 M10.3 7.8 L15.4 11 M10.5 12.6 V15.3 M4.6 16.4 H16.4" fill="none" stroke="#fff6ef" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
     + "</svg>";
   ld.insertBefore(lw, ld.firstChild);
   var strokes = lw.querySelectorAll(".lg-s"), tg = lw.querySelector(".lg-tg");
