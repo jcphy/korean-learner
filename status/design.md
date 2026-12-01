@@ -17,3 +17,10 @@
 ### 待辦
 - 等 review 驗收；品牌色已定案（太極紅藍），請 main 更新 agent.md 附錄 H（信裡已寫）。
 - 身體部位、빵、자동차、선물、시계 等第二批字還沒有圖，可以再畫。
+
+## 2026-12-01 — 新標誌與進場動畫（分支 agent/design/logo-v2，從 main 8d0ab47 開）
+- 標誌：練習格（깍두기 방眼）裡的「한」，ㅎ 的圈換成太極（紅藍），右下角蓋一枚紅色「조」字印章（呼應 조금씩）。App 圖示 180/192/512 同款，內容縮在 maskable 80% 安全圓內。頁首「學一點韓語」前加同款小標誌（內嵌 SVG data URI，不增加請求）。
+- 進場動畫：筆畫照筆順一筆一筆寫出來（ㅎ 兩橫→太極轉入→ㅏ→ㄴ），跟著真實載入進度走；載完剩下的筆畫約 0.25 秒內寫完，再蓋章，總收尾約 0.3 秒，不額外拖慢。`prefers-reduced-motion` 直接顯示完成的字。深色模式有獨立配色。
+- 檔案：src/js/boot-loader.js（SVG 由 JS 產生，範本不用改）、src/css/base.css（#loader 區）、src/css/skin.css 結尾（頁首標誌）、icon-*.png。沒動 index.html。
+- 預覽：/mnt/project-files/korean/design/logo-v2-preview.png、loader-v2.gif、loader-v2-dark.gif。
+- 測試：build 後 Playwright（iPhone 13、320 寬、深色、減少動態）沒有頁面錯誤、沒有橫向溢出。
