@@ -74,7 +74,7 @@
 | 資料 | 來源 | 授權 | 檔案 |
 |---|---|---|---|
 | 市道邊界 | 統計廳 SGIS 行政洞邊界，經 [vuski/admdongkor](https://github.com/vuski/admdongkor) 加工，版本 ver20261001 | 原始資料 공공누리 第 1 類（標示出處）；加工部分 CC BY 4.0 | `src/js/data/korea-geo.js`（由 `tools/make_geo.py` 產生） |
-| 首爾地鐵站座標 | 首爾市開放資料「서울시 역사마스터 정보」（⚠ 還沒下載，目前用近似值） | 공공누리 第 1 類（⚠ 下載時再確認） | `src/js/data/seoul-stations.js`（由 `tools/make_stations.py` 產生） |
+| 首爾地鐵站座標 | 首爾市開放資料（data.seoul.go.kr）「서울시 역사마스터 정보」，2026-11 下載，785 筆 | 공공누리 第 1 類（標示出處）⚠ 以資料頁標示為準，正式公開前再確認 | `src/js/data/seoul-stations.js`（由 `tools/make_stations.py` 產生） |
 | 景點座標 | 手動輸入的近似值 | — | `src/js/app/explore.js` |
 | 簡化工具 | [mapshaper](https://github.com/mbloch/mapshaper) 0.6.121 | MPL-2.0（只在轉檔時用，不進網站） | — |
 

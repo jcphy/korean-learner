@@ -6,7 +6,8 @@
 需要的欄位（名稱有點不同也找得到）：역사명（或 역명）、위도、경도；可有 호선。編碼 UTF-8 或 CP949 都可以。
 用法：python3 tools/make_stations.py [CSV 路徑] [資料日期，例如 2026-11]
 
-只取 explore.js 的 SEOUL_SEED.stations 裡有的站；同名站（多條線各一筆）取平均。
+只取 explore.js 的 SEOUL_SEED.stations 裡有的站。同名站（多條線各一筆）取地圖上有畫的路線那幾筆的平均；
+例如신촌只取 2號線，不取京義中央線的另一個신촌站。
 找不到的站會列出來，那些站繼續用起步資料的近似值。
 """
 import csv, json, pathlib, re, sys
@@ -20,6 +21,8 @@ OUT = ROOT / "src/js/data/seoul-stations.js"
 js = (ROOT / "src/js/app/explore.js").read_text(encoding="utf8")
 block = js[js.index("stations:"):js.index("geo:")]
 WANT = re.findall(r'"([^"]+)":\s*\[', block)
+# 起步資料畫的路線名稱（1호선、공항철도…）：同名站有好幾條線時，只取這些路線的那幾筆
+LINES = re.findall(r'\{id:"[^"]+", ko:"([^"]+)"', js)
 
 norm = lambda n: re.sub(r"\(.*?\)|（.*?）|\s", "", n).removesuffix("역") or n
 
@@ -48,10 +51,12 @@ def main():
         try: lat, lon = float(r[ka]), float(r[ko])
         except ValueError: continue
         if not (37.0 < lat < 38.2 and 126.3 < lon < 127.8): continue
-        acc.setdefault(norm(r[kn]), []).append((lat, lon))
+        line = r.get(col(r, "호선") or "", "") or ""
+        acc.setdefault(norm(r[kn]), []).append((lat, lon, any(line.startswith(l) for l in LINES)))
     geo, miss = {}, []
     for st in WANT:
         pts = acc.get(norm(st))
+        if pts and any(p[2] for p in pts): pts = [p for p in pts if p[2]]
         if pts: geo[st] = [round(sum(p[0] for p in pts) / len(pts), 5), round(sum(p[1] for p in pts) / len(pts), 5)]
         else: miss.append(st)
     src = "首爾市開放資料「서울시 역사마스터 정보」（공공누리 第 1 類）" + (f"，{DATE} 下載" if DATE else "")
