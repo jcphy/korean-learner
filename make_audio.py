@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """韓文版音檔工具（音訊角色維護）。只用 Python 標準庫；`list` 需要 node。
 
-  python3 make_audio.py list [--data 資料夾]  從 src/js/data（或指定資料夾） 收集網站會唸的所有韓文，寫成 audio_list.json（不需要 key）
+  python3 make_audio.py list [--data 資料夾] [--explore explore.js]  從 src/js/data（或指定資料夾） 收集網站會唸的所有韓文，寫成 audio_list.json（不需要 key）
   python3 make_audio.py voices        列出 Google Cloud TTS 的 ko-KR 聲音（需要 key）
   python3 make_audio.py try [聲音…]   每個聲音唸幾句試聽句，做成一頁試聽網頁（需要 key）
   python3 make_audio.py gen [--only f|m] [--limit N] [--dry]
@@ -26,7 +26,7 @@ SAMPLES = ["안녕하세요", "기역", "의", "국물", "화장실이 어디예
 # ---- 收集網站會唸的文字：照 src/js/app 的 speak() 呼叫整理（程式改了這裡也要跟著改） ----
 COLLECT_JS = r"""
 const fs = require("fs"), vm = require("vm"), path = require("path");
-const dir = process.argv[1];
+const dir = process.argv[1];  // argv[2]：explore.js（可省略）
 const ctx = {}; vm.createContext(ctx);
 const files = fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort();
 vm.runInContext(files.map(f => fs.readFileSync(path.join(dir, f), "utf8")).join("\n;\n") +
@@ -47,6 +47,18 @@ D.BATCHIM2.forEach(b => add(b[2], "alpha:batchim"));
 D.SOUND_RULES.forEach(r => r[3].forEach(x => add(x[0], "alpha:rule")));
 D.READINGS.forEach(r => { add(r.th, "reading:" + r.id); r.s.forEach(s => { const k = toks(s.t); add(k.map(p => p[0]).join(" "), "reading:" + r.id); k.forEach(p => add(p[0], "reading-word:" + r.id)); }); });
 Object.values(D.READ_EX).forEach(e => add(e[0], "reading-ex"));
+// 探索區（src/js/app/explore.js 的 SEOUL_SEED，若資料檔有 SEOUL 就合併）：站名加 역、每站兩句問路、景點、行政區
+const ex = process.argv[2];
+if(ex && fs.existsSync(ex)){
+  const src = fs.readFileSync(ex, "utf8"), a = src.indexOf("const SEOUL_SEED"), b = src.indexOf("\nconst SEOUL_DATA");
+  if(a >= 0 && b > a){
+    vm.runInContext(src.slice(a, b) + "\n;this.S = Object.assign({}, SEOUL_SEED, typeof SEOUL !== 'undefined' && SEOUL ? SEOUL : {});", ctx);
+    const S = ctx.S, yeok = st => /역$/.test(st) ? st : st + "역";
+    Object.keys(S.stations || {}).forEach(st => { add(yeok(st), "explore"); add(yeok(st) + "에 어떻게 가요?", "explore"); add(yeok(st) + "에서 내려요.", "explore"); });
+    (S.places || []).forEach(p => add(p.ko, "explore"));
+    (S.provinces || []).forEach(p => add(p.ko, "explore"));
+  }
+}
 process.stdout.write(JSON.stringify(out));
 """
 
@@ -125,7 +137,8 @@ def write_manifest(sub, var, label, m):
 def cmd_list(args=()):
     data = args[args.index("--data") + 1] if "--data" in args else os.path.join(ROOT, "src", "js", "data")
     try:
-        raw = subprocess.run(["node", "-e", COLLECT_JS, data], capture_output=True, text=True, check=True).stdout
+        explore = args[args.index("--explore") + 1] if "--explore" in args else os.path.join(ROOT, "src", "js", "app", "explore.js")
+        raw = subprocess.run(["node", "-e", COLLECT_JS, data, explore], capture_output=True, text=True, check=True).stdout
     except FileNotFoundError:
         sys.exit("需要 node 才能讀 src/js/data（或請音訊角色在 repo 裡更新 audio_list.json）")
     items = {}
