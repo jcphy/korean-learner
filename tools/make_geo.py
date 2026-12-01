@@ -11,8 +11,7 @@
 
 步驟：依市道代碼合併（dissolve）→ 去掉 2 km² 以下小島 → 拓樸簡化保留 2% → 等距圓柱投影
       （W/H 乘 cos(中緯度) 修正）→ 座標取小數 1 位，輸出絕對 M/L path。
-光州：2026-07-01 起與全羅南道合併為「전남광주통합특별시」（代碼 12）。這裡用原光州 5 區（12210–12330）
-      把它拆回兩塊，鍵名仍用 광주광역시／전라남도，地圖可以照新制合併上色，也能照舊制分開。
+行政區依資料版本的最新安排：2026-07-01 光州廣域市與全羅南道合併為「전남광주통합특별시」（代碼 12），共 16 個一級行政區。
 """
 import json, math, pathlib, subprocess, sys, tempfile
 
@@ -29,9 +28,9 @@ DOKDO = (37.2414, 131.8648)
 # 標籤點手動調整（緯度, 經度）：京畿道把首爾包在中間，自動找的點會壓到首爾的名稱，移到利川一帶
 LABEL_FIX = {"경기도": (37.25, 127.42)}                      # 獨島面積約 0.19 km²，簡化時會被去掉，另外畫一個點
 
-NAMES = {"11": "서울특별시", "26": "부산광역시", "27": "대구광역시", "28": "인천광역시", "GJ": "광주광역시",
+NAMES = {"11": "서울특별시", "26": "부산광역시", "27": "대구광역시", "28": "인천광역시",
          "30": "대전광역시", "31": "울산광역시", "36": "세종특별자치시", "41": "경기도", "51": "강원특별자치도",
-         "43": "충청북도", "44": "충청남도", "52": "전북특별자치도", "12": "전라남도", "47": "경상북도",
+         "43": "충청북도", "44": "충청남도", "52": "전북특별자치도", "12": "전남광주통합특별시", "47": "경상북도",
          "48": "경상남도", "50": "제주특별자치도"}
 
 
@@ -76,15 +75,14 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td) / "sido.json"
         subprocess.run(["npx", "--yes", "mapshaper@0.6.121", "-i", str(SRC),
-                        "-each", "g = sido == '12' ? ((+sgg >= 12200 && +sgg < 12400) ? 'GJ' : '12') : sido",
-                        "-dissolve", "g",
+                        "-dissolve", "sido", "copy-fields=sidonm",
                         "-filter-islands", "min-area=2km2", "remove-empty",
                         "-simplify", "2%", "keep-shapes",
                         "-o", str(tmp), "format=geojson", "precision=0.00001"], check=True)
         feats = json.loads(tmp.read_text(encoding="utf8"))["features"]
     prov, nv = {}, 0
     for f in feats:
-        g = f["properties"]["g"]; geom = f["geometry"]
+        g = f["properties"]["sido"]; geom = f["geometry"]
         polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
         rings = [[tuple(round(v, 1) for v in proj(*pt)) for pt in ring[:-1]] for poly in polys for ring in poly]
         rings = [r for r in rings if len(r) >= 3]
@@ -94,10 +92,12 @@ def main():
         c = proj(LABEL_FIX[NAMES[g]][1], LABEL_FIX[NAMES[g]][0]) if NAMES[g] in LABEL_FIX else label_point(rings)
         prov[NAMES[g]] = {"d": d, "c": [round(c[0], 1), round(c[1], 1)],
                           "b": [min(xs), min(ys), max(xs), max(ys)]}
-    if len(prov) != 17: sys.exit(f"應該有 17 塊（16 個市道＋拆回的光州），實際 {len(prov)}：{sorted(prov)}")
+    if len(prov) != len(NAMES): sys.exit(f"應該有 {len(NAMES)} 塊，實際 {len(prov)}：{sorted(prov)}（資料的市道代碼變了？請更新 NAMES）")
+    for f in feats:   # 名稱要跟資料一致，改制時才會發現
+        if f["properties"].get("sidonm") and f["properties"]["sidonm"] != NAMES[f["properties"]["sido"]]:
+            sys.exit(f"名稱不一致：{f['properties']['sido']} 資料是 {f['properties']['sidonm']}，NAMES 是 {NAMES[f['properties']['sido']]}")
     dk = [round(v, 1) for v in proj(DOKDO[1], DOKDO[0])]
-    meta = {"W": W, "H": H, "bbox": BBOX, "src": VERSION, "dokdo": dk,
-            "merged": {"전남광주통합특별시": ["광주광역시", "전라남도"], "since": "2026-07-01"}}
+    meta = {"W": W, "H": H, "bbox": BBOX, "src": VERSION, "dokdo": dk}
     js = ("// 由 tools/make_geo.py 產生，不要手改。\n"
           "// 邊界：統計廳 SGIS 行政洞邊界（공공누리 第 1 類）經 vuski/admdongkor 加工（CC BY 4.0），"
           f"{VERSION}；mapshaper 簡化。\n"
