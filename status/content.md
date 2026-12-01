@@ -28,3 +28,7 @@
 - 驗證：token 格式、拼音無韓文；build 後 Playwright 打開中級、進階分頁與第一篇，沒有頁面錯誤。
 - 寄信：review（審核）、feature（st、g 顯示）、audio（音檔）、design（圖示）。
 - 尚未處理的信：feature 的發音規則題庫（rules.js）、首爾資料（seoul.js，和地圖有關，等協調安排）。
+
+## 2026-12-01 04:50 — 第三批短文依審核修正（agent/content/readings，commit 4450cbd）
+- review #1–#7 全改；plans 加 who 欄位。
+- 5 句內容改變（jeonju 8、clinic 7、clinic 8、ppalli 4、hangeul 5），已寄急件給 audio。
