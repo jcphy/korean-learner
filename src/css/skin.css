@@ -582,3 +582,6 @@ body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, bo
    只套在韓文元素上：中文沒有空格，整段 keep-all 會無法換行。 */
 :lang(ko), .thai, .th, .ex-thai, .qz-th, .rd-ex-th, .rd-pth, .rd-cth, .ph-th, .ph-txt{ word-break:keep-all; overflow-wrap:anywhere; line-break:strict; }
 :lang(zh), :lang(zh-TW){ word-break:normal; }
+
+/* ===== 標誌（design）：頁首「學一點韓語」前的小標誌，和載入畫面、App 圖示同一個「한」 ===== */
+:root:root:root header h1::before{ content:""; display:inline-block; width:1.3em; height:1.3em; margin-right:.42em; vertical-align:-.3em; border-radius:.34em; background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 124 124"%3E%3Crect width="120" height="120" rx="28" fill="%23fffcf6" stroke="%23e3d5c2" stroke-width="2"/%3E%3Cg fill="none" stroke="%232a2320" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M36 23.5H48M24 35H60M82 46H97" stroke-width="7.4"/%3E%3Cpath d="M82 18V73M32 80v11.5q0 3 3 3H82" stroke-width="9"/%3E%3C/g%3E%3Cg transform="translate(42 54) rotate(-28)"%3E%3Ccircle r="12" fill="%231f5aa6"/%3E%3Cpath d="M-12 0A12 12 0 0 1 12 0A6 6 0 0 1 0 0A6 6 0 0 0-12 0Z" fill="%23c0313c"/%3E%3C/g%3E%3C/svg%3E') center/contain no-repeat; box-shadow:0 3px 8px -3px rgba(74,48,28,.28); }
