@@ -32,3 +32,9 @@
 ## 2026-12-01 04:50 — 第三批短文依審核修正（agent/content/readings，commit 4450cbd）
 - review #1–#7 全改；plans 加 who 欄位。
 - 5 句內容改變（jeonju 8、clinic 7、clinic 8、ppalli 4、hangeul 5），已寄急件給 audio。
+
+## 2026-12-01 06:45 — 行政區改 16 個（agent/content/provinces-16，commit 56f7231）
+- 新檔 src/js/data/seoul.js：SEOUL.provinces 16 筆；전남광주통합특별시 帶 parts 與 note。⚠ 中文名稱是直譯。
+- 單字、句型、短文、冷知識都沒有列行政區，不用改。
+- 寄信：feature（地圖合併顯示）、audio（新詞音檔）、main（範本加 seoul.js、agent.md G.6 改 16）。
+- seoul-data 信只做了 provinces，站名與景點校對還沒做。
