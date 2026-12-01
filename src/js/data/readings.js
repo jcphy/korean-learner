@@ -3,7 +3,7 @@
    意思前面加「·」表示功能詞（不放進字卡）。lv：1 初級、2 中級、3 進階。
    前兩篇起步用；day、family、restaurant、seasons、cvs 是第二批（2026-11-30）。⚠️ 第二批尚未經審核。
    第三批（2026-11-30）：中級 jeonju、plans、clinic、kimjang、metro；進階 hangeul、ppalli、chuseok、jeonse、hallyu。⚠️ 尚未經審核。
-   選填欄位（程式還沒顯示，由「功能開發」接上）：st＝整篇語體（해요體／합니다體／한다體／반말），g＝這句的文法、發音說明。 */
+   選填欄位（程式還沒顯示，由「功能開發」接上）：st＝整篇語體（해요體／합니다體／한다體／반말），g＝這句的文法、發音說明，who＝對話的說話者（plans：A、지수）。 */
 const READINGS = [
  {id:"me", ic:"🙋", th:"제 소개", ro:"je so-gae", zh:"自我介紹", lv:1,
   s:[
@@ -78,17 +78,17 @@ const READINGS = [
    {t:"한옥마을에는|ha-nok-ma-eu-re-neun|在韓屋村 옛날|yen-nal|從前的 집이|ji-bi|房子 그대로|geu-dae-ro|原樣 남아|na-ma|留下 있어요|i-sseo-yo|·（著）", zh:"韓屋村裡，老房子都原樣保留著。", g:"-아/어 있다：表示動作完成後的狀態持續。"},
    {t:"한복을|han-bo-geul|韓服 입고|ip-go|穿著 사진을|sa-ji-neul|照片 많이|ma-ni|很多 찍었어요|jji-geo-sseo-yo|拍了", zh:"穿著韓服拍了很多照片。", g:"-고：先後或同時發生的動作（穿著…做…）。"},
    {t:"서울에서는|seo-u-re-seo-neun|在首爾 한복을|han-bo-geul|韓服 입으면|i-beu-myeon|穿的話 고궁에|go-gung-e|古宮 무료로|mu-ryo-ro|免費 들어갈|deu-reo-gal|進去 수|su|·（能） 있대요|it-dae-yo|聽說可以", zh:"聽說在首爾穿韓服可以免費進古宮。", g:"-대요：聽說（-다고 해요 的縮寫）。"},
-   {t:"다음에는|da-eu-me-neun|下次 가족과|ga-jok-gwa|和家人 같이|ga-chi|一起 오고|o-go|來 싶어요|si-peo-yo|想", zh:"下次想和家人一起來。", g:"-고 싶다：想做…。"}
+   {t:"다음에는|da-eu-me-neun|下次 가족과|ga-jok-gwa|和家人 같이|ga-chi|一起 가고|ga-go|去 싶어요|si-peo-yo|想", zh:"下次想和家人一起去。", g:"-고 싶다：想做…。"}
   ]},
  {id:"plans", ic:"💬", th:"약속 바꾸기", ro:"yak-sok ba-kku-gi", zh:"改約（朋友間的訊息）", lv:2, st:"반말",
   s:[
-   {t:"지수야|ji-su-ya|智秀啊 미안한데|mi-an-han-de|不好意思（但） 내일|nae-il|明天 약속|yak-sok|約 좀|jom|·（一下） 바꿀|ba-kkul|改 수|su|·（能） 있어|i-sseo|可以嗎", zh:"智秀，不好意思，明天的約可以改一下嗎？", g:"這篇是朋友之間的반말訊息。名字＋야／아 是叫人；-ㄴ데 先鋪陳背景再說正事。"},
-   {t:"갑자기|gap-ja-gi|突然 회사에|hoe-sa-e|公司 일이|i-ri|事情 생겼어|saeng-gyeo-sseo|發生了", zh:"公司突然有事。"},
-   {t:"괜찮아|gwaen-cha-na|沒關係 언제가|eon-je-ga|什麼時候 좋아|jo-a|好", zh:"沒關係，什麼時候方便？"},
-   {t:"토요일|to-yo-il|星期六 오후는|o-hu-neun|下午 어때|eo-ttae|怎麼樣", zh:"星期六下午怎麼樣？"},
-   {t:"좋아|jo-a|好 그럼|geu-reom|那麼 두|du|兩 시에|si-e|點 강남역|gang-nam-nyeok|江南站 앞에서|a-pe-seo|在前面 만나자|man-na-ja|見面吧", zh:"好，那兩點在江南站前面見吧。", g:"-자：반말 的「…吧」（해요體是 -아요/어요 或 -ㅂ시다）。강남역 唸 [강남녁]。"},
-   {t:"늦으면|neu-jeu-myeon|遲到的話 연락할게|yeol-la-kal-ge|會聯絡你", zh:"如果會遲到我再跟你說。", g:"-(으)ㄹ게：說話者對聽者的承諾。"},
-   {t:"알았어|a-ra-sseo|知道了 토요일에|to-yo-i-re|星期六 보자|bo-ja|見吧", zh:"知道了，星期六見！"}
+   {who:"A", t:"지수야|ji-su-ya|智秀啊 미안한데|mi-an-han-de|不好意思（但） 내일|nae-il|明天 약속|yak-sok|約 좀|jom|·（一下） 바꿀|ba-kkul|改 수|su|·（能） 있어|i-sseo|可以嗎", zh:"智秀，不好意思，明天的約可以改一下嗎？", g:"這篇是朋友之間的반말訊息。名字＋야／아 是叫人；-ㄴ데 先鋪陳背景再說正事。"},
+   {who:"A", t:"갑자기|gap-ja-gi|突然 회사에|hoe-sa-e|公司 일이|i-ri|事情 생겼어|saeng-gyeo-sseo|發生了", zh:"公司突然有事。"},
+   {who:"지수", t:"괜찮아|gwaen-cha-na|沒關係 언제가|eon-je-ga|什麼時候 좋아|jo-a|好", zh:"沒關係，什麼時候方便？"},
+   {who:"A", t:"토요일|to-yo-il|星期六 오후는|o-hu-neun|下午 어때|eo-ttae|怎麼樣", zh:"星期六下午怎麼樣？"},
+   {who:"지수", t:"좋아|jo-a|好 그럼|geu-reom|那麼 두|du|兩 시에|si-e|點 강남역|gang-nam-nyeok|江南站 앞에서|a-pe-seo|在前面 만나자|man-na-ja|見面吧", zh:"好，那兩點在江南站前面見吧。", g:"-자：반말 的「…吧」；해요體用 -아요/어요（만나요）；-(으)ㅂ시다 較正式，不對長輩用。강남역 唸 [강남녁]。"},
+   {who:"A", t:"늦으면|neu-jeu-myeon|遲到的話 연락할게|yeol-la-kal-ge|會聯絡你", zh:"如果會遲到我再跟你說。", g:"-(으)ㄹ게：說話者對聽者的承諾。"},
+   {who:"지수", t:"알았어|a-ra-sseo|知道了 토요일에|to-yo-i-re|星期六 보자|bo-ja|見吧", zh:"知道了，星期六見！"}
   ]},
  {id:"clinic", ic:"🏥", th:"병원에 가다", ro:"byeong-wo-ne ga-da", zh:"去看醫生", lv:2, st:"해요體",
   s:[
@@ -98,8 +98,8 @@ const READINGS = [
    {t:"의사|ui-sa|醫生 선생님이|seon-saeng-ni-mi|·（敬稱） 감기라고|gam-gi-ra-go|說是感冒 하셨어요|ha-syeo-sseo-yo|說了", zh:"醫生說是感冒。", g:"N(이)라고 하다：轉述「說是 N」；-시-：尊敬主語。"},
    {t:"약을|ya-geul|藥 사흘|sa-heul|三天 동안|dong-an|期間 먹어야|meo-geo-ya|必須吃 해요|hae-yo|·（必須）", zh:"藥要吃三天。", g:"-아/어야 하다：必須。사흘＝三天（固有詞）。"},
    {t:"하루에|ha-ru-e|一天 세|se|三 번|beon|次 식후에|sik-hu-e|飯後 드세요|deu-se-yo|請服用", zh:"「一天三次，飯後服用。」", g:"드세요 是 먹다 的尊敬說法 드시다 的命令形。"},
-   {t:"따뜻한|tta-tteu-tan|溫的 물을|mu-reul|水 많이|ma-ni|多 마시고|ma-si-go|喝 푹|puk|好好地 쉬라고|swi-ra-go|叫我休息 했어요|hae-sseo-yo|說了", zh:"醫生叫我多喝溫水、好好休息。", g:"-(으)라고 하다：轉述命令（叫人做…）。"},
-   {t:"한국에서는|han-gu-ge-seo-neun|在韓國 감기약을|gam-gi-ya-geul|感冒藥 약국에서도|yak-gu-ge-seo-do|在藥局也 살|sal|買 수|su|·（能） 있어요|i-sseo-yo|可以", zh:"在韓國，感冒藥在藥局也買得到。"}
+   {t:"따뜻한|tta-tteu-tan|溫的 물을|mu-reul|水 많이|ma-ni|多 마시고|ma-si-go|喝 푹|puk|好好地 쉬라고|swi-ra-go|叫我休息 하셨어요|ha-syeo-sseo-yo|說了", zh:"醫生叫我多喝溫水、好好休息。", g:"-(으)라고 하다：轉述命令（叫人做…）。"},
+   {t:"간단한|gan-dan-han|簡單的 감기약은|gam-gi-ya-geun|感冒藥 편의점에서도|pyeo-nui-jeo-me-seo-do|在便利商店也 살|sal|買 수|su|·（能） 있어요|i-sseo-yo|可以", zh:"簡單的感冒藥在便利商店也買得到。", g:"韓國的便利商店可以賣部分常備藥（안전상비의약품），例如感冒藥、退燒藥。"}
   ]},
  {id:"kimjang", ic:"🥬", th:"김장", ro:"gim-jang", zh:"醃過冬泡菜（김장）", lv:2, st:"해요體",
   s:[
@@ -127,7 +127,7 @@ const READINGS = [
    {t:"세종대왕은|se-jong-dae-wang-eun|世宗大王 천사백사십삼|cheon-sa-baek-sa-sip-sam|一四四三 년에|nyeo-ne|年 훈민정음을|hun-min-jeong-eu-meul|訓民正音 완성하고|wan-seong-ha-go|完成並 삼|sam|三 년|nyeon|年 뒤에|dwi-e|之後 반포했다|ban-po-haet-da|頒布了", zh:"世宗大王在 1443 年完成訓民正音，三年後頒布。"},
    {t:"그전에는|geu-jeo-ne-neun|在那之前 한자를|han-ja-reul|漢字 썼기|sseot-gi|使用 때문에|ttae-mu-ne|因為 글을|geu-reul|文字 읽고|il-go|讀和 쓸|sseul|寫 줄|jul|·（會） 아는|a-neun|知道的 사람이|sa-ra-mi|人 많지|man-chi|多 않았다|a-nat-da|不", zh:"在那之前用的是漢字，所以會讀寫的人不多。", g:"-기 때문에：因為；-(으)ㄹ 줄 알다：會（做某事）。"},
    {t:"훈민정음은|hun-min-jeong-eu-meun|訓民正音 백성을|baek-seong-eul|百姓 가르치는|ga-reu-chi-neun|教導的 바른|ba-reun|正確的 소리라는|so-ri-ra-neun|叫做…聲音的 뜻이다|tteu-si-da|是意思", zh:"「訓民正音」的意思是「教導百姓的正確聲音」。", g:"N(이)라는 N：叫做…的、…這個（引用）。"},
-   {t:"자음은|ja-eu-meun|子音 소리를|so-ri-reul|聲音 낼|nael|發出 때|ttae|時候 입과|ip-gwa|嘴和 혀의|hyeo-ui|舌頭的 모양을|mo-yang-eul|形狀 본떴다|bon-tteot-da|模仿了", zh:"子音模仿發音時嘴巴和舌頭的形狀。", g:"-(으)ㄹ 때：…的時候。"},
+   {t:"자음은|ja-eu-meun|子音 소리를|so-ri-reul|聲音 낼|nael|發出 때|ttae|時候 발음|ba-reum|發音 기관의|gi-gwa-nui|器官的 모양을|mo-yang-eul|形狀 본떴다|bon-tteot-da|模仿了", zh:"子音模仿發音時發音器官的形狀。", g:"-(으)ㄹ 때：…的時候。發音器官指嘴唇、舌頭、牙齒、喉嚨：ㄱ 像舌根擋住喉嚨、ㅁ 像嘴、ㅅ 像牙齒、ㅇ 像喉嚨。"},
    {t:"모음은|mo-eu-meun|母音 하늘|ha-neul|天 땅|ttang|地 사람을|sa-ra-meul|人 뜻하는|tteu-ta-neun|代表的 점과|jeom-gwa|點和 선으로|seo-neu-ro|用線 이루어져|i-ru-eo-jyeo|組成 있다|it-da|·（著）", zh:"母音由代表天、地、人的點和線組成。", g:"-아/어지다＋-아/어 있다：被（組成）的狀態。"},
    {t:"그래서|geu-rae-seo|所以 한글은|han-geu-reun|韓文字 배우기|bae-u-gi|學習 쉬운|swi-un|容易的 글자로|geul-ja-ro|作為文字 알려져|al-lyeo-jyeo|被知道 있다|it-da|·（著）", zh:"因此韓文字以容易學習著稱。", g:"V-기 쉽다：容易做…；N(으)로 알려지다：以 N 聞名。"},
    {t:"오늘날|o-neul-lal|如今 한국에서는|han-gu-ge-seo-neun|在韓國 시월|si-wol|十月 구|gu|九 일을|i-reul|日 한글날로|han-geul-lal-lo|作為韓文日 기념한다|gi-nyeom-han-da|紀念", zh:"如今韓國把 10 月 9 日訂為韓文日來紀念。", g:"十月寫成 시월（不是 십월）。오늘날 唸 [오늘랄]、한글날 唸 [한글랄]。"}
@@ -137,7 +137,7 @@ const READINGS = [
    {t:"한국을|han-gu-geul|韓國 방문한|bang-mun-han|訪問過的 외국인들이|oe-gu-gin-deu-ri|外國人們 가장|ga-jang|最 먼저|meon-jeo|先 배우는|bae-u-neun|學會的 말|mal|話 중|jung|·（之中） 하나는|ha-na-neun|一個 빨리빨리다|ppal-li-ppal-li-da|是「快快」", zh:"來韓國的外國人最先學會的話之一，就是「快快」。", g:"N 중 하나：…之一。"},
    {t:"음식을|eum-si-geul|食物 주문하면|ju-mun-ha-myeon|點了 몇|myeot|幾 분|bun|分鐘 만에|ma-ne|·（就） 나오고|na-o-go|出來而且 택배는|taek-bae-neun|宅配 다음|da-eum|隔 날|nal|天 도착한다|do-cha-kan-da|到達", zh:"點了菜幾分鐘就上桌，宅配隔天就到。", g:"時間＋만에：只花了…就。"},
    {t:"이런|i-reon|這樣的 문화는|mun-hwa-neun|文化 짧은|jjal-beun|短的 시간에|si-ga-ne|時間內 경제가|gyeong-je-ga|經濟 빠르게|ppa-reu-ge|快速地 성장하면서|seong-jang-ha-myeon-seo|一邊成長 생겼다는|saeng-gyeot-da-neun|說是產生的 분석이|bun-seo-gi|分析 많다|man-ta|多", zh:"很多分析認為，這種文化是在經濟短時間內快速成長的過程中形成的。", g:"-다는 N：引用內容修飾名詞（認為…的分析）。"},
-   {t:"덕분에|deok-bu-ne|多虧（這樣） 생활은|saeng-hwa-reun|生活 아주|a-ju|很 편리해졌다|pyeol-li-hae-jeot-da|變方便了", zh:"多虧如此，生活變得非常方便。", g:"-아/어지다：變得…。"},
+   {t:"그|geu|那 덕분에|deok-bu-ne|多虧 생활은|saeng-hwa-reun|生活 아주|a-ju|很 편리해졌다|pyeol-li-hae-jeot-da|變方便了", zh:"多虧如此，生活變得非常方便。", g:"-아/어지다：變得…。"},
    {t:"하지만|ha-ji-man|但是 너무|neo-mu|太 서두르다|seo-du-reu-da|急 보면|bo-myeon|·（一直…的話） 실수가|sil-su-ga|失誤 생기기도|saeng-gi-gi-do|也會發生 한다|han-da|·（也會）", zh:"可是太急的話，有時也會出錯。", g:"-다 보면：一直…下去的話；-기도 하다：有時也會…。"},
    {t:"요즘에는|yo-jeu-me-neun|最近 천천히|cheon-cheon-hi|慢慢地 사는|sa-neun|生活的 삶을|sal-meul|人生 찾는|chan-neun|尋找的 사람도|sa-ram-do|人也 늘고|neul-go|增加 있다|it-da|·（正在）", zh:"最近追求慢活的人也越來越多。", g:"-고 있다：正在…；찾는 唸 [찬는]。"}
   ]},
