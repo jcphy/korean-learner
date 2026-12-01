@@ -38,3 +38,8 @@
 - 單字、句型、短文、冷知識都沒有列行政區，不用改。
 - 寄信：feature（地圖合併顯示）、audio（新詞音檔）、main（範本加 seoul.js、agent.md G.6 改 16）。
 - seoul-data 信只做了 provinces，站名與景點校對還沒做。
+
+## 2026-12-01 12:40 — 單字擴充到 1000（agent/content/vocab-1000，commit d507747）
+- 新增 645 個：動詞 120、形容詞 62、副詞 43、連接詞與代名詞 22、問候 13、食物 45、飲料 8、時間 30、數字與量詞 18、顏色 5、人物 27、家人 10、身體 24、自然 24、動物 21（新分類 Animals）、地點 49、交通 22、物品 57、生活 45（新分類 Life）。
+- 檢查：無重複、FREQ 1000 筆對應、單字與例句拼音詞數一致；build 後 Playwright 開單字、測驗、收藏頁無錯誤。
+- 清單：status/content-vocab-batch3-645.md。寄信給 review、audio、feature、design、perf。

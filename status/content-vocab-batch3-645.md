@@ -1,0 +1,704 @@
+# 第三批新單字（645 個，2026-12-01）
+
+
+## Greetings
+
+- 안녕（an-nyeong）嗨；掰掰（반말）　★1
+- 잘 자요（jal ja-yo）晚安　★1
+- 잘 먹었습니다（jal meo-geot-seum-ni-da）我吃飽了（謝謝招待）　★1
+- 어서 오세요（eo-seo o-se-yo）歡迎光臨　★1
+- 알겠습니다（al-get-seum-ni-da）知道了（正式）　★1
+- 잠시만요（jam-si-man-nyo）請稍等　★1
+- 저기요（jeo-gi-yo）不好意思（叫人）　★1
+- 맛있게 드세요（ma-sit-ge deu-se-yo）請慢用　★1
+- 새해 복 많이 받으세요（sae-hae bok ma-ni ba-deu-se-yo）新年快樂　★1
+- 파이팅（pa-i-ting）加油　★2
+- 오랜만이에요（o-raen-ma-ni-e-yo）好久不見　★1
+- 천만에요（cheon-ma-ne-yo）不客氣　★1
+- 수고하셨습니다（su-go-ha-syeot-seum-ni-da）辛苦了（對完成工作的人）　★1
+
+## Grammar
+
+- 그래서（geu-rae-seo）所以　★1
+- 그런데（geu-reon-de）可是；對了　★1
+- 그리고（geu-ri-go）而且、然後　★1
+- 하지만（ha-ji-man）但是　★1
+- 그러면（geu-reo-myeon）那麼　★1
+- 그럼（geu-reom）那麼（口語）；當然　★1
+- 그래도（geu-rae-do）即使如此、不過　★1
+- 그러니까（geu-reo-ni-kka）所以說　★1
+- 또는（tto-neun）或者　★2
+- 왜냐하면（wae-nya-ha-myeon）因為（常和 -기 때문이다 一起用）　★2
+- 이분（i-bun）這位　★1
+- 그분（geu-bun）那位　★1
+- 여러분（yeo-reo-bun）各位　★1
+- 아무（a-mu）任何（人、東西）　★1
+- 무슨（mu-seun）什麼（樣的）　★1
+- 어떤（eo-tteon）怎樣的、哪種　★1
+- 얼마나（eol-ma-na）多少、多麼　★1
+- 저희（jeo-hui）我們（謙稱）　★1
+- 제（je）我的（謙稱）　★1
+- 내（nae）我的　★1
+- 이렇게（i-reo-ke）這樣　★1
+- 그렇게（geu-reo-ke）那樣　★1
+
+## Verbs
+
+- 가지다（ga-ji-da）擁有、拿　★1
+- 가져가다（ga-jyeo-ga-da）帶走　★1
+- 가져오다（ga-jyeo-o-da）帶來　★1
+- 갈아타다（ga-ra-ta-da）轉乘　★1
+- 감다（gam-da）洗（頭髮）；閉（眼）　★2
+- 결혼하다（gyeol-hon-ha-da）結婚　★1
+- 계산하다（gye-san-ha-da）結帳、計算　★1
+- 고르다（go-reu-da）挑選　★1
+- 고치다（go-chi-da）修理；改正　★1
+- 구경하다（gu-gyeong-ha-da）參觀、逛　★1
+- 굽다（gup-da）烤　★2
+- 그리다（geu-ri-da）畫　★1
+- 기억하다（gi-eo-ka-da）記得　★1
+- 깎다（kkak-da）削；殺價　★2
+- 끄다（kkeu-da）關（電器）　★1
+- 켜다（kyeo-da）開（電器）　★1
+- 끓이다（kkeu-ri-da）煮（沸）　★2
+- 끝내다（kkeun-nae-da）結束、做完　★1
+- 나오다（na-o-da）出來　★1
+- 나누다（na-nu-da）分、分享　★1
+- 남다（nam-da）剩下　★1
+- 넣다（neo-ta）放入　★1
+- 놓다（no-ta）放、擺　★1
+- 느끼다（neu-kki-da）感覺　★1
+- 늦다（neut-da）晚、遲到　★1
+- 다치다（da-chi-da）受傷　★1
+- 닦다（dak-da）擦；刷（牙）　★1
+- 던지다（deon-ji-da）丟、投　★2
+- 돕다（dop-da）幫助　★1
+- 드리다（deu-ri-da）給（敬語）　★1
+- 드시다（deu-si-da）吃、喝（敬語）　★1
+- 들다（deul-da）拿、提；舉　★1
+- 들어오다（deu-reo-o-da）進來　★1
+- 떠나다（tteo-na-da）離開、出發　★1
+- 떨어지다（tteo-reo-ji-da）掉落；落榜　★1
+- 마치다（ma-chi-da）結束、完成　★1
+- 막히다（ma-ki-da）堵塞　★2
+- 맞다（mat-da）對；合適　★1
+- 맡기다（mat-gi-da）寄放、託付　★2
+- 모으다（mo-eu-da）收集、存　★1
+- 모이다（mo-i-da）聚集　★1
+- 묻다（mut-da）問　★1
+- 물어보다（mu-reo-bo-da）詢問　★1
+- 믿다（mit-da）相信　★1
+- 바꾸다（ba-kku-da）換、改　★1
+- 바라다（ba-ra-da）希望　★1
+- 버리다（beo-ri-da）丟掉　★1
+- 벗다（beot-da）脫　★1
+- 부르다（bu-reu-da）叫；唱　★1
+- 부탁하다（bu-ta-ka-da）拜託　★1
+- 빌리다（bil-li-da）借（入）　★1
+- 빠지다（ppa-ji-da）掉進；缺少　★2
+- 사용하다（sa-yong-ha-da）使用　★1
+- 산책하다（san-chae-ka-da）散步　★1
+- 설명하다（seol-myeong-ha-da）說明　★1
+- 세우다（se-u-da）停（車）；建立　★2
+- 시키다（si-ki-da）點（菜）；叫人做　★1
+- 신다（sin-da）穿（鞋襪）　★1
+- 싸우다（ssa-u-da）吵架、打架　★1
+- 아끼다（a-kki-da）節省；珍惜　★2
+- 안다（an-da）抱　★2
+- 알리다（al-li-da）告知　★1
+- 약속하다（yak-so-ka-da）約定　★1
+- 연락하다（yeol-la-ka-da）聯絡　★1
+- 연습하다（yeon-seu-pa-da）練習　★1
+- 예약하다（ye-ya-ka-da）預約　★1
+- 올라가다（ol-la-ga-da）上去　★1
+- 내려가다（nae-ryeo-ga-da）下去　★1
+- 옮기다（om-gi-da）搬、移　★2
+- 외우다（oe-u-da）背誦　★1
+- 움직이다（um-ji-gi-da）動　★1
+- 이기다（i-gi-da）贏　★1
+- 지다（ji-da）輸　★1
+- 이야기하다（i-ya-gi-ha-da）談話、聊天　★1
+- 이해하다（i-hae-ha-da）理解　★1
+- 잃어버리다（i-reo-beo-ri-da）弄丟　★1
+- 잊어버리다（i-jeo-beo-ri-da）忘記　★1
+- 잊다（it-da）忘　★1
+- 자르다（ja-reu-da）剪、切　★1
+- 잡다（jap-da）抓　★1
+- 잘하다（jal-ha-da）擅長　★1
+- 못하다（mo-ta-da）不擅長、不會　★1
+- 정하다（jeong-ha-da）決定、定　★1
+- 조심하다（jo-sim-ha-da）小心　★1
+- 졸업하다（jo-reo-pa-da）畢業　★1
+- 좋아지다（jo-a-ji-da）變好　★1
+- 주문하다（ju-mun-ha-da）點餐、訂購　★1
+- 준비하다（jun-bi-ha-da）準備　★1
+- 지내다（ji-nae-da）過（日子）　★1
+- 지키다（ji-ki-da）遵守、守護　★1
+- 짓다（jit-da）蓋（房子）；取（名字）　★2
+- 찍다（jjik-da）拍（照）；蓋（章）　★1
+- 초대하다（cho-dae-ha-da）邀請　★1
+- 축하하다（chuk-ha-ha-da）祝賀　★1
+- 출발하다（chul-bal-ha-da）出發　★1
+- 출근하다（chul-geun-ha-da）上班　★1
+- 퇴근하다（toe-geun-ha-da）下班　★1
+- 치다（chi-da）打（球）；彈（琴）　★1
+- 태어나다（tae-eo-na-da）出生　★1
+- 통하다（tong-ha-da）相通；講得通　★2
+- 피우다（pi-u-da）抽（菸）　★2
+- 확인하다（hwa-gin-ha-da）確認　★1
+- 환전하다（hwan-jeon-ha-da）換錢　★2
+- 청소하다（cheong-so-ha-da）打掃　★1
+- 빨래하다（ppal-lae-ha-da）洗衣服　★1
+- 샤워하다（sya-wo-ha-da）淋浴　★1
+- 쇼핑하다（syo-ping-ha-da）購物　★1
+- 춤추다（chum-chu-da）跳舞　★1
+- 대답하다（dae-da-pa-da）回答　★1
+- 질문하다（jil-mun-ha-da）提問　★1
+- 결정하다（gyeol-jeong-ha-da）決定　★1
+- 걱정하다（geok-jeong-ha-da）擔心　★1
+- 놀라다（nol-la-da）吃驚　★1
+- 화내다（hwa-nae-da）發火、生氣　★2
+- 내다（nae-da）付（錢）；交出　★1
+- 들리다（deul-li-da）聽得到　★1
+- 보이다（bo-i-da）看得到　★1
+- 달리다（dal-li-da）跑　★1
+- 뛰다（ttwi-da）跑、跳　★1
+- 날다（nal-da）飛　★2
+
+## Adjectives
+
+- 나쁘다（na-ppeu-da）壞、不好　★1
+- 새롭다（sae-rop-da）新的、新穎　★2
+- 젊다（jeom-da）年輕　★1
+- 귀엽다（gwi-yeop-da）可愛　★1
+- 무겁다（mu-geop-da）重　★1
+- 가볍다（ga-byeop-da）輕　★1
+- 넓다（neol-da）寬　★1
+- 좁다（jop-da）窄　★1
+- 빠르다（ppa-reu-da）快　★1
+- 느리다（neu-ri-da）慢　★1
+- 뜨겁다（tteu-geop-da）燙　★1
+- 차갑다（cha-gap-da）冰、冷（物體）　★1
+- 시끄럽다（si-kkeu-reop-da）吵　★1
+- 더럽다（deo-reop-da）髒　★2
+- 아름답다（a-reum-dap-da）美麗　★1
+- 행복하다（haeng-bo-ka-da）幸福　★1
+- 즐겁다（jeul-geop-da）愉快　★1
+- 외롭다（oe-rop-da）寂寞　★2
+- 무섭다（mu-seop-da）可怕　★1
+- 부끄럽다（bu-kkeu-reop-da）害羞、丟臉　★2
+- 반갑다（ban-gap-da）（見到）高興　★1
+- 고맙다（go-map-da）感謝　★1
+- 미안하다（mi-an-ha-da）抱歉　★1
+- 궁금하다（gung-geum-ha-da）好奇、想知道　★1
+- 심심하다（sim-sim-ha-da）無聊、閒得發慌　★2
+- 졸리다（jol-li-da）睏　★1
+- 목마르다（mong-ma-reu-da）口渴　★2
+- 건강하다（geon-gang-ha-da）健康　★1
+- 힘들다（him-deul-da）辛苦、累　★1
+- 편하다（pyeon-ha-da）舒服、方便　★1
+- 편리하다（pyeol-li-ha-da）便利　★1
+- 불편하다（bul-pyeon-ha-da）不方便、不舒服　★1
+- 중요하다（jung-yo-ha-da）重要　★1
+- 필요하다（pi-ryo-ha-da）需要　★1
+- 유명하다（yu-myeong-ha-da）有名　★1
+- 똑똑하다（ttok-tto-ka-da）聰明　★2
+- 착하다（cha-ka-da）善良　★1
+- 다르다（da-reu-da）不同　★1
+- 비슷하다（bi-seu-ta-da）相似　★1
+- 간단하다（gan-dan-ha-da）簡單　★1
+- 복잡하다（bok-ja-pa-da）複雜；擁擠　★1
+- 안전하다（an-jeon-ha-da）安全　★2
+- 위험하다（wi-heom-ha-da）危險　★1
+- 신선하다（sin-seon-ha-da）新鮮　★2
+- 싱겁다（sing-geop-da）淡（味道）　★2
+- 시다（si-da）酸　★2
+- 고소하다（go-so-ha-da）香（芝麻、堅果的香味）　★3
+- 밝다（bak-da）亮；開朗　★1
+- 어둡다（eo-dup-da）暗　★1
+- 맑다（mak-da）晴朗；清澈　★1
+- 흐리다（heu-ri-da）陰天；模糊　★1
+- 쌀쌀하다（ssal-ssal-ha-da）涼颼颼　★2
+- 두껍다（du-kkeop-da）厚　★2
+- 얇다（yal-da）薄　★2
+- 뚱뚱하다（ttung-ttung-ha-da）胖　★2
+- 날씬하다（nal-ssin-ha-da）苗條　★2
+- 충분하다（chung-bun-ha-da）足夠　★2
+- 부족하다（bu-jo-ka-da）不足　★2
+- 특별하다（teuk-byeol-ha-da）特別　★1
+- 이상하다（i-sang-ha-da）奇怪　★1
+- 아쉽다（a-swip-da）可惜　★2
+- 훌륭하다（hul-lyung-ha-da）優秀、出色　★2
+
+## Numbers
+
+- 스물（seu-mul）二十（固有數詞）　★1
+- 서른（seo-reun）三十（固有數詞）　★1
+- 마흔（ma-heun）四十（固有數詞）　★2
+- 쉰（swin）五十（固有數詞）　★2
+- 억（eok）億　★2
+- 번（beon）號；次　★1
+- 명（myeong）名（數人）　★1
+- 잔（jan）杯　★1
+- 병（byeong）瓶　★1
+- 장（jang）張　★1
+- 권（gwon）本（書）　★1
+- 마리（ma-ri）隻　★1
+- 살（sal）歲　★1
+- 층（cheung）樓、層　★1
+- 번째（beon-jjae）第…（次、個）　★2
+- 원（won）韓元　★1
+- 켤레（kyeol-le）雙（鞋襪）　★2
+- 대（dae）台（車、機器）　★2
+
+## Time
+
+- 새벽（sae-byeok）凌晨　★1
+- 오전（o-jeon）上午　★1
+- 오후（o-hu）下午　★1
+- 낮（nat）白天　★1
+- 하루（ha-ru）一天　★1
+- 일주일（il-ju-il）一週、一星期　★1
+- 이번 주（i-beon ju）這週　★1
+- 지난주（ji-nan-ju）上週　★1
+- 다음 주（da-eum ju）下週　★1
+- 이번 달（i-beon dal）這個月　★1
+- 지난달（ji-nan-dal）上個月　★1
+- 다음 달（da-eum dal）下個月　★1
+- 날（nal）日子、天　★1
+- 날짜（nal-jja）日期　★1
+- 생일（saeng-il）生日　★1
+- 방학（bang-hak）寒暑假　★1
+- 휴가（hyu-ga）休假　★1
+- 명절（myeong-jeol）節日　★2
+- 설날（seol-lal）春節、農曆新年　★1
+- 추석（chu-seok）中秋節　★1
+- 크리스마스（keu-ri-seu-ma-seu）聖誕節　★1
+- 옛날（yen-nal）從前、以前　★1
+- 요즘（yo-jeum）最近　★1
+- 최근（choe-geun）最近（較正式）　★2
+- 미래（mi-rae）未來　★2
+- 과거（gwa-geo）過去　★2
+- 동안（dong-an）期間　★1
+- 전（jeon）之前　★1
+- 후（hu）之後　★1
+- 때（ttae）時候　★1
+
+## Food
+
+- 쌀（ssal）米　★2
+- 반찬（ban-chan）小菜　★1
+- 된장찌개（doen-jang-jji-gae）大醬湯　★2
+- 김치찌개（gim-chi-jji-gae）泡菜鍋　★1
+- 순두부찌개（sun-du-bu-jji-gae）嫩豆腐鍋　★2
+- 삼계탕（sam-gye-tang）人蔘雞湯　★2
+- 갈비（gal-bi）排骨（烤排骨）　★2
+- 잡채（jap-chae）雜菜（炒冬粉）　★2
+- 김（gim）海苔　★2
+- 만두（man-du）餃子　★1
+- 국수（guk-su）麵條　★1
+- 짜장면（jja-jang-myeon）炸醬麵　★2
+- 짬뽕（jjam-ppong）炒碼麵　★3
+- 떡국（tteok-guk）年糕湯　★2
+- 피자（pi-ja）披薩　★1
+- 햄버거（haem-beo-geo）漢堡　★1
+- 케이크（ke-i-keu）蛋糕　★1
+- 소고기（so-go-gi）牛肉　★1
+- 돼지고기（dwae-ji-go-gi）豬肉　★1
+- 닭고기（dak-go-gi）雞肉　★1
+- 두부（du-bu）豆腐　★1
+- 감자（gam-ja）馬鈴薯　★1
+- 고구마（go-gu-ma）地瓜　★2
+- 양파（yang-pa）洋蔥　★2
+- 배추（bae-chu）白菜　★2
+- 마늘（ma-neul）大蒜　★2
+- 고추（go-chu）辣椒　★2
+- 오이（o-i）小黃瓜　★2
+- 당근（dang-geun）紅蘿蔔　★2
+- 포도（po-do）葡萄　★1
+- 귤（gyul）橘子　★1
+- 수박（su-bak）西瓜　★1
+- 복숭아（bok-sung-a）桃子　★2
+- 소금（so-geum）鹽　★1
+- 설탕（seol-tang）糖　★1
+- 간장（gan-jang）醬油　★2
+- 고춧가루（go-chut-ga-ru）辣椒粉　★3
+- 식사（sik-sa）用餐、餐　★1
+- 간식（gan-sik）點心、零食　★2
+- 디저트（di-jeo-teu）甜點　★2
+- 맛（mat）味道　★1
+- 메뉴（me-nyu）菜單　★1
+- 그릇（geu-reut）碗；器皿　★2
+- 숟가락（sut-ga-rak）湯匙　★2
+- 젓가락（jeot-ga-rak）筷子　★2
+
+## Drinks
+
+- 콜라（kol-la）可樂　★1
+- 와인（wa-in）葡萄酒　★2
+- 아메리카노（a-me-ri-ka-no）美式咖啡　★1
+- 라테（ra-te）拿鐵　★2
+- 생수（saeng-su）礦泉水　★2
+- 식혜（sik-hye）甜米露　★3
+- 음료수（eum-nyo-su）飲料　★1
+- 얼음（eo-reum）冰塊　★1
+
+## Family
+
+- 딸（ttal）女兒　★1
+- 아들（a-deul）兒子　★1
+- 남동생（nam-dong-saeng）弟弟　★1
+- 여동생（yeo-dong-saeng）妹妹　★1
+- 삼촌（sam-chon）叔叔（父親的兄弟）　★2
+- 이모（i-mo）阿姨（母親的姊妹）　★2
+- 고모（go-mo）姑姑　★3
+- 사촌（sa-chon）堂（表）兄弟姊妹　★2
+- 손자（son-ja）孫子　★2
+- 부부（bu-bu）夫妻　★2
+
+## Places
+
+- 대학교（dae-hak-gyo）大學　★1
+- 우체국（u-che-guk）郵局　★1
+- 경찰서（gyeong-chal-seo）警察局　★2
+- 박물관（bang-mul-gwan）博物館　★2
+- 미술관（mi-sul-gwan）美術館　★2
+- 영화관（yeong-hwa-gwan）電影院　★1
+- 극장（geuk-jang）劇場、電影院　★1
+- 마트（ma-teu）超市　★1
+- 빵집（ppang-jip）麵包店　★1
+- 미용실（mi-yong-sil）美髮店　★2
+- 세탁소（se-tak-so）洗衣店　★2
+- 찜질방（jjim-jil-bang）汗蒸幕　★2
+- 주차장（ju-cha-jang）停車場　★1
+- 아파트（a-pa-teu）公寓大樓　★1
+- 건물（geon-mul）建築物　★1
+- 엘리베이터（el-li-be-i-teo）電梯　★1
+- 계단（gye-dan）樓梯　★1
+- 입구（ip-gu）入口　★1
+- 문（mun）門　★1
+- 창문（chang-mun）窗戶　★1
+- 부엌（bu-eok）廚房　★1
+- 거실（geo-sil）客廳　★1
+- 침실（chim-sil）臥室　★2
+- 위（wi）上面　★1
+- 아래（a-rae）下面　★1
+- 밑（mit）底下　★1
+- 옆（yeop）旁邊　★1
+- 밖（bak）外面　★1
+- 속（sok）裡面　★2
+- 사이（sa-i）之間　★1
+- 건너편（geon-neo-pyeon）對面　★2
+- 근처（geun-cheo）附近　★1
+- 동쪽（dong-jjok）東邊　★1
+- 서쪽（seo-jjok）西邊　★1
+- 남쪽（nam-jjok）南邊　★1
+- 북쪽（buk-jjok）北邊　★1
+- 도시（do-si）城市　★1
+- 시골（si-gol）鄉下　★1
+- 고향（go-hyang）故鄉　★1
+- 동네（dong-ne）社區、街坊　★1
+- 외국（oe-guk）外國　★1
+- 세계（se-gye）世界　★1
+- 중국（jung-guk）中國　★1
+- 일본（il-bon）日本　★1
+- 미국（mi-guk）美國　★1
+- 서울（seo-ul）首爾　★1
+- 부산（bu-san）釜山　★1
+- 제주도（je-ju-do）濟州島　★1
+- 동물원（dong-mu-rwon）動物園　★1
+
+## Transportation
+
+- 지하철역（ji-ha-cheol-lyeok）地鐵站　★1
+- 공항버스（gong-hang-beo-seu）機場巴士　★2
+- 고속버스（go-sok-beo-seu）客運（高速巴士）　★2
+- 터미널（teo-mi-neol）轉運站　★2
+- 오토바이（o-to-ba-i）機車　★2
+- 신호등（sin-ho-deung）紅綠燈　★2
+- 횡단보도（hoeng-dan-bo-do）斑馬線　★2
+- 사거리（sa-geo-ri）十字路口　★2
+- 골목（gol-mok）巷子　★2
+- 도로（do-ro）道路　★2
+- 운전（un-jeon）開車、駕駛　★1
+- 여권（yeo-gwon）護照　★1
+- 비자（bi-ja）簽證　★2
+- 짐（jim）行李　★1
+- 캐리어（kae-ri-eo）行李箱　★3
+- 좌석（jwa-seok）座位　★2
+- 자리（ja-ri）位子　★1
+- 요금（yo-geum）費用　★1
+- 노선（no-seon）路線　★2
+- 호선（ho-seon）（地鐵）號線　★1
+- 도착（do-chak）抵達　★1
+- 출발（chul-bal）出發　★1
+
+## Colors
+
+- 갈색（gal-saek）咖啡色、棕色　★2
+- 보라색（bo-ra-saek）紫色　★2
+- 주황색（ju-hwang-saek）橘色　★2
+- 하늘색（ha-neul-saek）天藍色　★2
+- 색깔（saek-kkal）顏色　★1
+
+## People
+
+- 경찰（gyeong-chal）警察　★1
+- 간호사（gan-ho-sa）護理師　★1
+- 요리사（yo-ri-sa）廚師　★1
+- 가수（ga-su）歌手　★1
+- 배우（bae-u）演員　★1
+- 기자（gi-ja）記者　★2
+- 운전기사（un-jeon-gi-sa）司機　★2
+- 점원（jeo-mwon）店員　★2
+- 직원（ji-gwon）職員、員工　★1
+- 손님（son-nim）客人　★1
+- 대학생（dae-hak-saeng）大學生　★1
+- 고등학생（go-deung-hak-saeng）高中生　★1
+- 외국인（oe-gu-gin）外國人　★1
+- 어른（eo-reun）大人、長輩　★1
+- 아저씨（a-jeo-ssi）大叔　★1
+- 아주머니（a-ju-meo-ni）阿姨、大嬸　★1
+- 아기（a-gi）嬰兒、寶寶　★1
+- 남자 친구（nam-ja chin-gu）男朋友　★1
+- 여자 친구（yeo-ja chin-gu）女朋友　★1
+- 이웃（i-ut）鄰居　★2
+- 선배（seon-bae）前輩、學長姐　★2
+- 후배（hu-bae）後輩、學弟妹　★2
+- 동료（dong-nyo）同事　★2
+- 교수（gyo-su）教授　★2
+- 군인（gu-nin）軍人　★2
+- 변호사（byeon-ho-sa）律師　★2
+- 주인（ju-in）主人、老闆　★1
+
+## Body
+
+- 목（mok）脖子；喉嚨　★1
+- 어깨（eo-kkae）肩膀　★2
+- 다리（da-ri）腿；橋　★1
+- 무릎（mu-reup）膝蓋　★2
+- 손가락（son-ga-rak）手指　★1
+- 허리（heo-ri）腰　★1
+- 등（deung）背　★2
+- 가슴（ga-seum）胸　★2
+- 혀（hyeo）舌頭　★2
+- 입술（ip-sul）嘴唇　★2
+- 머리카락（meo-ri-ka-rak）頭髮　★2
+- 피부（pi-bu）皮膚　★2
+- 키（ki）身高　★1
+- 마음（ma-eum）心、心情　★1
+- 감기（gam-gi）感冒　★1
+- 약（yak）藥　★1
+- 기침（gi-chim）咳嗽　★2
+- 두통（du-tong）頭痛　★2
+- 건강（geon-gang）健康（名詞）　★1
+- 땀（ttam）汗　★2
+- 눈물（nun-mul）眼淚　★2
+- 잠（jam）睡眠　★1
+- 상처（sang-cheo）傷口　★2
+- 손톱（son-top）指甲　★2
+
+## Nature
+
+- 달（dal）月亮；月份　★1
+- 해（hae）太陽；年　★1
+- 별（byeol）星星　★1
+- 구름（gu-reum）雲　★1
+- 강（gang）江、河　★1
+- 나무（na-mu）樹　★1
+- 풀（pul）草　★2
+- 돌（dol）石頭　★2
+- 땅（ttang）土地、地面　★2
+- 섬（seom）島　★1
+- 호수（ho-su）湖　★2
+- 숲（sup）森林　★2
+- 공기（gong-gi）空氣　★1
+- 기온（gi-on）氣溫　★2
+- 온도（on-do）溫度　★2
+- 장마（jang-ma）梅雨季　★2
+- 태풍（tae-pung）颱風　★2
+- 계절（gye-jeol）季節　★1
+- 단풍（dan-pung）楓葉、紅葉　★2
+- 벚꽃（beot-kkot）櫻花　★1
+- 불（bul）火；燈　★1
+- 자연（ja-yeon）自然　★2
+- 경치（gyeong-chi）景色　★1
+- 해변（hae-byeon）海邊　★2
+
+## Things
+
+- 바지（ba-ji）褲子　★1
+- 치마（chi-ma）裙子　★1
+- 셔츠（syeo-cheu）襯衫　★1
+- 티셔츠（ti-syeo-cheu）T恤　★1
+- 코트（ko-teu）大衣　★1
+- 모자（mo-ja）帽子　★1
+- 안경（an-gyeong）眼鏡　★1
+- 양말（yang-mal）襪子　★1
+- 운동화（un-dong-hwa）運動鞋　★1
+- 지갑（ji-gap）錢包　★1
+- 침대（chim-dae）床　★1
+- 의자（ui-ja）椅子　★1
+- 책상（chaek-sang）書桌　★1
+- 냉장고（naeng-jang-go）冰箱　★1
+- 텔레비전（tel-le-bi-jeon）電視　★1
+- 에어컨（e-eo-keon）冷氣　★1
+- 세탁기（se-tak-gi）洗衣機　★2
+- 열쇠（yeol-soe）鑰匙　★1
+- 수건（su-geon）毛巾　★1
+- 비누（bi-nu）肥皂　★1
+- 휴지（hyu-ji）衛生紙　★1
+- 쓰레기（sseu-re-gi）垃圾　★1
+- 거울（geo-ul）鏡子　★1
+- 칫솔（chit-sol）牙刷　★2
+- 공책（gong-chaek）筆記本　★1
+- 연필（yeon-pil）鉛筆　★1
+- 볼펜（bol-pen）原子筆　★1
+- 종이（jong-i）紙　★1
+- 사전（sa-jeon）字典　★1
+- 숙제（suk-je）作業　★1
+- 시험（si-heom）考試　★1
+- 수업（su-eop）課　★1
+- 단어（da-neo）單字　★1
+- 글（geul）文章、字　★1
+- 편지（pyeon-ji）信　★1
+- 전화（jeon-hwa）電話　★1
+- 전화번호（jeon-hwa-beon-ho）電話號碼　★1
+- 인터넷（in-teo-net）網路　★1
+- 이메일（i-me-il）電子郵件　★1
+- 문자（mun-ja）簡訊；文字　★1
+- 충전기（chung-jeon-gi）充電器　★2
+- 카메라（ka-me-ra）相機　★1
+- 카드（ka-deu）卡、信用卡　★1
+- 현금（hyeon-geum）現金　★1
+- 영수증（yeong-su-jeung）收據　★1
+- 가격（ga-gyeok）價格　★1
+- 값（gap）價錢　★1
+- 봉투（bong-tu）袋子；信封　★1
+- 사이즈（sa-i-jeu）尺寸　★1
+- 할인（ha-rin）折扣　★1
+- 그림（geu-rim）畫　★1
+- 신문（sin-mun）報紙　★1
+- 잡지（jap-ji）雜誌　★2
+- 드라마（deu-ra-ma）電視劇　★1
+- 노래（no-rae）歌　★1
+- 게임（ge-im）遊戲　★1
+- 공（gong）球　★1
+
+## Adverbs
+
+- 제일（je-il）最　★1
+- 가장（ga-jang）最　★1
+- 더（deo）更、再　★1
+- 덜（deol）少一點、較不　★2
+- 꼭（kkok）一定　★1
+- 항상（hang-sang）總是　★1
+- 자주（ja-ju）常常　★1
+- 가끔（ga-kkeum）偶爾　★1
+- 보통（bo-tong）通常；普通　★1
+- 벌써（beol-sseo）已經（比預期早）　★1
+- 이미（i-mi）已經　★1
+- 아직（a-jik）還、尚未　★1
+- 곧（got）馬上、即將　★1
+- 금방（geum-bang）馬上；剛剛　★1
+- 이따가（i-tta-ga）待會　★1
+- 오래（o-rae）久　★1
+- 계속（gye-sok）一直、繼續　★1
+- 갑자기（gap-ja-gi）突然　★1
+- 혼자（hon-ja）獨自　★1
+- 함께（ham-kke）一起　★1
+- 모두（mo-du）全部、大家　★1
+- 전부（jeon-bu）全部　★1
+- 특히（teu-ki）尤其　★1
+- 아마（a-ma）大概　★1
+- 혹시（hok-si）或許；請問是否　★1
+- 물론（mul-lon）當然　★1
+- 그냥（geu-nyang）就那樣、只是　★1
+- 별로（byeol-lo）不怎麼（接否定）　★1
+- 전혀（jeon-hyeo）完全（不）　★1
+- 거의（geo-ui）幾乎　★1
+- 좀（jom）一點；（緩和語氣）　★1
+- 잠깐（jam-kkan）一下子　★1
+- 열심히（yeol-sim-hi）努力地　★1
+- 일찍（il-jjik）早　★1
+- 늦게（neut-ge）晚　★1
+- 처음（cheo-eum）第一次、起初　★1
+- 마지막（ma-ji-mak）最後　★1
+- 다음（da-eum）下一個、下次　★1
+- 꽤（kkwae）相當　★2
+- 훨씬（hwol-ssin）…得多　★2
+- 점점（jeom-jeom）漸漸　★2
+- 똑바로（ttok-ba-ro）直直地　★2
+- 쭉（jjuk）一直（往前）　★2
+
+## Animals
+
+- 동물（dong-mul）動物　★1
+- 개（gae）狗；個（量詞）　★1
+- 강아지（gang-a-ji）小狗　★1
+- 고양이（go-yang-i）貓　★1
+- 새（sae）鳥；新的　★1
+- 소（so）牛　★1
+- 말（mal）馬；話　★1
+- 돼지（dwae-ji）豬　★1
+- 닭（dak）雞　★1
+- 물고기（mul-go-gi）魚　★1
+- 토끼（to-kki）兔子　★1
+- 호랑이（ho-rang-i）老虎　★2
+- 곰（gom）熊　★2
+- 원숭이（won-sung-i）猴子　★2
+- 뱀（baem）蛇　★2
+- 쥐（jwi）老鼠　★2
+- 양（yang）羊　★2
+- 오리（o-ri）鴨子　★2
+- 나비（na-bi）蝴蝶　★2
+- 벌（beol）蜜蜂；懲罰　★2
+- 모기（mo-gi）蚊子　★2
+
+## Life
+
+- 직업（ji-geop）職業　★1
+- 회의（hoe-ui）會議　★1
+- 아르바이트（a-reu-ba-i-teu）打工　★1
+- 월급（wol-geup）月薪　★2
+- 취미（chwi-mi）興趣　★1
+- 운동（un-dong）運動　★1
+- 축구（chuk-gu）足球　★1
+- 야구（ya-gu）棒球　★1
+- 수영（su-yeong）游泳　★1
+- 등산（deung-san）登山　★1
+- 여행（yeo-haeng）旅行　★1
+- 경기（gyeong-gi）比賽　★1
+- 공연（gong-yeon）表演、演出　★1
+- 문화（mun-hwa）文化　★1
+- 관심（gwan-sim）興趣、關心　★1
+- 역사（yeok-sa）歷史　★1
+- 경제（gyeong-je）經濟　★2
+- 사회（sa-hoe）社會　★2
+- 문제（mun-je）問題　★1
+- 질문（jil-mun）提問、問題　★1
+- 대답（dae-dap）回答　★1
+- 이야기（i-ya-gi）故事、話　★1
+- 생각（saeng-gak）想法　★1
+- 기분（gi-bun）心情　★1
+- 사랑（sa-rang）愛　★1
+- 꿈（kkum）夢；夢想　★1
+- 계획（gye-hoek）計畫　★1
+- 약속（yak-sok）約定、約會　★1
+- 연락（yeol-lak）聯絡　★1
+- 소식（so-sik）消息　★2
+- 정보（jeong-bo）資訊　★2
+- 방법（bang-beop）方法　★1
+- 이유（i-yu）理由、原因　★1
+- 도움（do-um）幫助　★1
+- 경험（gyeong-heom）經驗　★2
+- 실수（sil-su）失誤　★2
+- 뉴스（nyu-seu）新聞　★1
+- 주소（ju-so）地址　★1
+- 나이（na-i）年齡　★1
+- 성격（seong-gyeok）個性　★2
+- 모양（mo-yang）樣子、形狀　★2
+- 소리（so-ri）聲音　★1
+- 냄새（naem-sae）氣味　★1
+- 결혼（gyeol-hon）結婚（名詞）　★1
+- 파티（pa-ti）派對　★1
