@@ -23,3 +23,8 @@
 - ffmpeg 量音量：38 個極短詞（多為單音節，如 아 어 이 국 그，還有 빨리）Chirp3-HD 產生的是幾乎無聲的檔（-37 dB 以下），其餘都在 -15 dB 以上。這 38 個先不放進 manifest，app 會改用裝置語音。
 - 待辦：使用者跑 fix_silent.py（每詞 4 種候選：加句點、刪節號、驚嘆號、Neural2），我量完挑有聲音的放回。
 - perf：音檔總量約 14.5 MB（兩套）。
+
+## 2026-12-01 — 清單加入中級、進階 10 篇短文（commit 3e12607）
+- 用 main＋agent/content/readings 的資料產生：1526 句（新增 432 句、2820 字，沒有刪除）。已放進使用者電腦 audio_agent/。
+- 待辦：使用者跑 gen（只補缺的）＋ fix_silent.py → 我收回、量音量、補修。
+- 未納入：探索區（explore.js）的站名、景點也會呼叫 speak()，但資料在 feature 的程式檔裡，collector 目前只讀 src/js/data。⚠ 待決定要不要做音檔。
