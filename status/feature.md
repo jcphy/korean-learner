@@ -36,3 +36,5 @@
 - ⚠ 給內容：邊界資料顯示 2026-07-01 光州＋全羅南道合併為 전남광주통합특별시，provinces 清單要不要改待使用者決定。
 
 - 2026-12-01：車站座標已換成首爾市開放資料（89/89 站），同一分支 agent/feature/real-map。
+
+- 2026-12-01：使用者決定照最新行政區（16 個）。explore.js 起步資料已把 광주광역시、전라남도 換成 전남광주통합특별시（ro jeon-nam-gwang-ju-tong-hap-teuk-byeol-si、zh 全南光州統合特別市、type 統合特別市）。⚠ 給內容：data/seoul.js 出 provinces 時請照這份；拼音、中文譯名請校對。
