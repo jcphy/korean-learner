@@ -43,3 +43,4 @@
 - 新增 645 個：動詞 120、形容詞 62、副詞 43、連接詞與代名詞 22、問候 13、食物 45、飲料 8、時間 30、數字與量詞 18、顏色 5、人物 27、家人 10、身體 24、自然 24、動物 21（新分類 Animals）、地點 49、交通 22、物品 57、生活 45（新分類 Life）。
 - 檢查：無重複、FREQ 1000 筆對應、單字與例句拼音詞數一致；build 後 Playwright 開單字、測驗、收藏頁無錯誤。
 - 清單：status/content-vocab-batch3-645.md。寄信給 review、audio、feature、design、perf。
+- 2026-12-08 phrase-particles：喜歡句型助詞套好，PR #1；通知 audio（12 句重錄）、review。
