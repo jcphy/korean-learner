@@ -12,17 +12,31 @@ const PHRASES = [
    {th:"{X} 빼 주세요.", ro:"{X} ppae ju-se-yo.", zh:"請不要加{X}。", hap:{th:"{X} 빼 주십시오.", ro:"{X} ppae ju-sip-si-o."}, ban:{th:"{X} 빼 줘.", ro:"{X} ppae jwo."},
     s:[["고수","go-su","香菜"],["얼음","eo-reum","冰塊"],["파","pa","蔥"],["오이","o-i","小黃瓜"]]},
    {th:"{X} 있어요?", ro:"{X} i-sseo-yo?", zh:"有{X}嗎？", hap:{th:"{X} 있습니까?", ro:"{X} it-seum-ni-kka?"}, ban:{th:"{X} 있어?", ro:"{X} i-sseo?"},
-    s:[["영어 메뉴","yeong-eo me-nyu","英文菜單"],["자리","ja-ri","位子"],["와이파이","wa-i-pa-i","Wi-Fi"],["물티슈","mul-ti-syu","濕紙巾"]]}
+    s:[["영어 메뉴","yeong-eo me-nyu","英文菜單"],["자리","ja-ri","位子"],["와이파이","wa-i-pa-i","Wi-Fi"],["물티슈","mul-ti-syu","濕紙巾"]]},
+   {th:"{X} 더 주세요.", ro:"{X} deo ju-se-yo.", zh:"請再給我一些{X}。", hap:{th:"{X} 더 주십시오.", ro:"{X} deo ju-sip-si-o."}, ban:{th:"{X} 더 줘.", ro:"{X} deo jwo."}, note:"韓國餐廳的小菜通常可以免費續加，也可以自己去自助區拿（셀프）。",
+    s:[["반찬","ban-chan","小菜"],["김치","gim-chi","泡菜"],["밥","bap","白飯"],["상추","sang-chu","生菜"]]},
+   {th:"{X} 할게요.", ro:"{X} hal-ge-yo.", zh:"我要{X}。", hap:{th:"{X} 하겠습니다.", ro:"{X} ha-get-seum-ni-da."}, ban:{th:"{X} 할게.", ro:"{X} hal-ge."}, note:"N(으)로 하다＝決定要…。助詞已放進空格：有收尾音用 으로（2인분으로），沒有收尾音或 ㄹ 結尾用 로（세트로、걸로）。",
+    s:[["불고기 2인분으로","bul-go-gi i-in-bu-neu-ro","兩人份烤肉"],["이 세트로","i se-teu-ro","這個套餐"],["같은 걸로","ga-teun geol-lo","一樣的"],["따뜻한 걸로","tta-tteu-tan geol-lo","熱的"]]},
+   {th:"{X} 들어가요?", ro:"{X} deu-reo-ga-yo?", zh:"裡面有{X}嗎？", hap:{th:"{X} 들어갑니까?", ro:"{X} deu-reo-gam-ni-kka?"}, ban:{th:"{X} 들어가?", ro:"{X} deu-reo-ga?"}, note:"過敏或不吃某些東西時用。助詞已放進空格：有收尾音用 이（땅콩이），沒有用 가（돼지고기가）。",
+    s:[["돼지고기가","dwae-ji-go-gi-ga","豬肉"],["땅콩이","ttang-kong-i","花生"],["해산물이","hae-san-mu-ri","海鮮"],["우유가","u-yu-ga","牛奶"]]}
   ],
   lines:[
    {who:"them", th:"몇 분이세요?", ro:"myeot bu-ni-se-yo?", zh:"請問幾位？", hap:{th:"몇 분이십니까?", ro:"myeot bu-ni-sim-ni-kka?"}, ban:null},
    {th:"두 명이에요.", ro:"du myeong-i-e-yo.", zh:"兩位。", hap:{th:"두 명입니다.", ro:"du myeong-im-ni-da."}, ban:{th:"두 명이야.", ro:"du myeong-i-ya."}},
    {th:"뭐가 맛있어요?", ro:"mwo-ga ma-si-sseo-yo?", zh:"什麼好吃？", hap:{th:"무엇이 맛있습니까?", ro:"mu-eo-si ma-sit-seum-ni-kka?"}, ban:{th:"뭐가 맛있어?", ro:"mwo-ga ma-si-sseo?"}},
+   {who:"them", th:"주문하시겠어요?", ro:"ju-mun-ha-si-ge-sseo-yo?", zh:"要點餐了嗎？", hap:{th:"주문하시겠습니까?", ro:"ju-mun-ha-si-get-seum-ni-kka?"}, ban:null},
+   {th:"아직 못 정했어요.", ro:"a-jik mot jeong-hae-sseo-yo.", zh:"還沒決定好。", hap:{th:"아직 못 정했습니다.", ro:"a-jik mot jeong-haet-seum-ni-da."}, ban:{th:"아직 못 정했어.", ro:"a-jik mot jeong-hae-sseo."}},
+   {th:"저기요!", ro:"jeo-gi-yo!", zh:"不好意思！（叫店員）", hap:{th:"저기요!", ro:"jeo-gi-yo!"}, ban:null, note:"叫店員過來時說，也可以說 여기요。"},
+   {th:"추천해 주세요.", ro:"chu-cheon-hae ju-se-yo.", zh:"請推薦一下。", hap:{th:"추천해 주십시오.", ro:"chu-cheon-hae ju-sip-si-o."}, ban:{th:"추천해 줘.", ro:"chu-cheon-hae jwo."}},
+   {th:"이거 얼마나 매워요?", ro:"i-geo eol-ma-na mae-wo-yo?", zh:"這個有多辣？", hap:{th:"이것은 얼마나 맵습니까?", ro:"i-geo-seun eol-ma-na maep-seum-ni-kka?"}, ban:{th:"이거 얼마나 매워?", ro:"i-geo eol-ma-na mae-wo?"}},
+   {th:"1인분도 돼요?", ro:"i-rin-bun-do dwae-yo?", zh:"一人份也可以點嗎？", hap:{th:"1인분도 됩니까?", ro:"i-rin-bun-do doem-ni-kka?"}, ban:{th:"1인분도 돼?", ro:"i-rin-bun-do dwae?"}, note:"烤肉、火鍋店常常要點兩人份以上。1인분 唸 [이린분]。"},
    {th:"덜 맵게 해 주세요.", ro:"deol maep-ge hae ju-se-yo.", zh:"請做不那麼辣。", hap:{th:"덜 맵게 해 주십시오.", ro:"deol maep-ge hae ju-sip-si-o."}, ban:{th:"덜 맵게 해 줘.", ro:"deol maep-ge hae jwo."}},
    {who:"them", th:"드시고 가세요?", ro:"deu-si-go ga-se-yo?", zh:"內用嗎？", hap:{th:"드시고 가십니까?", ro:"deu-si-go ga-sim-ni-kka?"}, ban:null, note:"外帶說 포장（包裝）或 테이크아웃。"},
    {th:"포장해 주세요.", ro:"po-jang-hae ju-se-yo.", zh:"請幫我外帶。", hap:{th:"포장해 주십시오.", ro:"po-jang-hae ju-sip-si-o."}, ban:{th:"포장해 줘.", ro:"po-jang-hae jwo."}},
    {th:"계산해 주세요.", ro:"gye-san-hae ju-se-yo.", zh:"請結帳。", hap:{th:"계산해 주십시오.", ro:"gye-san-hae ju-sip-si-o."}, ban:{th:"계산해 줘.", ro:"gye-san-hae jwo."}, note:"韓國很多餐廳是吃完到櫃台結帳。"},
-   {th:"카드 돼요?", ro:"ka-deu dwae-yo?", zh:"可以刷卡嗎？", hap:{th:"카드 됩니까?", ro:"ka-deu doem-ni-kka?"}, ban:{th:"카드 돼?", ro:"ka-deu dwae?"}}
+   {th:"따로 계산해 주세요.", ro:"tta-ro gye-san-hae ju-se-yo.", zh:"請分開結帳。", hap:{th:"따로 계산해 주십시오.", ro:"tta-ro gye-san-hae ju-sip-si-o."}, ban:{th:"따로 계산해 줘.", ro:"tta-ro gye-san-hae jwo."}},
+   {th:"카드 돼요?", ro:"ka-deu dwae-yo?", zh:"可以刷卡嗎？", hap:{th:"카드 됩니까?", ro:"ka-deu doem-ni-kka?"}, ban:{th:"카드 돼?", ro:"ka-deu dwae?"}},
+   {th:"잘 먹었어요.", ro:"jal meo-geo-sseo-yo.", zh:"吃飽了，謝謝招待。", hap:{th:"잘 먹었습니다.", ro:"jal meo-geot-seum-ni-da."}, ban:{th:"잘 먹었어.", ro:"jal meo-geo-sseo."}, note:"離開餐廳時對老闆說，最常聽到的是 합니다體的 잘 먹었습니다。"}
   ]},
  {id:"shop", t:"購物", d:"問價錢、殺價、試穿、付款",
   pats:[
@@ -44,14 +58,46 @@ const PHRASES = [
    {th:"{X} 어디예요?", ro:"{X} eo-di-ye-yo?", zh:"{X}在哪裡？", hap:{th:"{X} 어디입니까?", ro:"{X} eo-di-im-ni-kka?"}, ban:{th:"{X} 어디야?", ro:"{X} eo-di-ya?"},
     s:[["화장실이","hwa-jang-si-ri","洗手間"],["지하철역이","ji-ha-cheol-lyeo-gi","地鐵站"],["출구가","chul-gu-ga","出口"],["편의점이","pyeo-nui-jeo-mi","便利商店"]]},
    {th:"{X}까지 가 주세요.", ro:"{X}-kka-ji ga ju-se-yo.", zh:"請載我到{X}。", hap:{th:"{X}까지 가 주십시오.", ro:"{X}-kka-ji ga ju-sip-si-o."}, ban:{th:"{X}까지 가 줘.", ro:"{X}-kka-ji ga jwo."}, note:"跟計程車司機說目的地。",
-    s:[["명동","myeong-dong","明洞"],["서울역","seo-ul-lyeok","首爾站"],["인천공항","in-cheon-gong-hang","仁川機場"],["이 주소","i ju-so","這個地址"]]}
+    s:[["명동","myeong-dong","明洞"],["서울역","seo-ul-lyeok","首爾站"],["인천공항","in-cheon-gong-hang","仁川機場"],["이 주소","i ju-so","這個地址"]]},
+   {th:"{X} 가려면 어떻게 가야 돼요?", ro:"{X} ga-ryeo-myeon eo-tteo-ke ga-ya dwae-yo?", zh:"要去{X}該怎麼走？", hap:{th:"{X} 가려면 어떻게 가야 됩니까?", ro:"{X} ga-ryeo-myeon eo-tteo-ke ga-ya doem-ni-kka?"}, ban:{th:"{X} 가려면 어떻게 가야 돼?", ro:"{X} ga-ryeo-myeon eo-tteo-ke ga-ya dwae?"}, note:"地點後面要加 에（去…）。-(으)려면＝如果要…的話。",
+    s:[["경복궁에","gyeong-bok-gung-e","景福宮"],["홍대에","hong-dae-e","弘大"],["남산타워에","nam-san-ta-wo-e","南山塔"],["공항에","gong-hang-e","機場"]]},
+   {th:"{X} 타는 곳이 어디예요?", ro:"{X} ta-neun go-si eo-di-ye-yo?", zh:"{X}要在哪裡搭？", hap:{th:"{X} 타는 곳이 어디입니까?", ro:"{X} ta-neun go-si eo-di-im-ni-kka?"}, ban:{th:"{X} 타는 곳이 어디야?", ro:"{X} ta-neun go-si eo-di-ya?"},
+    s:[["버스","beo-seu","公車"],["택시","taek-si","計程車"],["공항철도","gong-hang-cheol-do","機場快線"],["2호선","i-ho-seon","2號線"]]},
+   {th:"이 버스 {X} 가요?", ro:"i beo-seu {X} ga-yo?", zh:"這班公車有到{X}嗎？", hap:{th:"이 버스 {X} 갑니까?", ro:"i beo-seu {X} gam-ni-kka?"}, ban:{th:"이 버스 {X} 가?", ro:"i beo-seu {X} ga?"}, note:"上車前問司機最保險。地點後面的 에 已放進空格。",
+    s:[["명동에","myeong-dong-e","明洞"],["시청에","si-cheong-e","市政府"],["동대문에","dong-dae-mu-ne","東大門"]]}
   ],
   lines:[
+   {th:"길을 잃어버렸어요.", ro:"gi-reul i-reo-beo-ryeo-sseo-yo.", zh:"我迷路了。", hap:{th:"길을 잃어버렸습니다.", ro:"gi-reul i-reo-beo-ryeot-seum-ni-da."}, ban:{th:"길을 잃어버렸어.", ro:"gi-reul i-reo-beo-ryeo-sseo."}},
+   {th:"지도에서 좀 보여 주세요.", ro:"ji-do-e-seo jom bo-yeo ju-se-yo.", zh:"請在地圖上指給我看。", hap:{th:"지도에서 좀 보여 주십시오.", ro:"ji-do-e-seo jom bo-yeo ju-sip-si-o."}, ban:{th:"지도에서 좀 보여 줘.", ro:"ji-do-e-seo jom bo-yeo jwo."}},
    {th:"여기서 멀어요?", ro:"yeo-gi-seo meo-reo-yo?", zh:"離這裡遠嗎？", hap:{th:"여기서 멉니까?", ro:"yeo-gi-seo meom-ni-kka?"}, ban:{th:"여기서 멀어?", ro:"yeo-gi-seo meo-reo?"}},
    {th:"걸어서 갈 수 있어요?", ro:"geo-reo-seo gal su i-sseo-yo?", zh:"走得到嗎？", hap:{th:"걸어서 갈 수 있습니까?", ro:"geo-reo-seo gal su it-seum-ni-kka?"}, ban:{th:"걸어서 갈 수 있어?", ro:"geo-reo-seo gal su i-sseo?"}},
+   {who:"them", th:"쭉 가다가 오른쪽으로 도세요.", ro:"jjuk ga-da-ga o-reun-jjo-geu-ro do-se-yo.", zh:"直走，然後右轉。", hap:{th:"쭉 가시다가 오른쪽으로 도십시오.", ro:"jjuk ga-si-da-ga o-reun-jjo-geu-ro do-sip-si-o."}, ban:null, note:"쭉＝一直、왼쪽＝左邊、오른쪽＝右邊、돌다＝轉彎。"},
+   {who:"them", th:"걸어서 십 분쯤 걸려요.", ro:"geo-reo-seo sip bun-jjeum geol-lyeo-yo.", zh:"走路大約十分鐘。", hap:{th:"걸어서 십 분쯤 걸립니다.", ro:"geo-reo-seo sip bun-jjeum geol-lim-ni-da."}, ban:null},
+   {th:"교통카드 어디서 충전해요?", ro:"gyo-tong-ka-deu eo-di-seo chung-jeon-hae-yo?", zh:"交通卡在哪裡儲值？", hap:{th:"교통카드는 어디서 충전합니까?", ro:"gyo-tong-ka-deu-neun eo-di-seo chung-jeon-ham-ni-kka?"}, ban:{th:"교통카드 어디서 충전해?", ro:"gyo-tong-ka-deu eo-di-seo chung-jeon-hae?"}, note:"T-money 卡可以在便利商店或地鐵站的機器儲值。"},
+   {th:"이번 역이 어디예요?", ro:"i-beon yeo-gi eo-di-ye-yo?", zh:"這一站是哪裡？", hap:{th:"이번 역이 어디입니까?", ro:"i-beon yeo-gi eo-di-im-ni-kka?"}, ban:{th:"이번 역이 어디야?", ro:"i-beon yeo-gi eo-di-ya?"}},
    {th:"몇 호선 타야 돼요?", ro:"myeot ho-seon ta-ya dwae-yo?", zh:"要搭幾號線？", hap:{th:"몇 호선을 타야 됩니까?", ro:"myeot ho-seo-neul ta-ya doem-ni-kka?"}, ban:{th:"몇 호선 타야 돼?", ro:"myeot ho-seon ta-ya dwae?"}},
    {who:"them", th:"다음 역에서 갈아타세요.", ro:"da-eum yeo-ge-seo ga-ra-ta-se-yo.", zh:"請在下一站轉車。", hap:{th:"다음 역에서 갈아타십시오.", ro:"da-eum yeo-ge-seo ga-ra-ta-sip-si-o."}, ban:null},
    {th:"여기서 내려 주세요.", ro:"yeo-gi-seo nae-ryeo ju-se-yo.", zh:"請在這裡讓我下車。", hap:{th:"여기서 내려 주십시오.", ro:"yeo-gi-seo nae-ryeo ju-sip-si-o."}, ban:{th:"여기서 내려 줘.", ro:"yeo-gi-seo nae-ryeo jwo."}}
+  ]},
+ {id:"hotel", t:"住宿・Check-in", d:"入住、寄放行李、跟櫃台要東西、退房",
+  pats:[
+   {th:"{X} 몇 시예요?", ro:"{X} myeot si-ye-yo?", zh:"{X}是幾點？", hap:{th:"{X} 몇 시입니까?", ro:"{X} myeot si-im-ni-kka?"}, ban:{th:"{X} 몇 시야?", ro:"{X} myeot si-ya?"}, note:"助詞已放進空格：有收尾音用 은（체크인은），沒有用 는。조식＝飯店早餐。",
+    s:[["체크인은","che-keu-i-neun","入住"],["체크아웃은","che-keu-a-u-seun","退房"],["조식은","jo-si-geun","早餐"]]},
+   {th:"{X} 좀 갖다주세요.", ro:"{X} jom gat-da-ju-se-yo.", zh:"可以幫我拿{X}來嗎？", hap:{th:"{X} 좀 갖다주십시오.", ro:"{X} jom gat-da-ju-sip-si-o."}, ban:null, note:"打電話到櫃台要東西時用。",
+    s:[["수건","su-geon","毛巾"],["생수","saeng-su","礦泉水"],["칫솔","chit-sol","牙刷"],["베개 하나","be-gae ha-na","一個枕頭"]]},
+   {th:"{X} 안 돼요.", ro:"{X} an dwae-yo.", zh:"{X}不能用。", hap:{th:"{X} 안 됩니다.", ro:"{X} an doem-ni-da."}, ban:{th:"{X} 안 돼.", ro:"{X} an dwae."}, note:"東西壞了、不能用時說。助詞已放進空格：有收尾音用 이（에어컨이），沒有用 가（와이파이가）。",
+    s:[["에어컨이","e-eo-ko-ni","冷氣"],["와이파이가","wa-i-pa-i-ga","Wi-Fi"],["카드 키가","ka-deu ki-ga","房卡"],["샤워기가","sya-wo-gi-ga","蓮蓬頭"]]}
+  ],
+  lines:[
+   {who:"them", th:"어서 오세요. 체크인하시겠어요?", ro:"eo-seo o-se-yo. che-keu-in-ha-si-ge-sseo-yo?", zh:"歡迎光臨，要辦入住嗎？", hap:{th:"어서 오십시오. 체크인하시겠습니까?", ro:"eo-seo o-sip-si-o. che-keu-in-ha-si-get-seum-ni-kka?"}, ban:null},
+   {th:"예약했어요.", ro:"ye-ya-kae-sseo-yo.", zh:"我有預約。", hap:{th:"예약했습니다.", ro:"ye-ya-kaet-seum-ni-da."}, ban:{th:"예약했어.", ro:"ye-ya-kae-sseo."}},
+   {who:"them", th:"여권 보여 주시겠어요?", ro:"yeo-gwon bo-yeo ju-si-ge-sseo-yo?", zh:"可以看一下您的護照嗎？", hap:{th:"여권을 보여 주시겠습니까?", ro:"yeo-gwo-neul bo-yeo ju-si-get-seum-ni-kka?"}, ban:null},
+   {th:"짐 좀 맡겨도 돼요?", ro:"jim jom mat-gyeo-do dwae-yo?", zh:"可以寄放行李嗎？", hap:{th:"짐 좀 맡겨도 됩니까?", ro:"jim jom mat-gyeo-do doem-ni-kka?"}, ban:null, note:"還不能入住，或退房後還想去逛，都可以請櫃台寄放行李。"},
+   {th:"와이파이 비밀번호가 뭐예요?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mwo-ye-yo?", zh:"Wi-Fi 密碼是什麼？", hap:{th:"와이파이 비밀번호가 무엇입니까?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mu-eo-sim-ni-kka?"}, ban:{th:"와이파이 비밀번호가 뭐야?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mwo-ya?"}},
+   {who:"them", th:"조식은 일 층 식당에서 드세요.", ro:"jo-si-geun il cheung sik-dang-e-seo deu-se-yo.", zh:"早餐請在一樓餐廳用。", hap:{th:"조식은 일 층 식당에서 드시면 됩니다.", ro:"jo-si-geun il cheung sik-dang-e-seo deu-si-myeon doem-ni-da."}, ban:null},
+   {th:"방을 바꿀 수 있어요?", ro:"bang-eul ba-kkul su i-sseo-yo?", zh:"可以換房間嗎？", hap:{th:"방을 바꿀 수 있습니까?", ro:"bang-eul ba-kkul su it-seum-ni-kka?"}, ban:null},
+   {th:"택시 좀 불러 주세요.", ro:"taek-si jom bul-leo ju-se-yo.", zh:"請幫我叫計程車。", hap:{th:"택시 좀 불러 주십시오.", ro:"taek-si jom bul-leo ju-sip-si-o."}, ban:null},
+   {th:"체크아웃할게요.", ro:"che-keu-a-u-tal-ge-yo.", zh:"我要退房。", hap:{th:"체크아웃하겠습니다.", ro:"che-keu-a-u-ta-get-seum-ni-da."}, ban:null}
   ]},
  {id:"intro", t:"自我介紹", d:"名字、國籍、興趣",
   pats:[
