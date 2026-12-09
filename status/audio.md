@@ -44,3 +44,7 @@
 - 清單依 main＋agent/content/phrase-particles 產生：新增 12 句（檔名與 content 的表相同）＋ 전남광주통합특별시；移除 12 個含「을/를」的舊檔。광주광역시、전라남도 照 content 的信保留。
 - 待使用者在 audio_agent 跑 gen（13 句 × 2），我收回、量音量。
 - 未做：vocab-1000（645 字）還沒合併，review 要求先改 5 句例句，content 改完後再排。
+
+## 2026-12-09 14:00 — 喜歡句型音檔完成
+- 收回 13 句 × 2，量音量全部正常；索引 1821 句。已寄 main 合併（要和 content/phrase-particles 一起）。
+- 內容的 provinces-16 信（전남광주통합특별시）一併處理。vocab-1000 等 content 修完 review 的 5 句再排。
