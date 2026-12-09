@@ -57,8 +57,8 @@ const PHRASES = [
   pats:[
    {th:"저는 {X}이에요.", ro:"jeo-neun {X}-i-e-yo.", zh:"我是{X}。", hap:{th:"저는 {X}입니다.", ro:"jeo-neun {X}-im-ni-da."}, ban:{th:"나는 {X}이야.", ro:"na-neun {X}-i-ya."}, note:"前面的字有收尾音用 이에요，沒有收尾音用 예요（例：저는 민수예요）。",
     s:[["대만 사람","dae-man sa-ram","台灣人"],["학생","hak-saeng","學生"],["회사원","hoe-sa-won","上班族"]]},
-   {th:"저는 {X}을/를 좋아해요.", ro:"jeo-neun {X}-eul/reul jo-a-hae-yo.", zh:"我喜歡{X}。", hap:{th:"저는 {X}을/를 좋아합니다.", ro:"jeo-neun {X}-eul/reul jo-a-ham-ni-da."}, ban:{th:"나는 {X}을/를 좋아해.", ro:"na-neun {X}-eul/reul jo-a-hae."}, note:"有收尾音用 을，沒有用 를。",
-    s:[["한국 음식","han-guk eum-sik","韓國菜"],["케이팝","ke-i-pap","K-pop"],["여행","yeo-haeng","旅行"],["드라마","deu-ra-ma","韓劇"]]}
+   {th:"저는 {X} 좋아해요.", ro:"jeo-neun {X} jo-a-hae-yo.", zh:"我喜歡{X}。", hap:{th:"저는 {X} 좋아합니다.", ro:"jeo-neun {X} jo-a-ham-ni-da."}, ban:{th:"나는 {X} 좋아해.", ro:"na-neun {X} jo-a-hae."}, note:"空格裡要帶受詞助詞 을/를：有收尾音用 을（음식을、여행을、케이팝을），沒有用 를（드라마를）。",
+    s:[["한국 음식을","han-guk eum-si-geul","韓國菜"],["케이팝을","ke-i-pa-beul","K-pop"],["여행을","yeo-haeng-eul","旅行"],["드라마를","deu-ra-ma-reul","韓劇"]]}
   ],
   lines:[
    {th:"만나서 반가워요.", ro:"man-na-seo ban-ga-wo-yo.", zh:"很高興認識你。", hap:{th:"만나서 반갑습니다.", ro:"man-na-seo ban-gap-seum-ni-da."}, ban:{th:"만나서 반가워.", ro:"man-na-seo ban-ga-wo."}},
