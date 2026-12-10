@@ -38,3 +38,7 @@
 - 2026-12-01：車站座標已換成首爾市開放資料（89/89 站），同一分支 agent/feature/real-map。
 
 - 2026-12-01：使用者決定照最新行政區（16 個）。explore.js 起步資料已把 광주광역시、전라남도 換成 전남광주통합특별시（ro jeon-nam-gwang-ju-tong-hap-teuk-byeol-si、zh 全南光州統合特別市、type 統合特別市）。⚠ 給內容：data/seoul.js 出 provinces 時請照這份；拼音、中文譯名請校對。
+
+## 2026-12-10 發音修正（PR #5，agent/feature/pron-fixes）
+- 修 review 第 4 節兩個 ✗：站名＋역 ㄴ 添加（47 站，含 서울역 [서울력]）、일년→물난리。順手修 애오개 中文 阿峴、북촌한옥마을 ha-nong。
+- 仍 ⚠：描寫筆數放寬、RULE_BUILTIN 拼音照發音寫。
