@@ -46,3 +46,4 @@
 - 2026-12-08 phrase-particles：喜歡句型助詞套好，PR #1；通知 audio（12 句重錄）、review。
 - 2026-12-08 travel-phrases：點餐/問路/住宿句型，PR #2；通知 audio（155 句）、review。
 - 2026-12-10 vocab-1000 依 review 修正（0aad1bb），PR #3；通知 review 複查、audio 錄音。
+- 2026-12-10 review backlog 拼音 3 項：PR #2 294d829、PR #3 967b872；只改拼音。
