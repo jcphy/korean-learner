@@ -86,7 +86,7 @@ const PHRASES = [
    {th:"{X} 좀 갖다주세요.", ro:"{X} jom gat-da-ju-se-yo.", zh:"可以幫我拿{X}來嗎？", hap:{th:"{X} 좀 갖다주십시오.", ro:"{X} jom gat-da-ju-sip-si-o."}, ban:null, note:"打電話到櫃台要東西時用。",
     s:[["수건","su-geon","毛巾"],["생수","saeng-su","礦泉水"],["칫솔","chit-sol","牙刷"],["베개 하나","be-gae ha-na","一個枕頭"]]},
    {th:"{X} 안 돼요.", ro:"{X} an dwae-yo.", zh:"{X}不能用。", hap:{th:"{X} 안 됩니다.", ro:"{X} an doem-ni-da."}, ban:{th:"{X} 안 돼.", ro:"{X} an dwae."}, note:"東西壞了、不能用時說。助詞已放進空格：有收尾音用 이（에어컨이），沒有用 가（와이파이가）。",
-    s:[["에어컨이","e-eo-ko-ni","冷氣"],["와이파이가","wa-i-pa-i-ga","Wi-Fi"],["카드 키가","ka-deu ki-ga","房卡"],["샤워기가","sya-wo-gi-ga","蓮蓬頭"]]}
+    s:[["에어컨이","e-eo-keo-ni","冷氣"],["와이파이가","wa-i-pa-i-ga","Wi-Fi"],["카드 키가","ka-deu ki-ga","房卡"],["샤워기가","sya-wo-gi-ga","蓮蓬頭"]]}
   ],
   lines:[
    {who:"them", th:"어서 오세요. 체크인하시겠어요?", ro:"eo-seo o-se-yo. che-keu-in-ha-si-ge-sseo-yo?", zh:"歡迎光臨，要辦入住嗎？", hap:{th:"어서 오십시오. 체크인하시겠습니까?", ro:"eo-seo o-sip-si-o. che-keu-in-ha-si-get-seum-ni-kka?"}, ban:null},
