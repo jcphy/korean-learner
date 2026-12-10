@@ -45,3 +45,4 @@
 - 清單：status/content-vocab-batch3-645.md。寄信給 review、audio、feature、design、perf。
 - 2026-12-08 phrase-particles：喜歡句型助詞套好，PR #1；通知 audio（12 句重錄）、review。
 - 2026-12-08 travel-phrases：點餐/問路/住宿句型，PR #2；通知 audio（155 句）、review。
+- 2026-12-10 vocab-1000 依 review 修正（0aad1bb），PR #3；通知 review 複查、audio 錄音。
