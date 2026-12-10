@@ -32,7 +32,7 @@ const SEOUL_SEED = {
     "동대입구":["dong-dae-ip-gu","東大入口"],"약수":["yak-su","藥水"],"금호":["geum-ho","金湖"],"옥수":["ok-su","玉水"],"압구정":["ap-gu-jeong","狎鷗亭"],"신사":["sin-sa","新沙"],"잠원":["ja-mwon","蠶院"],
     "고속터미널":["go-sok-teo-mi-neol","高速巴士客運站"],"혜화":["hye-hwa","惠化"],"명동":["myeong-dong","明洞"],"회현":["hoe-hyeon","會賢"],"숙대입구":["suk-dae-ip-gu","淑大入口"],"삼각지":["sam-gak-ji","三角地"],
     "신용산":["si-nyong-san","新龍山"],"이촌":["i-chon","二村"],"여의도":["yeo-ui-do","汝矣島"],"여의나루":["yeo-ui-na-ru","汝矣渡口"],"마포":["ma-po","麻浦"],"공덕":["gong-deok","孔德"],
-    "애오개":["ae-o-gae",""],"서대문":["seo-dae-mun","西大門"],"광화문":["gwang-hwa-mun","光化門"],"디지털미디어시티":["di-ji-teol-mi-di-eo-si-ti","數位媒體城"],"마곡나루":["ma-gong-na-ru","麻谷渡口"],
+    "애오개":["ae-o-gae","阿峴"],"서대문":["seo-dae-mun","西大門"],"광화문":["gwang-hwa-mun","光化門"],"디지털미디어시티":["di-ji-teol-mi-di-eo-si-ti","數位媒體城"],"마곡나루":["ma-gong-na-ru","麻谷渡口"],
     "김포공항":["gim-po-gong-hang","金浦機場"],"계양":["gye-yang","桂陽"],"검암":["geo-mam","黔岩"],"청라국제도시":["cheong-na-guk-je-do-si","青羅國際城"],"영종":["yeong-jong","永宗"],"운서":["un-seo","雲西"],
     "공항화물청사":["gong-hang-hwa-mul-cheong-sa","機場貨運站"],"인천공항1터미널":["in-cheon-gong-hang-il-teo-mi-neol","仁川機場第1航廈"],"인천공항2터미널":["in-cheon-gong-hang-i-teo-mi-neol","仁川機場第2航廈"]
   },
@@ -62,7 +62,7 @@ const SEOUL_SEED = {
   places: [
     {id:"gbg", ll:[37.5796,126.9770], ko:"경복궁", ro:"gyeong-bok-gung", zh:"景福宮", kind:"宮殿", area:"jongno", st:"경복궁", note:"朝鮮王朝的正宮。穿韓服入場免費。"},
     {id:"cdg", ll:[37.5794,126.9910], ko:"창덕궁", ro:"chang-deok-gung", zh:"昌德宮", kind:"宮殿", area:"jongno", st:"안국", note:"後苑（후원）要另外預約導覽。"},
-    {id:"bukchon", ll:[37.5826,126.9836], ko:"북촌한옥마을", ro:"buk-chon-ha-nok-ma-eul", zh:"北村韓屋村", kind:"街區", area:"jongno", st:"안국", note:"有居民住的傳統韓屋巷弄，參觀要保持安靜。"},
+    {id:"bukchon", ll:[37.5826,126.9836], ko:"북촌한옥마을", ro:"buk-chon-ha-nong-ma-eul", zh:"北村韓屋村", kind:"街區", area:"jongno", st:"안국", note:"有居民住的傳統韓屋巷弄，參觀要保持安靜。"},
     {id:"insa", ll:[37.5740,126.9850], ko:"인사동", ro:"in-sa-dong", zh:"仁寺洞", kind:"街區", area:"jongno", st:"안국", note:"傳統工藝品、茶館；招牌都用韓文寫。"},
     {id:"gwangjang", ll:[37.5701,126.9996], ko:"광장시장", ro:"gwang-jang-si-jang", zh:"廣藏市場", kind:"市場", area:"jongno", st:"종로5가", note:"綠豆煎餅（빈대떡）、生拌牛肉、麻藥紫菜飯捲。"},
     {id:"myeongdong", ll:[37.5636,126.9850], ko:"명동", ro:"myeong-dong", zh:"明洞", kind:"購物", area:"myeong", st:"명동", note:"美妝店和路邊小吃集中的購物街。"},
@@ -236,7 +236,17 @@ const EXP = (function(){
   // 站名加「역」：서울역 本身已經有역
   const withYeok = st => /역$/.test(st) ? st : st + "역";
   const zhSt = st => { const z = stInfo(st)[1] || st; return /站$/.test(z) ? z : z + "站"; };
-  const roYeok = st => { const r = stInfo(st)[0]; return /역$/.test(st) ? r : r + "-yeok"; };
+  // 站名＋역 的實際發音（표준 발음법 第 29 項 ㄴ 添加）：前一字有收尾音時 역 唸 [녁]，
+  // 而且收尾音跟著鼻音化：ㄱ類→ng、ㄷ類→n、ㅂ類→m（강남역 [강남녁]、종각역 [종강녁]、동묘앞역 [동묘암녁]）；
+  // ㄹ 收尾則唸 [력]（잠실역 [잠실력]）。沒有收尾音照寫 yeok（이대역）。
+  const FIN = {1:"ng",2:"ng",3:"ng",9:"ng",24:"ng", 7:"n",19:"n",20:"n",22:"n",23:"n",25:"n",27:"n", 17:"m",18:"m",26:"m",10:"m"};
+  const roYeok = st => {
+    const base = st.replace(/역$/, ""), r = stInfo(st)[0].replace(/-yeok$/, ""), c = base.charCodeAt(base.length - 1) - 0xAC00;
+    const jong = c >= 0 && c < 11172 ? c % 28 : 0;
+    if(!jong) return r + "-yeok";
+    if(jong === 8 || jong === 11) return r + "-lyeok";
+    return (FIN[jong] ? r.replace(/(kk|k|t|p)$/, FIN[jong]) : r) + "-nyeok";
+  };
   // 「…역」後面接母音開頭的助詞要連音：yeok + e → yeo-ge
   const askLines = st => [
     [`${withYeok(st)}에 어떻게 가요?`, `${roYeok(st).replace(/yeok$/, "yeo-ge")} eo-tteo-ke ga-yo?`, `怎麼去${zhSt(st)}？`],
