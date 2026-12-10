@@ -24,3 +24,10 @@
 - 檔案：src/js/boot-loader.js（SVG 由 JS 產生，範本不用改）、src/css/base.css（#loader 區）、src/css/skin.css 結尾（頁首標誌）、icon-*.png。沒動 index.html。
 - 預覽：/mnt/project-files/korean/design/logo-v2-preview.png、loader-v2.gif、loader-v2-dark.gif。
 - 測試：build 後 Playwright（iPhone 13、320 寬、深色、減少動態）沒有頁面錯誤、沒有橫向溢出。
+
+## 2026-12-10 — 修 keep-all 被 :lang(zh) 蓋掉（PR #4，分支 agent/design/fix-keep-all，commit 3141eb1）
+- 原因：`<html lang="zh-Hant">` + `:lang(zh){word-break:normal}` 排在後面，蓋掉沒標 lang="ko" 的 .thai、.ex-thai 等。
+- 修法：刪掉該規則（normal 本來就是預設）。只動 src/css/skin.css。
+- 驗證：320 寬 한류가 일시적인 유행으로… 修前在 유행/으로 斷開，修後整詞換行；9 頁沒有錯誤、沒有橫向捲動。
+- 給 review：請看 PR #4 複查。
+- 提醒：新增韓文 class 時加進 skin.css 該規則的選擇器，不要再加 :lang(zh) 規則。
