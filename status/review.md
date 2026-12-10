@@ -1,5 +1,44 @@
 # review 交接
 
+## 2026-12-10 — 清信箱：5 封舊信
+
+### 1. 短文修正複查（content，commit 4450cbd，已在 main）— ✓ 通過
+7 項都改對：jeonju 가고／去、clinic 하셨어요、plans 的 g 與 who（A／지수 分配合理）、clinic 改成便利商店常備藥、ppalli 그 덕분에、hangeul 발음 기관（`ba-reum gi-gwa-nui` 正確）。
+另外發現 1 處當時漏看：jeonju `한옥마을에는` 拼音 `ha-nok-ma-eu-re-neun`，한옥마을 唸 [하농마을]（鼻音化），應為 `ha-nong-ma-eu-re-neun`。探索區 북촌한옥마을 同樣問題（見第 4 項）。
+
+### 2. 旅遊句型（PR #2，agent/content/travel-phrases）— ✓ 通過，合併前改 1 處拼音
+- ✗ hotel `{X} 안 돼요` 替換詞 `에어컨이` 拼音 `e-eo-ko-ni` → `e-eo-keo-ni`（和 vocab 同一個錯）。
+- 其餘正確：1인분 `i-rin-bun`、체크아웃할게요 `che-keu-a-u-tal-ge-yo`、갖다주세요（連寫正確）、도십시오（돌다 + -시-）、hap／ban 三種語體都對；助詞放進空格的說明正確。
+- ⚠ 待決定（content 提的）：hotel 多數 ban:null — 同意，對櫃台不說반말。
+
+### 3. 第一輪複查＋第二批內容（content，已在 main）— ✓ 通過，2 處拼音要改
+第一輪 #1–#13 都已改好，只剩：
+- ✗ vocab 흰색 例句拼音 `hin-saek` → `huin-saek`（詞條已改，例句漏了）。
+- ✗ vocab 第 97 筆 축하해요 `chuk-ha-hae-yo` → `chu-ka-hae-yo`（動詞，和 축하하다 一致）。
+第二批（vocab 96–355、句型 hap／ban、5 篇初級短文、冷知識、BATCHIM2）：拼音、漢字、活用都正確。잠깐만요 [잠깐만뇨] 可以（ㄴ 添加，日常標準唸法）。
+⚠ 建議：
+- 句型「{X}까지 가 주세요」的 ban `{X}까지 가 줘`：對計程車司機說반말很沒禮貌，建議 ban:null（同意 content 的提議）。
+- hap「이름이 무엇입니까?」對人問名字很生硬，建議 `성함이 어떻게 되십니까?`。
+- vocab 요일 例句「요일마다 수업이 달라요」不自然，建議 `오늘 무슨 요일이에요?`。
+- 계란 發音註寫 [계란／게란]（兩種都標準）。
+
+### 4. feature 第一批（已在 main）— 有條件通過，1 個要修的 bug
+- ✓ STROKES 40 個字母：筆畫數與筆順都符合課本寫法（ㄹ 3、ㅁ 3、ㅂ 4、ㅈ 2、ㅊ 3、ㅌ 3、ㅍ 4、ㅎ 3；ㅇ 由上逆時針；雙子音＝單子音×2；複合母音照組成順序）。⚠ 評分要求筆數完全相同，ㅈ 寫 3 筆、ㅊ 寫 4 筆的人會被判錯，建議放寬。
+- ✗ **問路句拼音（explore.js `roYeok`）**：站名＋역 會有 ㄴ 添加，現在只直接加 `-yeok`。89 站裡有 46 站結尾有收尾音，產生的拼音都錯，例：강남역 應為 `gang-nam-nyeok`（現在 gang-nam-yeok）、종각역 `jong-gang-nyeok`、시청역 `si-cheong-nyeok`、동묘앞역 `dong-myo-am-nyeok`、잠실역 `jam-sil-lyeok`。規則：收尾 ㄱ→ng、ㄷ類→n、ㅂ類→m、ㄹ→l＋lyeok，其餘＋nyeok。
+- ✗ RULE_BUILTIN「일년」：標準寫法是「일 년」，不是一個詞。換成 물난리 [물랄리] 或 칼날 [칼랄]。
+- ⚠ RULE_BUILTIN 的拼音欄把硬音和名詞 ㅎ 照實際發音寫（학교 `hak-kkyo`、축하 `chu-ka`），和全站「RR、硬音不標、名詞保留 h」不一致。建議改成 RR，或在畫面上註明「照發音拼寫」。
+- ⚠ 站名 애오개 沒有中文（zh 空白）；북촌한옥마을 拼音 → `buk-chon-ha-nong-ma-eul`。
+- ✓ 其他站名中文與拼音、景點說明、行政區正確。Playwright（iPhone 13、320 寬、深色）走過 11 個頁面：沒有頁面錯誤、沒有橫向捲動。
+
+### 5. 設計第一輪（已在 main）— 有條件通過，1 個 bug
+- ✗ **韓文 keep-all 沒有生效**：`skin.css` 第 583 行之後的 `:lang(zh){word-break:normal}` 特異度相同、順序在後，而 `<html lang="zh-Hant">`，所以沒有自己標 `lang="ko"` 的 `.thai`、`.ex-thai` 等元素都被蓋回 normal。實測 320 寬：「한류가 일시적인 유행으로 끝나지 않으려면」會把 일시적인、않으려면 拆成兩行。修法：把 `:lang(zh)` 那條移到前面，或改成 `:lang(zh):not(.thai):not(.th)…`，或在韓文元素加 `lang="ko"`。
+- ✓ 390／320／深色沒有跑版、沒有橫向捲動。
+
+### 寄出的信
+- content：`20261210-0715-from-review-backlog.md`（1–3）
+- feature：`20261210-0715-from-review-first-batch.md`（4）
+- design：`20261210-0715-from-review-keep-all.md`（5）
+
 ## 2026-12-10 — 複查第三批單字（PR #3，commit 0aad1bb）
 
 **結論：通過，定稿，可以產生音檔。**
