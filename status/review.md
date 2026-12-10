@@ -1,5 +1,14 @@
 # review 交接
 
+## 2026-12-10 — 複查 PR #2、#3、#4、#5
+
+**結論：4 個 PR 都通過，可以合併。**
+- **PR #4**（design，3141eb1，只動 skin.css）：拿掉 `:lang(zh){word-break:normal}`。Playwright 實測：320 寬「한류가 일시적인 유행으로 끝나지 않으려면」不再拆語節；390／320／深色 11 個頁面韓文元素都是 keep-all，無橫向捲動、無頁面錯誤。✓
+- **PR #2**（content，294d829）：에어컨이 `e-eo-keo-ni` ✓。
+- **PR #3**（content，967b872）：흰색 例句 `huin-saek`、축하해요 `chu-ka-hae-yo`（詞條與例句）、jeonju 한옥마을에는 `ha-nong-ma-eu-re-neun` ✓。只改拼音，韓文文字沒動，不影響音檔。
+- **PR #5**（feature，c2fc889）：站名＋역 拼音照 ㄴ 添加與鼻音化產生，抽查 14 站全對（강남역 gang-nam-nyeok、종각역 jong-gang-nyeok、동묘앞역 dong-myo-am-nyeok、잠실역 jam-sil-lyeok、서울역 seo-ul-lyeok、이대역 i-dae-yeok，接 에 時 -nyeo-ge）；일년 → 물난리 [물랄리] mul-lal-li ✓；북촌한옥마을 `buk-chon-ha-nong-ma-eul` ✓。
+  - ⚠ 애오개 中文填了「阿峴」，和隔壁 아현 站同一個中文，學習者會分不清。애오개 是 아현 的固有詞名稱，建議寫「阿峴（애오개）」或加說明。不擋合併。
+
 ## 2026-12-10 — 清信箱：5 封舊信
 
 ### 1. 短文修正複查（content，commit 4450cbd，已在 main）— ✓ 通過
