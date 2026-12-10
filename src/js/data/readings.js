@@ -75,7 +75,7 @@ const READINGS = [
    {t:"서울에서|seo-u-re-seo|從首爾 기차를|gi-cha-reul|火車 타면|ta-myeon|搭的話 두|du|兩 시간쯤|si-gan-jjeum|小時左右 걸려요|geol-lyeo-yo|要花", zh:"從首爾搭火車大約要兩個小時。", g:"-(으)면：如果…的話。"},
    {t:"전주는|jeon-ju-neun|全州 비빔밥으로|bi-bim-ba-beu-ro|以拌飯 유명한|yu-myeong-han|有名的 도시예요|do-si-ye-yo|是城市", zh:"全州是以拌飯出名的城市。", g:"N(으)로 유명하다：以 N 出名。"},
    {t:"도착하자마자|do-cha-ka-ja-ma-ja|一到達就 비빔밥을|bi-bim-ba-beul|拌飯 먹으러|meo-geu-reo|去吃 갔어요|ga-sseo-yo|去了", zh:"一到就去吃了拌飯。", g:"-자마자：一…就…；-(으)러 가다：去做…。"},
-   {t:"한옥마을에는|ha-nok-ma-eu-re-neun|在韓屋村 옛날|yen-nal|從前的 집이|ji-bi|房子 그대로|geu-dae-ro|原樣 남아|na-ma|留下 있어요|i-sseo-yo|·（著）", zh:"韓屋村裡，老房子都原樣保留著。", g:"-아/어 있다：表示動作完成後的狀態持續。"},
+   {t:"한옥마을에는|ha-nong-ma-eu-re-neun|在韓屋村 옛날|yen-nal|從前的 집이|ji-bi|房子 그대로|geu-dae-ro|原樣 남아|na-ma|留下 있어요|i-sseo-yo|·（著）", zh:"韓屋村裡，老房子都原樣保留著。", g:"-아/어 있다：表示動作完成後的狀態持續。"},
    {t:"한복을|han-bo-geul|韓服 입고|ip-go|穿著 사진을|sa-ji-neul|照片 많이|ma-ni|很多 찍었어요|jji-geo-sseo-yo|拍了", zh:"穿著韓服拍了很多照片。", g:"-고：先後或同時發生的動作（穿著…做…）。"},
    {t:"서울에서는|seo-u-re-seo-neun|在首爾 한복을|han-bo-geul|韓服 입으면|i-beu-myeon|穿的話 고궁에|go-gung-e|古宮 무료로|mu-ryo-ro|免費 들어갈|deu-reo-gal|進去 수|su|·（能） 있대요|it-dae-yo|聽說可以", zh:"聽說在首爾穿韓服可以免費進古宮。", g:"-대요：聽說（-다고 해요 的縮寫）。"},
    {t:"다음에는|da-eu-me-neun|下次 가족과|ga-jok-gwa|和家人 같이|ga-chi|一起 가고|ga-go|去 싶어요|si-peo-yo|想", zh:"下次想和家人一起去。", g:"-고 싶다：想做…。"}
