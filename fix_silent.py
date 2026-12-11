@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""修補 Chirp3-HD 唸成「沒聲音」的極短詞（第 2 輪，2026-12-01：女聲 3 句、男聲 1 句；第 1 輪 38 句已修好）。
-
+"""修補 Chirp3-HD 的問題檔（第 3 輪，2026-12-11）：7＋4 個極短詞沒聲音，另有男聲 2 句長度可疑（只有女聲一半／兩倍長）。
   cd ~/Documents/Claude/Projects/Korean/audio_agent && export GOOGLE_TTS_KEY=你的key
   python3 fix_silent.py
 
@@ -11,11 +10,11 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_audio as M
 
-SILENT = {"audio": ["날", "두", "해야"], "audio/m": ["있어"]}
+SILENT = {"audio": ["해", "층", "달", "땀", "짐", "목", "밑"], "audio/m": ["후", "해", "억", "내", "공항에 가려면 어떻게 가야 돼요?", "벌에 쏘였어요."]}
 # 候選寫法：(代號, 聲音, 文字樣式)。句點常能讓引擎把單字唸完整；最後一個是改用 Neural2 聲音。
 VARIANTS = {
- "f": [("dot", "ko-KR-Chirp3-HD-Autonoe", "{}."), ("ell", "ko-KR-Chirp3-HD-Autonoe", "{}..."), ("exc", "ko-KR-Chirp3-HD-Autonoe", "{}!"), ("n2", "ko-KR-Neural2-A", "{}")],
- "m": [("dot", "ko-KR-Chirp3-HD-Enceladus", "{}."), ("ell", "ko-KR-Chirp3-HD-Enceladus", "{}..."), ("exc", "ko-KR-Chirp3-HD-Enceladus", "{}!"), ("n2", "ko-KR-Neural2-C", "{}")],
+ "f": [("raw", "ko-KR-Chirp3-HD-Autonoe", "{}"), ("dot", "ko-KR-Chirp3-HD-Autonoe", "{}."), ("ell", "ko-KR-Chirp3-HD-Autonoe", "{}..."), ("exc", "ko-KR-Chirp3-HD-Autonoe", "{}!"), ("n2", "ko-KR-Neural2-A", "{}")],
+ "m": [("raw", "ko-KR-Chirp3-HD-Enceladus", "{}"), ("dot", "ko-KR-Chirp3-HD-Enceladus", "{}."), ("ell", "ko-KR-Chirp3-HD-Enceladus", "{}..."), ("exc", "ko-KR-Chirp3-HD-Enceladus", "{}!"), ("n2", "ko-KR-Neural2-C", "{}")],
 }
 out = os.path.join(M.ROOT, "fix_candidates"); os.makedirs(out, exist_ok=True)
 rate = {k: M.load_voices()[k].get("rate", 1.0) for k in "fm"}
