@@ -223,8 +223,7 @@ def cmd_gen(args):
                 print(f"  失敗 {x['ko']}：{e}"); continue
             with open(os.path.join(ROOT, sub, x["file"]), "wb") as f:
                 f.write(data)
-            if i % 50 == 0:
-                print(f"  {i}/{len(todo)}")
+            print(f"  [{i}/{len(todo)}] {x['ko']}", flush=True)   # 每一句都印一次進度
     if not dry:
         print(f"索引 audio/manifest.js：{len(write_manifest(items))} 句（男女聲都有檔的才列入）")
 
