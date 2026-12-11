@@ -59,3 +59,7 @@
 
 ## 2026-12-10 06:50 — 合併清單（commit b669a09）
 - main＋travel-phrases（f397e7a）＋vocab-1000（0aad1bb，review 定稿）：3214 句，待錄 1393 句 × 2、10,134 字。已放進使用者 audio_agent，試跑數字相符。
+
+## 2026-12-11 — 飯店 check-in 36 句（PR #6）先備好、不併入現在的錄音
+- 檔名全部核對過（md5 前 12 碼相符）。清單：/mnt/project-files/korean/audio_agent/hotel_checkin_list.json（36 句、561 字）。其中「네, 맞아요.」已在目前 1393 句批次裡，實際新增 35 句 × 2。
+- 等 PR #6（agent/content/hotel-checkin）合併、使用者錄完 1393 句並收回後，併入補錄批次。audio_list.json 與使用者電腦的清單都沒動。
