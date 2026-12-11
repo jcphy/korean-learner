@@ -107,7 +107,7 @@ const PHRASES = [
    {who:"them", th:"조식은 일 층 식당에서 드세요.", ro:"jo-si-geun il cheung sik-dang-e-seo deu-se-yo.", zh:"早餐請在一樓餐廳用。", hap:{th:"조식은 일 층 식당에서 드시면 됩니다.", ro:"jo-si-geun il cheung sik-dang-e-seo deu-si-myeon doem-ni-da."}, ban:null},
    {th:"조식은 몇 시부터예요?", ro:"jo-si-geun myeot si-bu-teo-ye-yo?", zh:"早餐幾點開始？", hap:{th:"조식은 몇 시부터입니까?", ro:"jo-si-geun myeot si-bu-teo-im-ni-kka?"}, ban:null},
    {who:"them", th:"아침 일곱 시부터 열 시까지예요.", ro:"a-chim il-gop si-bu-teo yeol si-kka-ji-ye-yo.", zh:"早上七點到十點。", hap:{th:"아침 일곱 시부터 열 시까지입니다.", ro:"a-chim il-gop si-bu-teo yeol si-kka-ji-im-ni-da."}, ban:null},
-   {th:"와이파이 비밀번호가 뭐예요?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mwo-ye-yo?", zh:"Wi-Fi 密碼是什麼？", hap:{th:"와이파이 비밀번호가 무엇입니까?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mu-eo-sim-ni-kka?"}, ban:{th:"와이파이 비밀번호가 뭐야?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mwo-ya?"}},
+   {th:"와이파이 비밀번호가 뭐예요?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mwo-ye-yo?", zh:"Wi-Fi 密碼是什麼？", hap:{th:"와이파이 비밀번호가 무엇입니까?", ro:"wa-i-pa-i bi-mil-beon-ho-ga mu-eo-sim-ni-kka?"}, ban:null},
    {who:"them", th:"비밀번호는 카드 키 봉투에 적혀 있어요.", ro:"bi-mil-beon-ho-neun ka-deu ki bong-tu-e jeo-kyeo i-sseo-yo.", zh:"密碼寫在房卡的紙套上。", hap:{th:"비밀번호는 카드 키 봉투에 적혀 있습니다.", ro:"bi-mil-beon-ho-neun ka-deu ki bong-tu-e jeo-kyeo it-seum-ni-da."}, ban:null},
    {th:"방을 바꿀 수 있어요?", ro:"bang-eul ba-kkul su i-sseo-yo?", zh:"可以換房間嗎？", hap:{th:"방을 바꿀 수 있습니까?", ro:"bang-eul ba-kkul su it-seum-ni-kka?"}, ban:null},
    {th:"택시 좀 불러 주세요.", ro:"taek-si jom bul-leo ju-se-yo.", zh:"請幫我叫計程車。", hap:{th:"택시 좀 불러 주십시오.", ro:"taek-si jom bul-leo ju-sip-si-o."}, ban:null},
