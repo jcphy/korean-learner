@@ -14,6 +14,28 @@ let flashIndex = 0;
 
 const numDig = v => "";   // 泰文版用來顯示泰文數字；韓文版不需要
 const thaiShow = v => numDig(v) ? numDig(v) + " (" + v.thai + ")" : v.thai;
+
+/* ---------- 提示（💡）：漢字詞的漢字與漢字音、合成詞的組成 ----------
+   vocab.js 每筆單字可加兩個欄位（都可省略；兩個都沒有就不顯示提示按鈕）：
+   hanja：漢字詞。每個漢字後面接它在這個詞裡的唸法（漢字音），例：「工공夫부」＝工(공) 夫(부)。
+          只有部分音節是漢字就只寫那幾個，例：빨간색 →「色색」。唸法照這個詞實際用的寫（두음법칙：來日 →「來내日일」）。
+   parts：合成詞，由兩個（以上）詞組成。每項 [韓文, 中文意思]，例：눈물 →[["눈","眼睛"],["물","水"]]。
+   （舊的 tip 字串欄位仍可用，會接在後面。） */
+const _hjEsc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hanjaPairs = v => v.hanja ? [...String(v.hanja).matchAll(/([㐀-䶿一-鿿豈-﫿])([가-힣])/g)].map(m => [m[1], m[2]]) : [];
+const partsList = v => Array.isArray(v.parts) ? v.parts.filter(p => Array.isArray(p) && p[0]) : [];
+function hintHTML(v){
+  if(!document.getElementById("wordHintCss")){ const st = document.createElement("style"); st.id = "wordHintCss";
+    st.textContent = ".hint-sec+.hint-sec{margin-top:8px}.hint-sec b{color:var(--ink);font-weight:700;margin-right:6px}.hj-chars{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle}.hj-chars i{display:inline-flex;flex-direction:column;align-items:center;font-style:normal;line-height:1.15}.hj-chars u{text-decoration:none;font-size:22px;color:var(--ink)}.hj-chars s{text-decoration:none;font-size:13px}.hint-eq{color:var(--ink);font-weight:600}";
+    document.head.appendChild(st); }
+  const out = [], hp = hanjaPairs(v), pt = partsList(v);
+  if(hp.length) out.push(`<div class="hint-sec"><b>漢字詞</b><span class="hj-chars" lang="ko">${hp.map(c => `<i><u>${_hjEsc(c[0])}</u><s>${_hjEsc(c[1])}</s></i>`).join("")}</span></div>`);
+  if(pt.length >= 2) out.push(`<div class="hint-sec"><b>合成詞</b><span lang="ko">${pt.map(p => `${_hjEsc(p[0])}${p[1] ? "（" + _hjEsc(p[1]) + "）" : ""}`).join(" ＋ ")}</span> <span class="hint-eq">→ <span lang="ko">${_hjEsc(v.thai)}</span></span></div>`);
+  if(v.tip) out.push(`<div class="hint-sec">${_hjEsc(v.tip)}</div>`);
+  return out.join("");
+}
+// 有了 hanja／parts 之後，note 裡舊的「漢字：…」就不再重複顯示
+const noteShow = v => { const n = v.note || ""; return (hanjaPairs(v).length || partsList(v).length) ? n.replace(/漢字[：:][^；;]*[；;]?/, "").replace(/[；;]\s*$/, "").trim() : n; };
 function getFiltered(){
   const _dueSet = currentCat === "__due" ? new Set(QUIZ.dueWords().map(x => x.thai)) : null;
   return VOCAB.filter(v => {
@@ -214,6 +236,7 @@ function renderReference(){
   const mk1 = (v, i) => {
     const card = document.createElement("div");
     card.className = "word-card";
+    const hint = hintHTML(v);
     card.dataset.th = v.thai;
     card._ex = v.ex;
     card.innerHTML = `
@@ -223,15 +246,15 @@ function renderReference(){
       <div class="thai-row"><div class="thai">${thaiShow(v)}</div><button class="word-say" type="button" aria-label="唸單字">${ART.ui("speaker", "ico")}</button></div>
       <div class="roman">${v.roman}</div>
       <div class="eng">${v.eng}</div>
-      ${v.note && !numDig(v) ? `<div class="note${v.cat === "Numbers" ? " num" : ""}">${v.note}</div>` : ""}
-      <div class="tip" id="tip-${i}">${v.tip}</div>
+      ${noteShow(v) && !numDig(v) ? `<div class="note${v.cat === "Numbers" ? " num" : ""}">${noteShow(v)}</div>` : ""}
+      ${hint ? `<div class="tip" id="tip-${i}">${hint}</div>` : ""}
       <div class="example" id="example-${i}">
         <div class="ex-head"><div class="ex-thai">${exTh(v.ex)}</div><button class="word-say ex-say" type="button" aria-label="唸例句" title="唸例句">${ART.ui("speaker", "ico")}</button></div>
         <div class="ex-roman">${exRo(v.ex)}</div>
         <div class="ex-en">${v.ex.en}</div>
       </div>
       <div class="card-actions">
-        <button class="icon-btn tip-btn">💡 提示</button>
+        ${hint ? '<button class="icon-btn tip-btn">💡 提示</button>' : ""}
         <button class="icon-btn example-btn">📝 例句</button>
         <button class="icon-btn fav-btn${FAV.has(v.thai) ? " on" : ""}">${favLbl(FAV.has(v.thai))}</button>
         ${v.fact ? '<button class="icon-btn fact-btn">🧠 冷知識</button>' : ""}
@@ -239,7 +262,7 @@ function renderReference(){
       ${v.fact ? `<div class="fact">${factHTML(v.fact)}</div>` : ""}
     `;
     card.querySelector(".word-say").onclick = e => { e.stopPropagation(); speak(v.thai); };
-    card.querySelector(".tip-btn").onclick = () => {
+    if(hint) card.querySelector(".tip-btn").onclick = () => {
       card.querySelector(".tip").classList.toggle("show");
     };
     card.querySelector(".example-btn").onclick = () => {
@@ -325,9 +348,9 @@ function renderFlashcard(){
   // 這樣不會閃過下一個字的意思
   const fillBack = () => {
     document.getElementById("flashEng").textContent = v.eng;
-    document.getElementById("flashNote").textContent = numDig(v) ? "" : (v.note || "");
+    document.getElementById("flashNote").textContent = numDig(v) ? "" : noteShow(v);
     document.getElementById("flashNote").classList.toggle("num", v.cat === "Numbers");
-    document.getElementById("flashTip").textContent = v.tip;
+    document.getElementById("flashTip").innerHTML = hintHTML(v);
     document.getElementById("flashExThai").textContent = exTh(v.ex);
     document.getElementById("flashExRoman").textContent = exRo(v.ex);
     document.getElementById("flashExEn").textContent = v.ex.en;
