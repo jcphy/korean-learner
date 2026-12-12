@@ -101,7 +101,7 @@ const GS = (function(){
 
   function build(){
     const I = [], add = (g, title, sub, hay, go) => { const h = norm(hay.filter(Boolean).join(" ")); I.push({g, title, sub, h, t: norm(title), s: norm(sub), go}); };
-    VOCAB.forEach(v => add("vocab", v.thai + "　" + v.roman, v.eng + "　·　" + catLabel(v.cat), [v.thai, v.roman, v.eng, v.tip, v.ex && v.ex.th, v.ex && v.ex.en], q => { click("refBtn"); currentSearch = v.thai; inp.value = v.thai; renderReference(); window.scrollTo(0, 0); }));
+    VOCAB.forEach(v => add("vocab", v.thai + "　" + v.roman, v.eng + "　·　" + catLabel(v.cat), [v.thai, v.roman, v.eng, v.tip, (v.hanja || "").replace(/[\uac00-\ud7a3]/g, ""), (v.parts || []).map(p => p.join(" ")).join(" "), v.ex && v.ex.th, v.ex && v.ex.en], q => { click("refBtn"); currentSearch = v.thai; inp.value = v.thai; renderReference(); window.scrollTo(0, 0); }));
     PHRASES.forEach(sc => sc.pats.forEach(p => {
       const words = (p.s || []).map(w => w.join(" "));
       add("phrase", strip(p.th) + "　" + strip(p.ro), strip(p.zh) + "　·　" + sc.t, [p.th, p.ro, p.zh, p.note, sc.t].concat(words), q => { PHR.setQuery(q); click("phraseBtn"); });
