@@ -42,3 +42,7 @@
 ## 2026-12-10 發音修正（PR #5，agent/feature/pron-fixes）
 - 修 review 第 4 節兩個 ✗：站名＋역 ㄴ 添加（47 站，含 서울역 [서울력]）、일년→물난리。順手修 애오개 中文 阿峴、북촌한옥마을 ha-nong。
 - 仍 ⚠：描寫筆數放寬、RULE_BUILTIN 拼音照發音寫。
+
+## 2026-12-12 單字提示改版（PR #7，agent/feature/word-hint）
+- vocab.js 新欄位（可省略）：hanja「工공夫부」（漢字後接這個詞裡的唸法）、parts [[韓文,中文],…]（至少兩項）。沒有任何提示資料的字不放 💡 按鈕。
+- 內容補完用 tools/check_hint_fields.py 檢查；補完後 note 裡的「漢字：」可以拿掉。
