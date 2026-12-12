@@ -48,3 +48,4 @@
 - 2026-12-10 vocab-1000 依 review 修正（0aad1bb），PR #3；通知 review 複查、audio 錄音。
 - 2026-12-10 review backlog 拼音 3 項：PR #2 294d829、PR #3 967b872；只改拼音。
 - 2026-12-11 hotel-checkin：hotel 對話 9→27 句，PR #6（base travel-phrases）；新增 36 句待錄；通知 review/audio。
+- 2026-12-12 word-hints：hanja 396、parts 80，PR #8（base word-hint）；通知 review。
