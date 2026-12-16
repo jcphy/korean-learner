@@ -585,3 +585,52 @@ body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, bo
 
 /* ===== 標誌（design）：頁首「學一點韓語」前的小標誌，和載入畫面、App 圖示同一個「한」 ===== */
 :root:root:root header h1::before{ content:""; display:inline-block; width:1.3em; height:1.3em; margin-right:.42em; vertical-align:-.3em; border-radius:.34em; background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 124 124"%3E%3Crect width="120" height="120" rx="28" fill="%23fffcf6" stroke="%23e3d5c2" stroke-width="2"/%3E%3Cg fill="none" stroke="%232a2320" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M36 23.5H48M24 35H60M82 46H97" stroke-width="7.4"/%3E%3Cpath d="M82 18V73M32 80v11.5q0 3 3 3H82" stroke-width="9"/%3E%3C/g%3E%3Cg transform="translate(42 54) rotate(-28)"%3E%3Ccircle r="12" fill="%231f5aa6"/%3E%3Cpath d="M-12 0A12 12 0 0 1 12 0A6 6 0 0 1 0 0A6 6 0 0 0-12 0Z" fill="%23c0313c"/%3E%3C/g%3E%3C/svg%3E') center/contain no-repeat; box-shadow:0 3px 8px -3px rgba(74,48,28,.28); }
+
+/* ===== 整體畫面檢查（design，2026-12-16）=====
+   1. 品牌色換成太極紅藍後留下的泰文版綠色：例句框、測驗答對、☆按鈕陰影、深色模式 → 改用 --accent2（藍）系列
+   2. 💡 提示版面：漢字詞標籤與漢字對齊、漢字放大、說明文字分行
+   3. 320 寬字卡：「還不熟／記得了」不再一字一行
+   4. 觸控目標：外觀不變，用透明的延伸點擊範圍補到 44px
+   5. 對比與小字 */
+:root{ --ex-bg:rgba(31,90,166,.075); --ex-ink:var(--accent2); }
+:root[data-theme="dark"]{ --ex-bg:rgba(127,168,232,.12); }
+:root:root:root :is(.word-card .example,.flash-back .example){ background:var(--ex-bg) !important; }
+:root:root:root .flash-back .example .ex-roman, :root:root:root .word-card .example .ex-roman{ color:var(--ex-ink); }
+:root[data-theme="dark"] :is(.word-card .example,.flash-back .example){ background:var(--ex-bg) !important; }
+:root[data-theme="dark"] .ph-slot.on{ background:rgba(127,168,232,.16) !important; }
+:root[data-theme="dark"] .al-mini b{ color:var(--accent2) !important; }
+:root[data-theme="dark"] .qz-opt.ok, :root[data-theme="dark"] .qz-in.ok, :root[data-theme="dark"] .qz-fb.ok{ background:var(--ok-bg) !important; color:var(--ok-ink) !important; }
+:root[data-theme="dark"] .td-lead b{ color:var(--accent2); }
+:root:root:root #quizBody > .qz-go{ box-shadow:0 10px 24px -10px rgba(20,40,80,.5); }
+.td-go{ box-shadow:0 2px 6px rgba(20,40,90,.18), 0 10px 22px -12px rgba(20,40,90,.45); }
+
+/* 💡 提示 */
+:root:root:root .word-card .tip .hint-sec{ display:flex; align-items:flex-start; gap:12px; font-size:14px; line-height:1.55; }
+:root:root:root .word-card .tip .hint-sec > b{ flex:none; min-width:3.6em; margin:0; padding-top:.2em; color:var(--muted); font-size:13px; font-weight:600; letter-spacing:.04em; }
+:root:root:root .word-card .tip .hj-chars{ gap:10px; }
+:root:root:root .word-card .tip .hj-chars i{ min-width:34px; padding:2px 6px 3px; border-radius:10px; background:var(--card); box-shadow:inset 0 0 0 1px var(--border); }
+:root:root:root .word-card .tip .hj-chars u{ font-size:26px; line-height:1.2; }
+:root:root:root .word-card .tip .hj-chars s{ font-size:13px; color:var(--muted); }
+:root:root:root .word-card .tip .hint-note{ display:block; color:var(--muted); font-size:14px; }
+:root:root:root .word-card .tip .hint-sec:not(.hint-note) + .hint-note{ margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
+:root:root:root .word-card .tip .hint-note > div + div{ margin-top:4px; }
+
+/* 320 寬字卡：評分列放第一排整行，上一張／下一張放第二排 */
+:root:root:root .flash-dock > .flash-rate button{ white-space:nowrap; }
+@media (max-width:359px){
+  :root:root:root .flash-dock{ flex-wrap:wrap; row-gap:8px; }
+  :root:root:root .flash-dock.rated > .flash-rate{ order:0; flex:1 1 100%; }
+  :root:root:root .flash-dock.rated #prevBtn, :root:root:root .flash-dock.rated #nextBtn{ order:1; flex:1 1 0; padding:0 8px; }
+}
+
+/* 觸控目標：看起來一樣大，點擊範圍補到 44px（透明偽元素） */
+.voice-toggle button, .ph-say{ position:relative; }
+.voice-toggle button::after{ content:""; position:absolute; inset:-9px -2px; }
+.ph-say::after, .al-close::after{ content:""; position:absolute; inset:-6px; border-radius:50%; }
+#toTop{ min-height:44px; }
+.tv-ctrl button{ width:44px; height:44px; }
+:root:root:root .cat-btn, :root:root:root #phGender button{ min-height:40px; }
+:root:root:root .rg-count{ color:#6b6157; }
+:root[data-theme="dark"] .rg-count{ color:#b4aba0 !important; }
+:root:root:root .ex-sub button{ min-height:40px; }
+:root:root:root .map-src{ font-size:12px !important; }
