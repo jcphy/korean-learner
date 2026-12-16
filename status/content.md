@@ -50,3 +50,4 @@
 - 2026-12-11 hotel-checkin：hotel 對話 9→27 句，PR #6（base travel-phrases）；新增 36 句待錄；通知 review/audio。
 - 2026-12-12 word-hints：hanja 396、parts 80，PR #8（base word-hint）；通知 review。
 - 2026-12-16 numbers：數字重排，PR #9（base word-hints）；通知 feature/review。提示 undefined 原因：main 的 words.js 全部顯示 v.tip，待 PR #7 合併。
+- 2026-12-16 numbers：PR #9 關閉（Feature 的 PR #10 自己排順序）；#8 資料保留。
