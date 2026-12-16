@@ -103,7 +103,7 @@ const READ = (function(){
       const t = e.changedTouches[0], dx = t.clientX - _px, dy = t.clientY - _py;
       if(Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
       const d = dx < 0 ? 1 : -1, i = neighbor(d); if(i < 0) return;
-      AUTO.stop(); _pt++; open(i); pageAnim($("rdBody"), d); }, {passive:true});
+      AUTO.changed(); _pt++; open(i); pageAnim($("rdBody"), d); }, {passive:true});
     $("readView").addEventListener("touchstart", e => { if(!e.target.closest("#rdCard")) return; const t = e.touches[0]; _tx = t.clientX; _ty = t.clientY; _rdSw = false; }, {passive:true});
     $("readView").addEventListener("touchend", e => { if(!e.target.closest("#rdCard")) return; const t = e.changedTouches[0], dx = t.clientX - _tx, dy = t.clientY - _ty;
       if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){ _rdSw = true; go(dx < 0 ? 1 : -1); } }, {passive:true});

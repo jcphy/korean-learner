@@ -397,7 +397,7 @@ function hideQuiz(){
 ["refBtn","flashBtn","mapBtn","travelBtn","phraseBtn","alphaBtn","regionBtn","readBtn","culBtn"].forEach(id => document.getElementById(id).addEventListener("click", hideQuiz));
 document.getElementById("quizBtn").onclick = () => {
   currentMode = "quiz";
-  AUTO.stop(); hideTravel(); hidePhrases(); hideAlpha(); hideRegion(); hideRead(); hideCul();
+  AUTO.leave(); hideTravel(); hidePhrases(); hideAlpha(); hideRegion(); hideRead(); hideCul();
   ["refBtn","flashBtn","mapBtn"].forEach(id => document.getElementById(id).classList.remove("active"));
   document.getElementById("quizBtn").classList.add("active");
   ["referenceView","flashcardView","mapView"].forEach(id => document.getElementById(id).style.display = "none");

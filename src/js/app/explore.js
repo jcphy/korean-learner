@@ -529,7 +529,7 @@ function hideMap(){ document.getElementById("mapView").style.display = "none"; d
     const [view, mod, mode] = EXV[btn];
     document.getElementById(btn).onclick = () => {
       currentMode = mode;
-      try{ AUTO.stop(); }catch(e){}
+      try{ AUTO.leave(); }catch(e){}
       hideOthers();
       Object.keys(EXV).forEach(b => { if(b !== btn){ document.getElementById(EXV[b][0]).style.display = "none"; document.getElementById(b).classList.remove("active"); } });
       ["refBtn","flashBtn"].forEach(id => document.getElementById(id).classList.remove("active"));

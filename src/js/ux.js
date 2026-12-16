@@ -127,7 +127,7 @@
 
   function showToday(){
     currentMode = "today";
-    try{ AUTO.stop(); }catch(e){}
+    try{ AUTO.leave(); }catch(e){}
     [typeof hideTravel !== "undefined" && hideTravel, typeof hidePhrases !== "undefined" && hidePhrases, typeof hideAlpha !== "undefined" && hideAlpha,
      typeof hideRegion !== "undefined" && hideRegion, typeof hideRead !== "undefined" && hideRead, typeof hideCul !== "undefined" && hideCul, typeof hideQuiz !== "undefined" && hideQuiz]
       .forEach(f => { if(f) try{ f(); }catch(e){} });

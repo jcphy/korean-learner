@@ -865,7 +865,7 @@
   .rd-wt b{ font-size:20px; } .rd-wro{ color:var(--accent); font-style:italic; font-size:13px; } .rd-wzh{ color:var(--muted); font-size:14px; }
   .rd-we{ margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
   .rd-we .rd-ex-th{ font-size:16px; } .rd-we .rd-ex-ro{ font-size:12px; } .rd-we .rd-ex-zh{ font-size:13px; }
-  .auto-bar{ position:sticky; top:6px; z-index:20; display:flex; align-items:center; gap:10px; margin:0 0 12px; }
+  .auto-bar{ position:static; display:flex; align-items:center; gap:10px; margin:0 0 12px; }
   .auto-btn{ font:inherit; font-size:14px; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--card); cursor:pointer; box-shadow:var(--shadow); }
   .auto-btn.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
   .auto-n{ display:none; }

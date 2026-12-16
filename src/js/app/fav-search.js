@@ -14,7 +14,7 @@ const FAVPG = (function(){
   }
   function show(){
     currentMode = "fav"; sure = false;
-    AUTO.stop(); hideTravel(); hidePhrases(); hideAlpha(); hideRegion(); hideRead(); hideCul(); hideQuiz();
+    AUTO.leave(); hideTravel(); hidePhrases(); hideAlpha(); hideRegion(); hideRead(); hideCul(); hideQuiz();
     ["refBtn","flashBtn","mapBtn"].forEach(id => $(id).classList.remove("active"));
     $("favBtn").classList.add("active");
     ["referenceView","flashcardView","mapView"].forEach(id => $(id).style.display = "none");
