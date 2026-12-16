@@ -47,28 +47,34 @@ function hintHTML(v){
 // note 是單字下方的小字說明，現在全部放進提示；有 hanja／parts 之後，note 裡舊的「漢字：…」就不重複
 const noteShow = v => { const n = v.note || ""; return (hanjaPairs(v).length || partsList(v).length) ? n.replace(/漢字[：:][^；;]*[；;]?/, "").replace(/[；;]\s*$/, "").trim() : n; };
 /* 數字頁的順序：零 → 일到십（漢字數詞，排完）→ 하나到열（固有數詞，排完）→ 二十到五十、百千萬億 → 量詞。
-   資料檔裡這些字是分批加進去的，順序散在各處；這裡只重排「數字」分類的字，其他分類的位置不動。
+   資料檔裡這些字是分批加進去的，順序散在各處；這裡只重排「數字」「量詞」分類的字，其他分類的位置不動。
    不在這張表裡的數字類單字（之後新增的）排在最後，維持資料檔的順序。 */
 const NUM_ORDER = ["영","일","이","삼","사","오","육","칠","팔","구","십","하나","둘","셋","넷","다섯","여섯","일곱","여덟","아홉","열",
   "스물","서른","마흔","쉰","백","천","만","억","번","명","잔","병","장","권","마리","살","층","번째","원","켤레","대"];
 function orderNumbers(list){
   const slots = [], nums = [];
-  list.forEach((v, i) => { if(v.cat === "Numbers"){ slots.push(i); nums.push(v); } });
+  list.forEach((v, i) => { if(v.cat === "Numbers" || v.cat === "Counters"){ slots.push(i); nums.push(v); } });
   if(nums.length < 2) return list;
   const rank = v => { const k = NUM_ORDER.indexOf(v.thai); return k < 0 ? NUM_ORDER.length : k; };
   const sorted = nums.map((v, i) => [v, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(x => x[0]);
   const out = list.slice(); slots.forEach((pos, k) => { out[pos] = sorted[k]; });
   return out;
 }
+// 「數字・量詞・時間」整組一起看時，照分類排（數字 → 量詞 → 時間），不要讓時間的字夾在數字中間
+const groupOrder = list => {
+  if(currentCat !== "@num" || currentSearch.trim()) return list;
+  const cs = (CAT_GROUPS.find(g => g.id === "num") || {cats: []}).cats, k = v => { const i = cs.indexOf(v.cat); return i < 0 ? cs.length : i; };
+  return list.map((v, i) => [v, i]).sort((x, y) => k(x[0]) - k(y[0]) || x[1] - y[1]).map(x => x[0]);
+};
 function getFiltered(){
   const _dueSet = currentCat === "__due" ? new Set(QUIZ.dueWords().map(x => x.thai)) : null;
-  return orderNumbers(VOCAB.filter(v => {
+  return groupOrder(orderNumbers(VOCAB.filter(v => {
     const q = KO.clean(currentSearch).trim().toLowerCase();
     const catOk = q || currentCat === "All" || (currentCat === "__fav" ? FAV.has(v.thai) : currentCat === "__due" ? _dueSet.has(v.thai) : false) || (currentCat.charAt(0) === "@" ? GROUP_OF[v.cat] === currentCat.slice(1) : v.cat === currentCat);   // 有搜尋文字時，一律搜尋全部分類
     const searchOk = !q || KO.has(v.thai, q) || v.roman.toLowerCase().includes(q) || v.eng.toLowerCase().includes(q);   // 韓文可用初聲找（ㅈㅎㅊ → 지하철）
     const freqOk = q || !currentFreq || FREQ[v.thai] === currentFreq;
     return catOk && searchOk && freqOk;
-  }));
+  })));
 }
 
 /* 發音：有 Google 語音產生的音檔就播音檔，沒有就用瀏覽器內建的語音合成 */
