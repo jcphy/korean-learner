@@ -28,5 +28,16 @@ for v in items:
         joined = "".join(x[0] for x in p)
         if not (th.startswith(joined) or core.startswith(joined) or joined.startswith(core)): print(f"✗ {th}: parts 接起來是 {joined}，跟單字對不上"); bad += 1
     if ("hanja" in v or "parts" in v) and "漢字：" in v.get("note", ""): n_note += 1
+# 舊格式：note 裡的「漢字：…」。程式（words.js legacyHanja）只在「漢字數量 = 單字音節數」時自動轉成提示，其餘要補 hanja／parts。
+todo = []
+for v in items:
+    m = re.search(r"漢字[：:]([^；;]*)", v.get("note", ""))
+    if not m or "hanja" in v or "parts" in v: continue
+    syl = re.findall(HG, re.sub(r"(하다|되다)$", "", v["thai"]))
+    if not (re.fullmatch(CJK + "+", m.group(1)) and len(syl) == len(m.group(1))): todo.append((v["thai"], v["note"]))
+if todo:
+    print(f"\n以下 {len(todo)} 筆的 note 是舊格式，程式無法自動轉成提示，請補 hanja／parts（補完後從 note 刪掉「漢字：…」）：")
+    for th, note in todo: print(f"  {th}　←　{note}")
+    print()
 print(f"hanja {n_h} 筆、parts {n_p} 筆；note 還留著「漢字：」的有 {n_note} 筆；錯誤 {bad} 個")
 sys.exit(1 if bad else 0)

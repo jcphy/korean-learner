@@ -22,7 +22,14 @@ const thaiShow = v => numDig(v) ? numDig(v) + " (" + v.thai + ")" : v.thai;
    parts：合成詞，由兩個（以上）詞組成。每項 [韓文, 中文意思]，例：눈물 →[["눈","眼睛"],["물","水"]]。
    （舊的 tip 字串欄位仍可用，會接在後面。） */
 const _hjEsc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const hanjaPairs = v => v.hanja ? [...String(v.hanja).matchAll(/([㐀-䶿一-鿿豈-﫿])([가-힣])/g)].map(m => [m[1], m[2]]) : [];
+// 還沒有 hanja 欄位的舊資料：note 裡寫成「漢字：工夫」，而且漢字數量剛好等於單字的音節數時，
+// 就一個字對一個音節（공부하다 → 工공 夫부）。對不起來的（色（색）、父母＋님…）不猜，維持原樣。
+const legacyHanja = v => {
+  const m = /漢字[：:]([\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+)(?:[；;]|$)/.exec(v.note || ""); if(!m) return [];
+  const syl = String(v.thai || "").replace(/(하다|되다)$/, "").match(/[\uac00-\ud7a3]/g) || [];
+  return syl.length === m[1].length ? [...m[1]].map((c, i) => [c, syl[i]]) : [];
+};
+const hanjaPairs = v => v.hanja ? [...String(v.hanja).matchAll(/([\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff])([\uac00-\ud7a3])/g)].map(m => [m[1], m[2]]) : legacyHanja(v);
 const partsList = v => Array.isArray(v.parts) ? v.parts.filter(p => Array.isArray(p) && p[0]) : [];
 function hintHTML(v){
   if(!document.getElementById("wordHintCss")){ const st = document.createElement("style"); st.id = "wordHintCss";
@@ -36,15 +43,29 @@ function hintHTML(v){
 }
 // 有了 hanja／parts 之後，note 裡舊的「漢字：…」就不再重複顯示
 const noteShow = v => { const n = v.note || ""; return (hanjaPairs(v).length || partsList(v).length) ? n.replace(/漢字[：:][^；;]*[；;]?/, "").replace(/[；;]\s*$/, "").trim() : n; };
+/* 數字頁的順序：零 → 一到十（每個數字漢字數詞、固有數詞相鄰）→ 二十到五十、百千萬億 → 量詞。
+   資料檔裡這些字是分批加進去的，順序散在各處；這裡只重排「數字」分類的字，其他分類的位置不動。
+   不在這張表裡的數字類單字（之後新增的）排在最後，維持資料檔的順序。 */
+const NUM_ORDER = ["영","일","하나","이","둘","삼","셋","사","넷","오","다섯","육","여섯","칠","일곱","팔","여덟","구","아홉","십","열",
+  "스물","서른","마흔","쉰","백","천","만","억","번","명","잔","병","장","권","마리","살","층","번째","원","켤레","대"];
+function orderNumbers(list){
+  const slots = [], nums = [];
+  list.forEach((v, i) => { if(v.cat === "Numbers"){ slots.push(i); nums.push(v); } });
+  if(nums.length < 2) return list;
+  const rank = v => { const k = NUM_ORDER.indexOf(v.thai); return k < 0 ? NUM_ORDER.length : k; };
+  const sorted = nums.map((v, i) => [v, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(x => x[0]);
+  const out = list.slice(); slots.forEach((pos, k) => { out[pos] = sorted[k]; });
+  return out;
+}
 function getFiltered(){
   const _dueSet = currentCat === "__due" ? new Set(QUIZ.dueWords().map(x => x.thai)) : null;
-  return VOCAB.filter(v => {
+  return orderNumbers(VOCAB.filter(v => {
     const q = KO.clean(currentSearch).trim().toLowerCase();
     const catOk = q || currentCat === "All" || (currentCat === "__fav" ? FAV.has(v.thai) : currentCat === "__due" ? _dueSet.has(v.thai) : false) || (currentCat.charAt(0) === "@" ? GROUP_OF[v.cat] === currentCat.slice(1) : v.cat === currentCat);   // 有搜尋文字時，一律搜尋全部分類
     const searchOk = !q || KO.has(v.thai, q) || v.roman.toLowerCase().includes(q) || v.eng.toLowerCase().includes(q);   // 韓文可用初聲找（ㅈㅎㅊ → 지하철）
     const freqOk = q || !currentFreq || FREQ[v.thai] === currentFreq;
     return catOk && searchOk && freqOk;
-  });
+  }));
 }
 
 /* 發音：有 Google 語音產生的音檔就播音檔，沒有就用瀏覽器內建的語音合成 */
@@ -246,7 +267,7 @@ function renderReference(){
       <div class="thai-row"><div class="thai">${thaiShow(v)}</div><button class="word-say" type="button" aria-label="唸單字">${ART.ui("speaker", "ico")}</button></div>
       <div class="roman">${v.roman}</div>
       <div class="eng">${v.eng}</div>
-      ${noteShow(v) && !numDig(v) ? `<div class="note${v.cat === "Numbers" ? " num" : ""}">${noteShow(v)}</div>` : ""}
+      ${noteShow(v) && !numDig(v) ? `<div class="note">${noteShow(v)}</div>` : ""}
       ${hint ? `<div class="tip" id="tip-${i}">${hint}</div>` : ""}
       <div class="example" id="example-${i}">
         <div class="ex-head"><div class="ex-thai">${exTh(v.ex)}</div><button class="word-say ex-say" type="button" aria-label="唸例句" title="唸例句">${ART.ui("speaker", "ico")}</button></div>
@@ -349,7 +370,6 @@ function renderFlashcard(){
   const fillBack = () => {
     document.getElementById("flashEng").textContent = v.eng;
     document.getElementById("flashNote").textContent = numDig(v) ? "" : noteShow(v);
-    document.getElementById("flashNote").classList.toggle("num", v.cat === "Numbers");
     document.getElementById("flashTip").innerHTML = hintHTML(v);
     document.getElementById("flashExThai").textContent = exTh(v.ex);
     document.getElementById("flashExRoman").textContent = exRo(v.ex);
