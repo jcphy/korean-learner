@@ -46,3 +46,8 @@
 ## 2026-12-12 單字提示改版（PR #7，agent/feature/word-hint）
 - vocab.js 新欄位（可省略）：hanja「工공夫부」（漢字後接這個詞裡的唸法）、parts [[韓文,中文],…]（至少兩項）。沒有任何提示資料的字不放 💡 按鈕。
 - 內容補完用 tools/check_hint_fields.py 檢查；補完後 note 裡的「漢字：」可以拿掉。
+
+## 2026-12-16 數字頁＋提示 undefined（PR #10，agent/feature/numbers，含 #7）
+- undefined 原因：卡片讀 v.tip，vocab 沒有這個欄位（泰文版殘留）。已改成讀 hanja／parts，缺欄位不顯示、也不放按鈕。
+- 數字頁：不再用大字紅色 .num 樣式；順序零→一到十（漢字／固有相鄰）→二十…→量詞，由 words.js NUM_ORDER 決定，不用動 vocab.js。
+- 舊 note「漢字：…」346／370 筆自動轉提示；其餘 24 筆內容補 hanja／parts（tools/check_hint_fields.py 會列）。
