@@ -507,7 +507,7 @@ const AUTO = (function(){
     if(rv && document.querySelector("#rdBody .rd-wr")) return "rdw";
     if(rv && document.querySelector("#rdBody .rd-text")) return "rdt";
     if(document.getElementById("phraseView").style.display === "block") return "phr";
-    return currentMode === "flashcards" ? "flash" : "ref";
+    return currentMode === "flashcards" ? "flash" : currentMode === "reference" ? "ref" : "";   // 其他頁（設定、測驗、收藏、地圖、今日…）不能自動播放
   }
   // 自動播放時讓螢幕保持亮著（Screen Wake Lock），最久 30 分鐘；停止、暫停、離開頁面就放開
   let _wl = null, _wlBusy = false, _wlT = 0, _wlOver = false, _wasOn = false;
@@ -691,7 +691,7 @@ const AUTO = (function(){
   function toggle(){
     if(on){ stop(); return; }
     if(MUTED){ toast("目前是靜音，請先點上方的「發音」取消靜音"); return; }
-    const kn = kindNow();
+    const kn = kindNow(); if(!kn) return;
     if(paused && paused.kind === kn){ resume(); return; }
     paused = null;
     if(kn === "rdw") runList(RDW, 0); else if(kn === "rdt") runList(RDT, 0);
