@@ -1727,7 +1727,6 @@ body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, bo
 /* ===== 標誌（design）：頁首「學一點韓語」前的小標誌，和載入畫面、App 圖示同一個「한」 ===== */
 :root:root:root header h1::before{ content:""; display:inline-block; width:1.3em; height:1.3em; margin-right:.42em; vertical-align:-.3em; border-radius:.34em; background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 124 124"%3E%3Crect width="120" height="120" rx="28" fill="%23fffcf6" stroke="%23e3d5c2" stroke-width="2"/%3E%3Cg fill="none" stroke="%232a2320" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M36 23.5H48M24 35H60M82 46H97" stroke-width="7.4"/%3E%3Cpath d="M82 18V73M32 80v11.5q0 3 3 3H82" stroke-width="9"/%3E%3C/g%3E%3Cg transform="translate(42 54) rotate(-28)"%3E%3Ccircle r="12" fill="%231f5aa6"/%3E%3Cpath d="M-12 0A12 12 0 0 1 12 0A6 6 0 0 1 0 0A6 6 0 0 0-12 0Z" fill="%23c0313c"/%3E%3C/g%3E%3C/svg%3E') center/contain no-repeat; box-shadow:0 3px 8px -3px rgba(74,48,28,.28); }
 
-<<<<<<< HEAD
 /* ===== 整體畫面檢查（design，2026-12-16）=====
    1. 品牌色換成太極紅藍後留下的泰文版綠色：例句框、測驗答對、☆按鈕陰影、深色模式 → 改用 --accent2（藍）系列
    2. 💡 提示版面：漢字詞標籤與漢字對齊、漢字放大、說明文字分行
@@ -1778,7 +1777,7 @@ body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, bo
 :root:root:root .map-src{ font-size:12px !important; }
 /* 搜尋結果列：窄螢幕換行顯示完整的「…的結果・N 個」，不要截斷 */
 .scope-row .scope-q{ white-space:normal; overflow:visible; text-overflow:clip; line-height:1.4; padding:6px 0; overflow-wrap:anywhere; }
-=======
+
 /* ---- 自動播放：按鈕跟著頁面捲動（不再蓋住第一行）；播放或暫停時另有浮動的停止／繼續鍵，和「回到播放位置」 ---- */
 :root:root:root .auto-fab{ position:fixed; z-index:50; left:max(12px, env(safe-area-inset-left)); bottom:calc(var(--navh) + 14px + env(safe-area-inset-bottom)); display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; box-shadow:0 8px 22px -8px rgba(40,24,10,.45); background:var(--accent-fill) !important; color:#fff !important; border-color:transparent !important; }
 :root:root:root .auto-fab::before{ content:none; }
@@ -1786,7 +1785,6 @@ body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, bo
 .auto-jump{ position:fixed; z-index:50; right:max(12px, env(safe-area-inset-right)); bottom:calc(var(--navh) + 14px + env(safe-area-inset-bottom)); font:inherit; font-size:14px; min-height:44px; padding:10px 16px; border-radius:999px; border:1px solid var(--border); background:var(--surface, var(--card)); color:var(--ink, inherit); box-shadow:0 8px 22px -8px rgba(40,24,10,.35); cursor:pointer; }
 @media (min-width:900px){ :root:root:root .auto-fab{ left:calc(220px + 16px); bottom:20px; } .auto-jump{ bottom:20px; } }
 body.qz-full .auto-fab, body.qz-full .auto-jump, body.kb-open .auto-fab, body.kb-open .auto-jump{ display:none !important; }
->>>>>>> origin/agent/feature/autoplay-fixes
 </style>
 <style id="noDoubleTapZoom">
 /* 點兩下不放大；雙指縮放照常。地圖、手寫板原本的 touch-action:none 優先權較高，不受影響 */
