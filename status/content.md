@@ -51,3 +51,4 @@
 - 2026-12-12 word-hints：hanja 396、parts 80，PR #8（base word-hint）；通知 review。
 - 2026-12-16 numbers：數字重排，PR #9（base word-hints）；通知 feature/review。提示 undefined 原因：main 的 words.js 全部顯示 v.tip，待 PR #7 合併。
 - 2026-12-16 numbers：PR #9 關閉（Feature 的 PR #10 自己排順序）；#8 資料保留。
+- 2026-12-16 time-numbers：量詞 Counters、11–20、時間句型，PR #13（base word-hints）；通知 feature/review/audio（198 筆待錄）。
