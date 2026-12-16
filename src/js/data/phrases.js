@@ -79,6 +79,28 @@ const PHRASES = [
    {who:"them", th:"다음 역에서 갈아타세요.", ro:"da-eum yeo-ge-seo ga-ra-ta-se-yo.", zh:"請在下一站轉車。", hap:{th:"다음 역에서 갈아타십시오.", ro:"da-eum yeo-ge-seo ga-ra-ta-sip-si-o."}, ban:null},
    {th:"여기서 내려 주세요.", ro:"yeo-gi-seo nae-ryeo ju-se-yo.", zh:"請在這裡讓我下車。", hap:{th:"여기서 내려 주십시오.", ro:"yeo-gi-seo nae-ryeo ju-sip-si-o."}, ban:{th:"여기서 내려 줘.", ro:"yeo-gi-seo nae-ryeo jwo."}}
   ]},
+ {id:"time", t:"時間・幾點", d:"0:00 到 24:00 的說法、幾點幾分、差幾分",
+  pats:[
+   {th:"{X}에 만나요.", ro:"{X}-e man-na-yo.", zh:"{X}見面。", hap:{th:"{X}에 만납니다.", ro:"{X}-e man-nam-ni-da."}, ban:{th:"{X}에 만나자.", ro:"{X}-e man-na-ja."}, note:"一天 24 小時的說法：시（點）前面加時段詞（새벽 凌晨、아침 早上、오전 上午、오후 下午、저녁 傍晚、밤 晚上）；12:00 說 정오，0:00 和 24:00 都可以說 자정（或 밤 열두 시）。點用固有數詞（한、두、세、네…열한、열두），分用漢字數詞（오 분、십 분）。",
+    s:[["자정","ja-jeong","0:00 午夜"],["새벽 한 시","sae-byeok han si","1:00 凌晨一點"],["새벽 두 시","sae-byeok du si","2:00 凌晨兩點"],["새벽 세 시","sae-byeok se si","3:00 凌晨三點"],["새벽 네 시","sae-byeok ne si","4:00 凌晨四點"],["새벽 다섯 시","sae-byeok da-seot si","5:00 凌晨五點"],["아침 여섯 시","a-chim yeo-seot si","6:00 早上六點"],["아침 일곱 시","a-chim il-gop si","7:00 早上七點"],["아침 여덟 시","a-chim yeo-deol si","8:00 早上八點"],["오전 아홉 시","o-jeon a-hop si","9:00 上午九點"],["오전 열 시","o-jeon yeol si","10:00 上午十點"],["오전 열한 시","o-jeon yeol-han si","11:00 上午十一點"],["정오","jeong-o","12:00 中午"],["오후 한 시","o-hu han si","13:00 下午一點"],["오후 두 시","o-hu du si","14:00 下午兩點"],["오후 세 시","o-hu se si","15:00 下午三點"],["오후 네 시","o-hu ne si","16:00 下午四點"],["오후 다섯 시","o-hu da-seot si","17:00 下午五點"],["저녁 여섯 시","jeo-nyeok yeo-seot si","18:00 傍晚六點"],["저녁 일곱 시","jeo-nyeok il-gop si","19:00 晚上七點"],["저녁 여덟 시","jeo-nyeok yeo-deol si","20:00 晚上八點"],["밤 아홉 시","bam a-hop si","21:00 晚上九點"],["밤 열 시","bam yeol si","22:00 晚上十點"],["밤 열한 시","bam yeol-han si","23:00 晚上十一點"],["밤 열두 시","bam yeol-du si","24:00 半夜十二點"]]},
+   {th:"세 시 {X} 지났어요.", ro:"se si {X} ji-na-sseo-yo.", zh:"三點過了{X}。", hap:{th:"세 시 {X} 지났습니다.", ro:"se si {X} ji-nat-seum-ni-da."}, ban:{th:"세 시 {X} 지났어.", ro:"se si {X} ji-na-sseo."}, note:"分鐘用漢字數詞＋분；지나다＝過、超過。",
+    s:[["오 분","o bun","五分鐘"],["십 분","sip bun","十分鐘"],["십오 분","si-bo bun","十五分鐘"],["이십 분","i-sip bun","二十分鐘"],["이십오 분","i-si-bo bun","二十五分鐘"],["삼십 분","sam-sip bun","三十分鐘"]]},
+   {th:"세 시 {X} 전이에요.", ro:"se si {X} jeon-i-e-yo.", zh:"離三點還差{X}。", hap:{th:"세 시 {X} 전입니다.", ro:"se si {X} jeon-im-ni-da."}, ban:{th:"세 시 {X} 전이야.", ro:"se si {X} jeon-i-ya."}, note:"분 전＝…分鐘前；세 시 오 분 전＝2:55。",
+    s:[["오 분","o bun","五分鐘"],["십 분","sip bun","十分鐘"],["십오 분","si-bo bun","十五分鐘"],["이십 분","i-sip bun","二十分鐘"]]}
+  ],
+  lines:[
+   {th:"지금 몇 시예요?", ro:"ji-geum myeot si-ye-yo?", zh:"現在幾點？", hap:{th:"지금 몇 시입니까?", ro:"ji-geum myeot si-im-ni-kka?"}, ban:{th:"지금 몇 시야?", ro:"ji-geum myeot si-ya?"}},
+   {who:"them", th:"두 시 십오 분이에요.", ro:"du si si-bo bun-i-e-yo.", zh:"兩點十五分。", hap:{th:"두 시 십오 분입니다.", ro:"du si si-bo bun-im-ni-da."}, ban:{th:"두 시 십오 분이야.", ro:"du si si-bo bun-i-ya."}, note:"點用固有數詞（두 시），分用漢字數詞（십오 분）。"},
+   {who:"them", th:"두 시 반이에요.", ro:"du si ban-i-e-yo.", zh:"兩點半。", hap:{th:"두 시 반입니다.", ro:"du si ban-im-ni-da."}, ban:{th:"두 시 반이야.", ro:"du si ban-i-ya."}, note:"반＝半；두 시 삼십 분 也可以，但日常多說 반。"},
+   {who:"them", th:"정각 세 시예요.", ro:"jeong-gak se si-ye-yo.", zh:"三點整。", hap:{th:"정각 세 시입니다.", ro:"jeong-gak se si-im-ni-da."}, ban:{th:"정각 세 시야.", ro:"jeong-gak se si-ya."}},
+   {who:"them", th:"열두 시 오 분 전이에요.", ro:"yeol-du si o bun jeon-i-e-yo.", zh:"差五分十二點。", hap:{th:"열두 시 오 분 전입니다.", ro:"yeol-du si o bun jeon-im-ni-da."}, ban:{th:"열두 시 오 분 전이야.", ro:"yeol-du si o bun jeon-i-ya."}, note:"분 전＝…分鐘前（還差幾分）；분 후＝…分鐘後。"},
+   {th:"몇 시에 시작해요?", ro:"myeot si-e si-ja-kae-yo?", zh:"幾點開始？", hap:{th:"몇 시에 시작합니까?", ro:"myeot si-e si-ja-kam-ni-kka?"}, ban:{th:"몇 시에 시작해?", ro:"myeot si-e si-ja-kae?"}},
+   {who:"them", th:"오후 세 시에 시작해요.", ro:"o-hu se si-e si-ja-kae-yo.", zh:"下午三點開始。", hap:{th:"오후 세 시에 시작합니다.", ro:"o-hu se si-e si-ja-kam-ni-da."}, ban:{th:"오후 세 시에 시작해.", ro:"o-hu se si-e si-ja-kae."}},
+   {th:"몇 시까지예요?", ro:"myeot si-kka-ji-ye-yo?", zh:"到幾點？", hap:{th:"몇 시까지입니까?", ro:"myeot si-kka-ji-im-ni-kka?"}, ban:{th:"몇 시까지야?", ro:"myeot si-kka-ji-ya?"}},
+   {who:"them", th:"밤 열두 시까지 해요.", ro:"bam yeol-du si-kka-ji hae-yo.", zh:"營業到半夜十二點。", hap:{th:"밤 열두 시까지 합니다.", ro:"bam yeol-du si-kka-ji ham-ni-da."}, ban:{th:"밤 열두 시까지 해.", ro:"bam yeol-du si-kka-ji hae."}},
+   {th:"오전이에요, 오후예요?", ro:"o-jeo-ni-e-yo, o-hu-ye-yo?", zh:"是上午還是下午？", hap:{th:"오전입니까, 오후입니까?", ro:"o-jeo-nim-ni-kka, o-hu-im-ni-kka?"}, ban:{th:"오전이야, 오후야?", ro:"o-jeo-ni-ya, o-hu-ya?"}},
+   {who:"them", th:"기차는 열네 시 삼십 분에 출발해요.", ro:"gi-cha-neun yeol-ne si sam-sip bu-ne chul-bal-hae-yo.", zh:"火車 14:30 出發。", hap:{th:"기차는 열네 시 삼십 분에 출발합니다.", ro:"gi-cha-neun yeol-ne si sam-sip bu-ne chul-bal-ham-ni-da."}, ban:{th:"기차는 열네 시 삼십 분에 출발해.", ro:"gi-cha-neun yeol-ne si sam-sip bu-ne chul-bal-hae."}, note:"火車、客運時刻表常用 24 小時制：열네 시＝14:00＝오후 두 시。"}
+  ]},
  {id:"hotel", t:"住宿・Check-in", d:"預約確認、護照、押金、房卡、早餐、Wi-Fi、行李、退房",
   pats:[
    {th:"{X} 몇 시예요?", ro:"{X} myeot si-ye-yo?", zh:"{X}是幾點？", hap:{th:"{X} 몇 시입니까?", ro:"{X} myeot si-im-ni-kka?"}, ban:{th:"{X} 몇 시야?", ro:"{X} myeot si-ya?"}, note:"助詞已放進空格：有收尾音用 은（체크인은），沒有用 는。조식＝飯店早餐。",
