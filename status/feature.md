@@ -51,3 +51,7 @@
 - undefined 原因：卡片讀 v.tip，vocab 沒有這個欄位（泰文版殘留）。已改成讀 hanja／parts，缺欄位不顯示、也不放按鈕。
 - 數字頁：不再用大字紅色 .num 樣式；順序零→一到十（漢字／固有相鄰）→二十…→量詞，由 words.js NUM_ORDER 決定，不用動 vocab.js。
 - 舊 note「漢字：…」346／370 筆自動轉提示；其餘 24 筆內容補 hanja／parts（tools/check_hint_fields.py 會列）。
+
+## 2026-12-16 數字順序＋note 移進提示（PR #11，agent/feature/note-in-hint，含 #7、#10）
+- 使用者決定：數字 일到십 排完再 하나到열；單字下方小字（note）全站移進 💡 提示，沒內容不放按鈕。
+- 資料不用改；note 內容照舊寫在 vocab.js，提示裡以「；」分行顯示。
