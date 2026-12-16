@@ -33,20 +33,23 @@ const hanjaPairs = v => v.hanja ? [...String(v.hanja).matchAll(/([\u3400-\u4dbf\
 const partsList = v => Array.isArray(v.parts) ? v.parts.filter(p => Array.isArray(p) && p[0]) : [];
 function hintHTML(v){
   if(!document.getElementById("wordHintCss")){ const st = document.createElement("style"); st.id = "wordHintCss";
-    st.textContent = ".hint-sec+.hint-sec{margin-top:8px}.hint-sec b{color:var(--ink);font-weight:700;margin-right:6px}.hj-chars{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle}.hj-chars i{display:inline-flex;flex-direction:column;align-items:center;font-style:normal;line-height:1.15}.hj-chars u{text-decoration:none;font-size:22px;color:var(--ink)}.hj-chars s{text-decoration:none;font-size:13px}.hint-eq{color:var(--ink);font-weight:600}";
+    st.textContent = ".hint-sec+.hint-sec{margin-top:8px}.hint-sec b{color:var(--ink);font-weight:700;margin-right:6px}.hj-chars{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle}.hj-chars i{display:inline-flex;flex-direction:column;align-items:center;font-style:normal;line-height:1.15}.hj-chars u{text-decoration:none;font-size:22px;color:var(--ink)}.hj-chars s{text-decoration:none;font-size:13px}.hint-eq{color:var(--ink);font-weight:600}.hint-note>div+div{margin-top:2px}";
     document.head.appendChild(st); }
   const out = [], hp = hanjaPairs(v), pt = partsList(v);
   if(hp.length) out.push(`<div class="hint-sec"><b>漢字詞</b><span class="hj-chars" lang="ko">${hp.map(c => `<i><u>${_hjEsc(c[0])}</u><s>${_hjEsc(c[1])}</s></i>`).join("")}</span></div>`);
   if(pt.length >= 2) out.push(`<div class="hint-sec"><b>合成詞</b><span lang="ko">${pt.map(p => `${_hjEsc(p[0])}${p[1] ? "（" + _hjEsc(p[1]) + "）" : ""}`).join(" ＋ ")}</span> <span class="hint-eq">→ <span lang="ko">${_hjEsc(v.thai)}</span></span></div>`);
   if(v.tip) out.push(`<div class="hint-sec">${_hjEsc(v.tip)}</div>`);
+  // 單字下方原本的小字說明（發音、해요體、用法…）也放在提示裡，一個「；」一行
+  const nt = noteShow(v).split(/[；;]/).map(x => x.trim()).filter(Boolean);
+  if(nt.length) out.push(`<div class="hint-sec hint-note">${nt.map(x => `<div>${_hjEsc(x)}</div>`).join("")}</div>`);
   return out.join("");
 }
-// 有了 hanja／parts 之後，note 裡舊的「漢字：…」就不再重複顯示
+// note 是單字下方的小字說明，現在全部放進提示；有 hanja／parts 之後，note 裡舊的「漢字：…」就不重複
 const noteShow = v => { const n = v.note || ""; return (hanjaPairs(v).length || partsList(v).length) ? n.replace(/漢字[：:][^；;]*[；;]?/, "").replace(/[；;]\s*$/, "").trim() : n; };
-/* 數字頁的順序：零 → 一到十（每個數字漢字數詞、固有數詞相鄰）→ 二十到五十、百千萬億 → 量詞。
+/* 數字頁的順序：零 → 일到십（漢字數詞，排完）→ 하나到열（固有數詞，排完）→ 二十到五十、百千萬億 → 量詞。
    資料檔裡這些字是分批加進去的，順序散在各處；這裡只重排「數字」分類的字，其他分類的位置不動。
    不在這張表裡的數字類單字（之後新增的）排在最後，維持資料檔的順序。 */
-const NUM_ORDER = ["영","일","하나","이","둘","삼","셋","사","넷","오","다섯","육","여섯","칠","일곱","팔","여덟","구","아홉","십","열",
+const NUM_ORDER = ["영","일","이","삼","사","오","육","칠","팔","구","십","하나","둘","셋","넷","다섯","여섯","일곱","여덟","아홉","열",
   "스물","서른","마흔","쉰","백","천","만","억","번","명","잔","병","장","권","마리","살","층","번째","원","켤레","대"];
 function orderNumbers(list){
   const slots = [], nums = [];
@@ -267,7 +270,6 @@ function renderReference(){
       <div class="thai-row"><div class="thai">${thaiShow(v)}</div><button class="word-say" type="button" aria-label="唸單字">${ART.ui("speaker", "ico")}</button></div>
       <div class="roman">${v.roman}</div>
       <div class="eng">${v.eng}</div>
-      ${noteShow(v) && !numDig(v) ? `<div class="note">${noteShow(v)}</div>` : ""}
       ${hint ? `<div class="tip" id="tip-${i}">${hint}</div>` : ""}
       <div class="example" id="example-${i}">
         <div class="ex-head"><div class="ex-thai">${exTh(v.ex)}</div><button class="word-say ex-say" type="button" aria-label="唸例句" title="唸例句">${ART.ui("speaker", "ico")}</button></div>
@@ -369,7 +371,7 @@ function renderFlashcard(){
   // 這樣不會閃過下一個字的意思
   const fillBack = () => {
     document.getElementById("flashEng").textContent = v.eng;
-    document.getElementById("flashNote").textContent = numDig(v) ? "" : noteShow(v);
+    document.getElementById("flashNote").textContent = "";   // 小字說明改放在提示（flashTip）裡
     document.getElementById("flashTip").innerHTML = hintHTML(v);
     document.getElementById("flashExThai").textContent = exTh(v.ex);
     document.getElementById("flashExRoman").textContent = exRo(v.ex);
