@@ -112,14 +112,14 @@ const PHR = (function(){
   const AUTO_BAR = '<div class="auto-bar"><button class="auto-btn" type="button">▶ 自動播放</button><span class="auto-n">把這個情境所有句型的替換組合與對話依序唸出來</span></div>';
   function init(){
     inited = true;
-    $("phChips").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; AUTO.stop();
+    $("phChips").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; AUTO.changed();
       if(b.dataset.expand){ collapsed = false; render(); return; }   // 點已收起的目前情境 → 展開全部
       cur = b.dataset.id; if(query) scope = scope === cur ? null : cur; else collapsed = true; save(); render(); });   // 搜尋文字會保留，不會因為按了別的按鈕就被清掉
     // 語體切換：沿用範本裡原本藏起來的 #phGender（泰文版的男女語尾）位置，改成三個語體按鈕
     const lvBox = $("phGender");
     lvBox.hidden = false; lvBox.style.display = ""; lvBox.title = "語體（說話的禮貌程度）"; lvBox.setAttribute("role", "group"); lvBox.setAttribute("aria-label", "語體");
     lvBox.innerHTML = Object.keys(LV).map(k => `<button type="button" data-lv="${k}" title="${esc(LV[k].d)}" lang="ko">${k === "y" ? "해요" : k === "h" ? "합니다" : "반말"}</button>`).join("");
-    lvBox.addEventListener("click", e => { const b = e.target.closest("button"); if(!b || !LV[b.dataset.lv]) return; AUTO.stop(); lv = b.dataset.lv; save(); render(); });
+    lvBox.addEventListener("click", e => { const b = e.target.closest("button"); if(!b || !LV[b.dataset.lv]) return; AUTO.changed(); lv = b.dataset.lv; save(); render(); });
     $("phRo").addEventListener("change", e => { showRo = e.target.checked; save(); render(); });
     $("phBody").addEventListener("click", e => {
       const s = e.target.closest(".ph-slot");
@@ -139,9 +139,9 @@ const PHR = (function(){
     }));
     return [...new Set(out)];
   }
-  function setLevel(v){ if(!LV[v] || v === lv) return; AUTO.stop(); lv = v; save(); if(inited) render(); }
+  function setLevel(v){ if(!LV[v] || v === lv) return; AUTO.changed(); lv = v; save(); if(inited) render(); }
   function setGender(){}   // 泰文版的男女語尾；韓文版沒有，留著給舊的呼叫
-  function setQuery(v){ AUTO.stop(); query = (v || "").trim(); if(!query) scope = null; if(inited) render(); }
+  function setQuery(v){ AUTO.changed(); query = (v || "").trim(); if(!query) scope = null; if(inited) render(); }
   return {init, render, allTexts, setGender, setLevel, level: () => lv, setQuery, autoSteps, pickOf: key => pick[key], getQuery: () => query};
 })();
 

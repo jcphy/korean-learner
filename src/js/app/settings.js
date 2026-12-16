@@ -5,7 +5,7 @@ const SETPG = (function(){
   { const ci = $("setBtnIc"); ci.className = "ico-w"; ci.innerHTML = ART.ui("gear"); const hi = $("setHIc"); hi.innerHTML = ART.ui("gear"); }
   function show(){
     currentMode = "set";
-    AUTO.stop(); hideTravel(); hidePhrases(); hideAlpha(); hideRegion(); hideRead(); hideCul(); hideQuiz();
+    AUTO.leave(); hideTravel(); hidePhrases(); hideAlpha(); hideRegion(); hideRead(); hideCul(); hideQuiz();
     try{ FAVPG.hide(); }catch(e){}
     ["refBtn","flashBtn","mapBtn"].forEach(id => $(id).classList.remove("active"));
     $("setBtn").classList.add("active");
@@ -29,8 +29,15 @@ const SETPG = (function(){
   $("setTheme").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; try{ localStorage.setItem("theme", b.dataset.th); }catch(x){} applyTheme(); });
   try{ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); }catch(e){}
   applyTheme();
-  const syncEx = () => document.querySelectorAll("#setAutoEx button").forEach(b => b.classList.toggle("active", (b.dataset.x === "1") === AUTOEX));
-  $("setAutoEx").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; AUTOEX = b.dataset.x === "1"; try{ localStorage.setItem("autoex", AUTOEX ? "1" : "0"); }catch(x){} syncEx(); });
+  const sv = (k, v) => { try{ localStorage.setItem(k, v); }catch(x){} };
+  const syncEx = () => {
+    document.querySelectorAll("#setAutoEx button").forEach(b => b.classList.toggle("active", b.dataset.x === (AUTOEXONLY ? "2" : AUTOEX ? "1" : "0")));
+    document.querySelectorAll("#setAutoLoop button").forEach(b => b.classList.toggle("active", (b.dataset.l === "1") === AUTOLOOP));
+    document.querySelectorAll("#setAutoGap button").forEach(b => b.classList.toggle("active", +b.dataset.g === AUTOGAP));
+  };
+  $("setAutoEx").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; const x = b.dataset.x; AUTOEX = x !== "0"; AUTOEXONLY = x === "2"; sv("autoex", x); syncEx(); });
+  $("setAutoLoop").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; AUTOLOOP = b.dataset.l === "1"; sv("autoloop", AUTOLOOP ? "1" : "0"); syncEx(); });
+  $("setAutoGap").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; AUTOGAP = +b.dataset.g; sv("autogap", String(AUTOGAP)); syncEx(); });
   syncEx();
   setSpeed(SPEED); setVoice(VOICE);
   return {show, hide};
