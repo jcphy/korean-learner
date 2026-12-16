@@ -634,3 +634,5 @@ body[data-pg="flash"] .toolbar .search, body[data-pg="fav"] .toolbar .search, bo
 :root[data-theme="dark"] .rg-count{ color:#b4aba0 !important; }
 :root:root:root .ex-sub button{ min-height:40px; }
 :root:root:root .map-src{ font-size:12px !important; }
+/* 搜尋結果列：窄螢幕換行顯示完整的「…的結果・N 個」，不要截斷 */
+.scope-row .scope-q{ white-space:normal; overflow:visible; text-overflow:clip; line-height:1.4; padding:6px 0; overflow-wrap:anywhere; }
