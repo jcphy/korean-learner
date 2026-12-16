@@ -81,3 +81,6 @@
 ## 2026-12-11 — 飯店 check-in 35 句收回（commit 21b18f1）
 - 35 句 × 2 量過音量，沒有無聲；索引 3246 句，男女聲全齊，check 通過。移除 3 組已不用的檔（Wi-Fi 반말等，037e44d74bc3、0fd5b3410bb1、4d2916455c77）。
 - make_audio.py：gen 每一句都印進度（使用者要求）；repo 與使用者 audio_agent 版本一致（sha256 11c60882…）。
+
+## 2026-12-16 數字與時間 194 句收回
+- audio_list 3440 句；男女聲各補 194，音量最低 -8.4 dB，無靜音；manifest 3440；check 通過。commit bf0d82c（agent/audio/make-audio）。已通知 review，待 main 整合（不上線）。
